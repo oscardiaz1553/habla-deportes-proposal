@@ -137,7 +137,6 @@ def portada_apertura():
         f'<a class="hm-poster" href="video.html" data-hero-poster>{foto("js-2", "hm-poster__img", prioridad=True)}'
         f'<span class="play play--lg">{ico("play-fill")}</span><span class="visually-hidden">Ver en YouTube</span></a></div></div>'
         '<div class="hm-hero__copy">'
-        '<p class="hm-kick">El show de las mañanas</p>'
         f'<h2 class="hm-hero__h" id="hero-title"><a href="video.html"><span class="visually-hidden">Video: {TITULAR_PROGRAMA}</span>'
         f'<span aria-hidden="true">{palabras}</span></a></h2>'
         f'<div class="hm-hero__acts"><a class="btn btn--secondary btn--lg btn--wide hm-cta" href="video.html">{ico("play-fill")}Ver en YouTube</a></div>'

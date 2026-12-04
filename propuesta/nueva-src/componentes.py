@@ -1438,7 +1438,7 @@ def tira_partidos(datos="datafactory"):
             f'<span class="tira__liga">{e(tor["nombre"])}</span></h2>'
             f'<a class="link-action" href="datos.html#hoy">Todos los partidos{icono("caret-right", "icon icon--sm")}</a>'
             f'<div class="tira__ctl">{flecha(-1, "Partidos anteriores", "caret-left")}{flecha(1, "Partidos siguientes", "caret-right")}</div></div>'
-            f'<ol class="tira__list" role="list" data-tira-list>{"".join(items)}</ol></section>')
+            f'<ol class="tira__list" role="list" data-tira-list data-rail-track>{"".join(items)}</ol></section>')
 
 
 REGISTRO = {f.__name__: f for f in [

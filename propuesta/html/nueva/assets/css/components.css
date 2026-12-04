@@ -2142,6 +2142,12 @@
 /* --------------------------------------------------------------------------
    6.9 · Tabla de posiciones (lateral compacta y completa)
    -------------------------------------------------------------------------- */
+/* Barra de posición de los carriles con scroll lateral (main.js §6b): pista brand-100 y pulgar --pk-azul (7,2:1 sobre
+   papel, 5,5:1 sobre la pista); el ancho del pulgar es la parte visible y se mueve con transform, sin transición */
+.rail-bar { position: relative; height: 4px; margin-top: var(--space-2); border-radius: var(--radius-ctrl); background: var(--brand-100); overflow: hidden; }
+.rail-bar[hidden] { display: none; }
+.rail-bar__thumb { position: absolute; top: 0; left: 0; height: 100%; border-radius: inherit; background: var(--pk-azul); }
+
 /* Tabla completa con scroll interno (tabla_posiciones(scroll=True)): cabecera fija y Junior a la vista (main.js) */
 .standings-scroll { max-height: 560px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--gray-300) transparent; }
 .standings-scroll .standings thead th { position: sticky; top: 0; z-index: 1; background: var(--white); }

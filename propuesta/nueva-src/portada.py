@@ -2,7 +2,7 @@
 
 Bloques de color plano a todo el ancho que alternan con el papel (marino del paquete en la apertura, rojo de
 Junior, azul del paquete para «El show de las mañanas», amarillo de la Selección) con el canto irregular de la
-casa en cada transición; «cromos» (cards de álbum en --card-soft con banda, número y ventana) para noticias,
+casa en cada transición; «cromos» (cards de álbum en --card-soft: ventana, titular y línea de meta) para noticias,
 fichajes, capítulos y Shorts; recuadro de nombre del directo; acentos del paquete (puntos, círculos, diagonales).
 
 Piezas reutilizables: bloque_color / bloque_papel, cabecera_bloque, cromo, recuadro_nombre, puntos, anillos,
@@ -114,16 +114,11 @@ def cromo(cuerpo, clase=""):
     return f'<li class="hm-cromo {clase}">{cuerpo}</li>'
 
 
-def numero(n):
-    """Número de álbum del cromo (decorativo): grande, a la derecha de la línea de meta, en su misma línea base."""
-    return f'<span class="hm-num" aria-hidden="true">{n:02d}</span>'
-
-
-def linea_meta(partes, cat=None, cat_clase="", fin="", oculta=False):
-    """Línea de meta del cromo (aprobada: opciones/cromo-categoria, alternativa c «En la línea de meta»):
-    categoría en azul (Inter 500) · tiempo y demás datos en gris, y al final el número de álbum (o el play).
+def linea_meta(partes, cat=None, fin="", oculta=False):
+    """Línea de meta del cromo (aprobada: opciones/cromo-categoria, alternativa c «En la línea de meta», sin número):
+    categoría en azul (Inter 500) · tiempo y demás datos en gris; `fin`: el play de los capítulos, a la derecha.
     Si no cabe en una línea, cada dato baja entero y el punto medio que quedaría al inicio de la línea se recorta."""
-    c = f'<span class="hm-meta__it hm-meta__cat {cat_clase}">{cat}</span>' if cat else ""
+    c = f'<span class="hm-meta__it hm-meta__cat">{cat}</span>' if cat else ""
     its = "".join(f'<span class="hm-meta__it">{x}</span>' for x in partes)
     h = ' aria-hidden="true"' if oculta else ""
     return f'<p class="hm-cromo__meta hm-meta"{h}><span class="hm-meta__txt"><span class="hm-meta__in">{c}{its}</span></span>{fin}</p>'
@@ -155,8 +150,6 @@ def portada_apertura():
         f'<h2 class="hm-hero__h" id="hero-title"><a href="video.html"><span class="visually-hidden">Video: {TITULAR_PROGRAMA}</span>'
         f'<span aria-hidden="true">{palabras}</span></a></h2>'
         f'<div class="hm-hero__acts"><a class="btn btn--secondary btn--lg btn--wide hm-cta" href="video.html">{ico("play-fill")}Ver en YouTube</a></div>'
-        '<p class="hm-next"><span class="hm-next__l">Próximo programa</span><span class="hm-next__v"><time datetime="2026-11-17T10:00">Martes 17 de noviembre, 10:00 a. m.</time></span>'
-        '<span class="hm-next__d">Con la previa de Chile vs. Colombia, que se juega ese día a las 6:00 p. m.</span></p>'
         '</div>'
         f'<div class="hm-hero__strip"><h3 class="hm-hero__sh">{diagonales()}Así va cada mañana</h3>'
         f'<ol class="hm-slots" role="list">{franjas}</ol></div>'
@@ -164,22 +157,22 @@ def portada_apertura():
 
 
 def portada_hoy():
-    """Papel · Tira de la Fecha (Datafactory) y «Últimas noticias» como cromos numerados (fuente única NOTICIAS_DIA_*)."""
+    """Papel · Tira de la Fecha (Datafactory) y «Últimas noticias» como cromos (fuente única NOTICIAS_DIA_*)."""
     con_foto = {t[1] for t in C.NOTICIAS_DIA_FOTO}
     items = []
-    for n, (url, clave, tema, titulo, meta) in enumerate(C.NOTICIAS_DIA_FOTO + C.NOTICIAS_DIA_ESCUDO, 1):
+    for url, clave, tema, titulo, meta in C.NOTICIAS_DIA_FOTO + C.NOTICIAS_DIA_ESCUDO:
         cuando = meta.split(" · ")[0]
         ventana = (f'<div class="hm-cromo__win">{foto(clave, "hm-cromo__img")}</div>' if clave in con_foto else
                    f'<div class="hm-cromo__win hm-cromo__win--crest">{escudo(clave, "hm-cromo__crest")}</div>')
         items.append(cromo(f'{ventana}<h3 class="hm-cromo__t"><a class="hm-stretch" href="{e(url)}">{e(titulo)}</a></h3>'
-                           f'{linea_meta([cuando], cat=e(tema), fin=numero(n))}', "hm-cromo--news"))
+                           f'{linea_meta([cuando], cat=e(tema))}', "hm-cromo--news"))
     accion = f'<a class="link-action" href="noticias.html"><span class="btn__txt">Ver todas las noticias</span>{ico("arrow-right")}</a>'
     return (
         '<section class="hm-paper hm-today" aria-labelledby="hm-news">'
         f'<div class="container hm-tira" id="partidos-fecha">{C.tira_partidos("datafactory")}</div>'
         '<div class="container hm-news" data-module="M2">'
         f'{cabecera_bloque("Últimas noticias", "hm-news", accion)}'
-        f'<div class="hm-shelf" role="region" aria-label="Últimas noticias" tabindex="0"><ol class="hm-album" role="list">{"".join(items)}</ol></div>'
+        f'<div class="hm-shelf" role="region" aria-label="Últimas noticias" tabindex="0" data-rail-track><ol class="hm-album" role="list">{"".join(items)}</ol></div>'
         '</div></section>')
 
 
@@ -253,10 +246,10 @@ def portada_junior():
 def portada_datos():
     """Papel · L1 clasificación (Datafactory) en card suave con la pauta lateral, y L4 mercado en cromos de jugador."""
     cards = []
-    for n, (st, kc, dt, when, nombre, de, a) in enumerate(MERCADO, 1):
+    for st, kc, dt, when, nombre, de, a in MERCADO:
         tipo = "Llega a Junior. " if a == "junior" else "Entre otros clubes. "
         estado = f'<span class="hm-sq hm-sq--{kc}" aria-hidden="true"></span>{st}'
-        meta = linea_meta([f'<time datetime="{dt}">{when}</time>'], cat=estado, fin=numero(n))
+        meta = linea_meta([f'<time datetime="{dt}">{when}</time>'], cat=estado)
         cards.append(cromo(
             f'<div class="hm-cromo__win hm-cromo__win--pair" aria-hidden="true">{escudo(de, "hm-pair__img")}{ico("arrow-right", "icon hm-pair__arr")}{escudo(a, "hm-pair__img")}</div>'
             f'<h3 class="hm-cromo__t hm-cromo__t--name"><a class="hm-stretch" href="mercado.html">{nombre}</a></h3>'
@@ -305,13 +298,13 @@ def portada_programa():
 
 
 def portada_shorts():
-    """Papel · M6 Shorts: carril de cromos verticales (foto, título y la línea de meta con duración y número) con flechas (main.js §6b)."""
+    """Papel · M6 Shorts: carril de cromos verticales (foto, título y la duración) con flechas y barra de posición (main.js §6)."""
     total = sum(s[2] for s in SHORTS)
     items = "".join(
         f'<li class="hm-cromo hm-cromo--short"><div class="hm-cromo__win hm-cromo__win--tall">{foto(img, "hm-cromo__img")}</div>'
         f'<h3 class="hm-cromo__t"><a class="hm-stretch" href="shorts.html"><span class="visually-hidden">Video: {pre}</span>{t}<span class="visually-hidden">, {sec} segundos</span></a></h3>'
-        f'{linea_meta([d], fin=numero(n), oculta=True)}</li>'
-        for n, (img, d, sec, pre, t) in enumerate(SHORTS, 1))
+        f'{linea_meta([d], oculta=True)}</li>'
+        for img, d, sec, pre, t in SHORTS)
     flechas = (f'<div class="hm-arrows"><button class="icon-btn" type="button" data-rail-prev aria-controls="hm-shorts-track">{ico("caret-left")}<span class="visually-hidden">Shorts anteriores</span></button>'
                f'<button class="icon-btn" type="button" data-rail-next aria-controls="hm-shorts-track">{ico("caret-right")}<span class="visually-hidden">Shorts siguientes</span></button></div>')
     herramientas = '<div class="hm-tools">' + flechas + boton("Ver todos", "shorts.html", sr=" los Shorts") + "</div>"

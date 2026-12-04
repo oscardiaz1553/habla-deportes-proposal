@@ -367,6 +367,31 @@
     sync();
   });
 
+  /* 6b. Barra de posición de los carriles [data-rail-track] (noticias, Shorts, tira de partidos): pista fina bajo el
+        carril con un pulgar del ancho de la parte visible que sigue el scroll (flechas, táctil, teclado). Decorativa
+        (aria-hidden: el carril ya es una región navegable); oculta si el carril no desborda. */
+  $$('[data-rail-track]').forEach(function (track) {
+    var bar = document.createElement('div');
+    bar.className = 'rail-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<span class="rail-bar__thumb"></span>';
+    track.insertAdjacentElement('afterend', bar);
+    var thumb = bar.firstChild, frame = 0;
+    var draw = function () {
+      frame = 0;
+      var max = track.scrollWidth - track.clientWidth;
+      bar.hidden = max <= 1;
+      if (bar.hidden) return;
+      var w = bar.clientWidth * track.clientWidth / track.scrollWidth;
+      thumb.style.width = w + 'px';
+      thumb.style.transform = 'translateX(' + (bar.clientWidth - w) * Math.min(1, track.scrollLeft / max) + 'px)';
+    };
+    var queue = function () { if (!frame) frame = requestAnimationFrame(draw); };
+    track.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    draw();
+  });
+
   /* 7. Estado «en vivo» del programa (transmisión de YouTube, 06 D1).
         Sin reproductor de audio acoplado: el play lleva a En vivo / YouTube. */
   var html = document.documentElement;

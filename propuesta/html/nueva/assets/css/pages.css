@@ -401,22 +401,20 @@
 .hm-cromo__t--lg { font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem); }
 .hm-cromo__dek { padding-inline: 8px; color: var(--gray-700); font-size: var(--fs-body); line-height: 1.45; }
 .hm-cromo__meta { margin-top: auto; padding-inline: 8px; color: var(--gray-600); font-size: var(--fs-meta); line-height: 1.4; }
-/* Línea de meta del cromo (aprobada: opciones/cromo-categoria, alternativa c «En la línea de meta»): la foto abre el
-   cromo y la categoría viaja bajo el titular, en azul (Inter 500), con el tiempo en gris tras un punto medio y el
-   número de álbum a la derecha en la misma línea base. Si los datos no caben, cada uno baja entero y el punto medio
-   que quedaría al inicio de línea cae fuera del recorte (margen negativo + overflow: clip); el número se alinea
-   entonces con la última línea. */
-.hm-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: last baseline; column-gap: var(--space-1); }
-.hm-meta__txt { min-width: 0; overflow: clip; }
+/* Línea de meta del cromo (aprobada: opciones/cromo-categoria, alternativa c «En la línea de meta», sin número de
+   álbum): la foto abre el cromo y la categoría viaja bajo el titular, en azul (Inter 500), con el tiempo en gris tras
+   un punto medio. Si los datos no caben, cada uno baja entero y el punto medio que quedaría al inicio de línea cae
+   fuera del recorte (margen negativo + overflow: clip). */
+.hm-meta__txt { display: block; overflow: clip; }
 .hm-meta__in { display: flex; flex-wrap: wrap; margin-left: -16px; }
 .hm-meta__it { white-space: nowrap; }
 .hm-meta__it::before { content: "·"; display: inline-block; width: 16px; text-align: center; color: var(--gray-600); }
 .hm-meta__cat { color: var(--pk-azul); font-weight: var(--fw-medium); }
 /* Cromo estrecho (≤ 250 px: noticias de 1024 a 1279, mercado en móvil): la categoría siempre en su propia línea y debajo
-   el tiempo con el número, para que todos los cromos de una fila se lean igual */
+   el tiempo, para que todos los cromos de una fila se lean igual (sin ella, «Rival de Junior · Hace 12 horas» baja y
+   «Datos · Hace 11 horas» no) */
 .hm-cromo { container-type: inline-size; }
 @container (max-width: 250px) { .hm-meta__cat { flex-basis: 100%; } }
-.hm-num { font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 1.5rem; line-height: 1; color: var(--pk-azul); font-variant-numeric: tabular-nums; }
 /* Estado del fichaje: cuadrado de 8 px delante del texto (relleno marino = Cerrado, celeste = Negociando, círculo = Rumor) */
 .hm-sq { display: inline-block; width: 8px; height: 8px; margin-right: var(--space-1); vertical-align: .06em; }
 .hm-sq--closed { background: var(--pk-marino); }
@@ -452,10 +450,6 @@
 .hm-hero__h a:is(:hover, :focus-visible) .hm-key::before { background: var(--brand-100); }
 .hm-hero__acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); width: 100%; }
 .hm-hero__acts .hm-cta { flex: 1 1 auto; }
-.hm-next { display: grid; gap: 4px; }
-.hm-next__l { color: var(--brand-100); font-size: var(--fs-meta); }
-.hm-next__v { color: var(--white); font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 1.5rem; line-height: 1.1; }
-.hm-next__d { color: var(--brand-100); font-size: var(--fs-meta); line-height: 1.45; }
 .hm-hero__sh { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 1.75rem; line-height: 1.1; }
 .hm-hero__sh .hm-diag { position: static; z-index: auto; flex: none; }
 .hm-slots { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
@@ -674,7 +668,8 @@
 .hm-eps { display: grid; gap: var(--space-2); }
 .hm-cromo--ep { min-height: 200px; padding: var(--space-2) var(--space-1) var(--space-2); }
 .hm-cromo__t--ep { font-size: clamp(1.5rem, 1.3rem + .6vw, 1.875rem); line-height: 1; }
-.hm-cromo--ep .hm-meta { align-items: center; }
+/* Capítulo: fecha · duración y el play a la derecha */
+.hm-cromo--ep .hm-meta { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-1); }
 .hm-ep__play { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--brand-900); color: var(--white); }
 .hm-ep__play--sm { width: 36px; height: 36px; }
 .hm-ep__play--sm .icon { width: 16px; height: 16px; }

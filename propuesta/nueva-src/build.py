@@ -144,7 +144,12 @@ def main():
         if viejo.stem not in slugs:
             viejo.unlink()
             print(f"  (eliminada la salida obsoleta {viejo.name})")
-    nuevas = imagenes.convertir(usadas, SALIDA / "assets" / "img")
+    # Imágenes que siguen usando las páginas estáticas que no genera el build (opciones/): no se borran
+    otras = set()
+    for f in SALIDA.rglob("*.html"):
+        if f.parent != SALIDA:
+            otras |= set(re.findall(r"assets/img/([\w.-]+\.webp)", f.read_text(encoding="utf-8")))
+    nuevas = imagenes.convertir(usadas, SALIDA / "assets" / "img", conservar=otras)
     print(f"Imágenes: {len(usadas)} usadas, {len(nuevas)} convertidas en esta pasada.")
     if errores:
         print("\nERRORES:")

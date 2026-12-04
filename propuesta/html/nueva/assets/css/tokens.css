@@ -59,6 +59,9 @@
   /* Rojo de Junior (escudo y camiseta): acento solo en los módulos del equipo. Blanco sobre junior-600 = 5.9:1 */
   --junior-600: #C8202F;
   --junior-700: #A5192A;
+  /* Amarillo de la Selección: solo en los módulos de la Selección (texto gray-900 o brand-900 encima, nunca blanco) */
+  --sel-300: #FCD116;
+  --sel-500: #E0B400;
   --live-600:  #D42318;
   --live-700:  #B81D14;  /* hover del enlace "en vivo" */
 
@@ -83,6 +86,12 @@
   /* Azul suave de las cards y paneles claros de la portada (sistema «Solo acentos», bloques-3c).
      Un único punto de cambio. gray-900 encima 15,3:1, gray-700 8,3:1, gray-600 5,8:1, brand-700 9,8:1. */
   --card-soft: var(--brand-50);
+  /* Paquete gráfico del directo (hero de la portada, aprobado en opciones/bento-4): card del reproductor,
+     pantalla, acentos y marcadores. Blanco sobre --pk-marino 15,6:1; --pk-marino sobre --pk-celeste 4,7:1. */
+  --pk-marino:  #09233C;
+  --pk-hondo:   #041934;
+  --pk-azul:    #1B5A83;
+  --pk-celeste: #2B94CE;
   --card-soft-inner: var(--brand-100);  /* tesela dentro de una card suave (próximo programa, dónde verlo) */
   --color-scrim:           rgba(15, 33, 51, 0.56); /* fondo tras hoja inferior móvil */
 

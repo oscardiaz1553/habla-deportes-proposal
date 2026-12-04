@@ -134,34 +134,20 @@ def carril_shorts(id, titulo, enlace, texto_enlace, items):
         f'<ul class="rail__track" id="{id}" role="list" aria-labelledby="{hid}">{contenido}</ul></div>')
 
 
-def tarjeta_escudo(url, equipo_clave, tema, titulo, meta):
-    """Noticia sin foto: el escudo del equipo sobre superficie sutil (01 §7: sin foto no hay
-    recuadro celeste ni foto repetida). Mismo cuerpo que `tarjeta`."""
-    return (
-        f'<article class="story-card story-card--crest">'
-        f'<div class="story-card__media media media--crest" aria-hidden="true">{escudo(equipo_clave, "crest crest--xl")}</div>'
-        f'<div class="story-card__body">'
-        f'<p class="topic">{e(tema)}</p>'
-        f'<h3 class="story-card__title"><a class="stretched-link" href="{e(url)}">{e(titulo)}</a></h3>'
-        f'<p class="meta">{meta}</p>'
-        f'</div></article>')
-
-
-def carrusel_noticias(id, etiqueta, con_foto, con_escudo):
-    """Carrusel de noticias: tres a la vista en escritorio, deslizable en móvil, con flechas.
-    Reutiliza el mecanismo `data-rail` de los Shorts.
-    con_foto: [(url, foto, tema, titulo, meta)] · con_escudo: [(url, equipo, tema, titulo, meta)]."""
-    tarjetas = ([tarjeta(*t, prioridad=True) for t in con_foto]
-                + [tarjeta_escudo(*t) for t in con_escudo])
-    items = "".join(f'<li class="news-rail__item">{t}</li>' for t in tarjetas)
-    return (
-        f'<section class="rail rail--news news-rail" data-rail aria-label="{e(etiqueta)}">'
-        f'<div class="rail__controls">'
-        f'<button class="icon-btn" type="button" data-rail-prev aria-controls="{id}">'
-        f'{icono("caret-left")}<span class="visually-hidden">Noticias anteriores</span></button>'
-        f'<button class="icon-btn" type="button" data-rail-next aria-controls="{id}">'
-        f'{icono("caret-right")}<span class="visually-hidden">Noticias siguientes</span></button></div>'
-        f'<ul class="rail__track" id="{id}" role="list">{items}</ul></section>')
+# Noticias del día de la portada: fuente única de «Últimas noticias» (cromos de portada.portada_hoy).
+# Ordenadas de la más reciente a la más antigua. Datos de ejemplo.
+NOTICIAS_DIA_FOTO = [
+    ("articulo.html", "seleccion-once", "Selección", "La lista para Perú y Chile: cinco novedades y una ausencia que se discute", "<time datetime='2026-11-06T15:10-05:00'>Hace 5 horas</time> · 6 min de lectura"),
+    ("mercado.html", "junior-plantel-trofeo", "Fichajes", "Junior negocia un extremo con pasado europeo: qué está firmado y qué no", "<time datetime='2026-11-06T12:00-05:00'>Hace 8 horas</time> · 4 min de lectura"),
+    ("datos.html#posiciones", "junior-escudo-bandera", "Datos", "Junior, 14.º con 22 puntos: las cuatro cifras que explican su momento", "<time datetime='2026-11-06T09:30-05:00'>Hace 11 horas</time> · 3 min de lectura"),
+]
+NOTICIAS_DIA_ESCUDO = [
+    ("articulo.html", "nacional", "Rival de Junior", "Nacional lidera la Liga con 36 puntos: qué lo sostiene arriba", "Hace 12 horas · 3 min de lectura"),
+    ("partido.html", "colombia", "Selección", "Colombia vs. Perú: horario, canal y dónde verlo", "Hace 14 horas · 2 min de lectura"),
+    ("mercado.html", "millonarios", "Fichajes", "Millonarios y Tolima, en la carrera por un delantero con pasado europeo", "Ayer · 4 min de lectura"),
+    ("datos.html#resultados", "america", "Liga BetPlay", "Fecha 19: los diez partidos del 12 al 14 de noviembre", "Hace 2 días · 3 min de lectura"),
+    ("datos.html#posiciones", "medellin", "Liga BetPlay", "Medellín, quinto con 29 puntos: la pelea por quedar entre los ocho", "Ayer · 3 min de lectura"),
+]
 
 
 # ==========================================================================
@@ -288,66 +274,6 @@ def _diapositivas_df():
         else:
             out.append({**base, "estado": "proximo", "cta": "Ver la previa", "cuenta": k == 0})
     return out
-
-
-def partido_junior(foto_clave="junior-bicampeon"):
-    """«El partido de Junior»: póster editorial (foto a color, bloque azul con titular, marcador y tres cifras
-    de la tabla) con la pieza de patrocinio al lado (322×424; 320×100 debajo en móvil). Datos: Datafactory."""
-    p = next(x for x in DF["partidos"] if "junior" in (x["local"], x["visitante"]))
-    tor = DF["torneo"]
-    tabla = {f["equipo"]: f for f in DF["tabla"]}
-    jr, octavo = tabla["junior"], next(f for f in DF["tabla"] if f["pos"] == 8)
-    loc, vis = equipo(p["local"]), equipo(p["visitante"])
-    rival_k = p["local"] if p["visitante"] == "junior" else p["visitante"]
-    rival = equipo(rival_k)
-    goles_jr, goles_rv = (p["gv"], p["gl"]) if p["visitante"] == "junior" else (p["gl"], p["gv"])
-    ref = _df_ref()
-    cuando = f'{dia_corto(p["dia"], ref=ref, mayus=False)}, {hora(p["hora"]).replace(" ", chr(160))}'
-    de_visita = p["visitante"] == "junior"
-    if goles_jr > goles_rv:
-        donde = f'en {rival["corto"]}' if de_visita else f'ante {rival["corto"]}'
-        titulo = f'Junior ganó {e(donde)} y <span class="rx-strip rx-strip--paper">se acerca</span> a los ocho'
-    elif goles_jr < goles_rv:
-        titulo = f'Junior cayó con {e(rival["corto"])} y <span class="rx-strip rx-strip--paper">se aleja</span> de los ocho'
-    else:
-        titulo = f'Junior empató con {e(rival["corto"])} y <span class="rx-strip rx-strip--paper">sigue</span> lejos de los ocho'
-    lector = f'{loc["corto"]} {p["gl"]}, {vis["corto"]} {p["gv"]}'
-
-    # orden visual local - visitante: el nombre va junto a su cifra
-    marcador = (f'<span class="pj__score__t" aria-hidden="true">{e(loc["corto"])}</span>'
-                f'<span class="pj__score__n{" is-win" if p["gl"] > p["gv"] else ""}" aria-hidden="true">{p["gl"]}</span>'
-                f'<span class="pj__score__sep" aria-hidden="true"></span>'
-                f'<span class="pj__score__n{" is-win" if p["gv"] > p["gl"] else ""}" aria-hidden="true">{p["gv"]}</span>'
-                f'<span class="pj__score__t" aria-hidden="true">{e(vis["corto"])}</span>')
-    return (
-        '<section class="pj" aria-labelledby="pj-t">'
-        '<div class="pj__poster">'
-        f'<div class="pj__photo" aria-hidden="true">{img(foto_clave, decorativa=True, repite=True)}'
-        f'<span class="pj-sticker pj__st-jr">{escudo("junior", "pj-sticker__img")}</span>'
-        f'<span class="pj-sticker pj__st-rv">{escudo(rival_k, "pj-sticker__img")}</span>'
-        '<span class="pj__tape"></span></div>'
-        '<div class="pj__panel">'
-        '<p class="pj__tag">El partido de Junior</p>'
-        f'<h2 class="pj__title" id="pj-t">{titulo}</h2>'
-        f'<p class="pj__score"><span class="visually-hidden">{e(lector)}</span>{marcador}</p>'
-        f'<p class="pj__meta">{e(tor["nombre"])} · Fecha {tor["fecha"]} · {e(cuando)}</p>'
-        '<ul class="pj__facts" role="list">'
-        f'<li><span class="pj__facts__n">{jr["pos"]}.º</span><span class="pj__facts__l">en la tabla</span></li>'
-        f'<li><span class="pj__facts__n">{jr["pts"]}</span><span class="pj__facts__l">puntos</span></li>'
-        f'<li><span class="pj__facts__n">{octavo["pts"] - jr["pts"]}</span><span class="pj__facts__l">pts del 8.º</span></li>'
-        '</ul>'
-        '<div class="pj__actions">'
-        f'<a class="btn btn--primary btn--jr btn--on-dark btn--end btn--wide pj__btn" href="partido.html">Ver la crónica{icono("arrow-right")}'
-        f'<span class="visually-hidden">: {e(lector)}</span></a>'
-        f'<a class="pj__link" href="datos.html#hoy">Todos los partidos de la fecha{icono("caret-right", "icon icon--sm")}</a>'
-        '</div></div></div>'
-        '<aside class="pj-sp" aria-label="Publicidad de la sección" data-slot="banner">'
-        '<p class="pj-sp__label">Publicidad</p>'
-        '<a class="pj-sp__frame" href="contacto.html#publicidad">'
-        '<span class="pj-sp__lead">Tu marca, al lado del partido de Junior</span>'
-        '<span class="pj-sp__size"><span class="pj-sp__lg">322 × 424</span><span class="pj-sp__sm">320 × 100</span></span>'
-        f'<span class="pj-sp__cta">Cómo anunciar aquí{icono("caret-right", "icon icon--sm")}</span></a></aside>'
-        '</section>')
 
 
 def centro_partidos(patrocinio="transelca", datos="ejemplo"):
@@ -1516,8 +1442,8 @@ def tira_partidos(datos="datafactory"):
 
 
 REGISTRO = {f.__name__: f for f in [
-    foto, ico, rotulo, fuente, fuente_datafactory, ejemplo, live_pill, tarjeta, tarjeta_escudo, carrusel_noticias, short, carril_shorts, programa, titulares,
-    centro_partidos, partido_junior, franja_dias, resultados, proximos_partidos, tabla_posiciones, goleadores, estadisticas,
+    foto, ico, rotulo, fuente, fuente_datafactory, ejemplo, live_pill, tarjeta, short, carril_shorts, programa, titulares,
+    centro_partidos, franja_dias, resultados, proximos_partidos, tabla_posiciones, goleadores, estadisticas,
     tarjeta_en_vivo, tira_partidos, racha, mercado, escaleta, estado_aire, en_vivo_ahora, reproductor_youtube, parrilla_semanal,
     programas_anteriores, participa, noticias_hub, noticias_por_tema, aliados, siguenos, encuesta, boletin,
     efemeride, pauta, sello, migas, compartir, caja_datos_junior, etiquetas, chips_torneos, en_construccion,
@@ -1535,3 +1461,8 @@ def _unir_registros():
             continue
         REGISTRO.update(getattr(m, "REGISTRO_" + mod[-1].upper(), {}))
 _unir_registros()
+
+
+# --- Componentes de la portada «Estudio» (portada.py): se importan al final porque usan las piezas de este módulo ---
+from portada import REGISTRO_PORTADA  # noqa: E402
+REGISTRO.update(REGISTRO_PORTADA)

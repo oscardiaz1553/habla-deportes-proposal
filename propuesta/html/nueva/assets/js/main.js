@@ -346,9 +346,9 @@
     syncMotion();
   });
 
-  /* 6. Carril con flechas (Shorts) ------------------------------------------- */
+  /* 6. Carril con flechas (Shorts; en la portada, el carril de cromos con la pista [data-rail-track]) */
   $$('[data-rail]').forEach(function (rail) {
-    var track = $('.rail__track', rail);
+    var track = $('[data-rail-track], .rail__track', rail);
     var prev = $('[data-rail-prev]', rail);
     var next = $('[data-rail-next]', rail);
     var sync = function () {
@@ -554,106 +554,32 @@
     if (aviso) aviso.hidden = t === 'liga';
   }
 
-  /* 8. Escenario de video de la portada (M1): autoplay SILENCIADO; el audio lo activa el visitante.
-        Transmisión en vivo cuando está al aire; si no, el último programa. YouTube IFrame API por
-        postMessage (enablejsapi=1). No se carga con «reducir movimiento», ahorro de datos ni en
-        file:// (YouTube no incrusta sin origen): queda la portada con play al video. */
-  var hero = $('[data-hero-player]');
-  if (hero) {
-    var stage = hero.closest('.hero-stage');
-    var heroChip = $('[data-hero-chip]', hero);
-    var heroCtl = $('[data-hero-controls]', hero);
-    var soundBtn = $('[data-hero-sound]', hero);
-    var pauseBtn = $('[data-hero-pause]', hero);
+  /* 8. Reproductor de la portada (M1): controles nativos de YouTube (controls=1), autoplay SILENCIADO.
+        Transmisión en vivo cuando el programa está al aire (data-aire, §7); si no, el último programa.
+        No se carga con «reducir movimiento», ahorro de datos ni en file:// (YouTube no incrusta sin
+        origen): queda la portada con play que lleva al video. */
+  var heroPlayer = $('[data-hero-player]');
+  var heroConn = navigator.connection || {};
+  if (heroPlayer && location.protocol !== 'file:' && !reduce.matches && !heroConn.saveData) {
     var heroLive = html.getAttribute('data-aire') === 'si';
-    if (heroLive && heroChip) {
-      heroChip.textContent = 'En vivo';
-      heroChip.classList.add('hero-stage__chip--live');
-    }
-    var conn = navigator.connection || {};
-    if (location.protocol !== 'file:' && !reduce.matches && !conn.saveData) {
-      var vid = hero.getAttribute('data-video');
-      var chan = hero.getAttribute('data-channel');
-      var base = 'https://www.youtube-nocookie.com/embed/';
-      var q = 'autoplay=1&mute=1&controls=0&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&hl=es&disablekb=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
-      var frameEl = document.createElement('iframe');
-      frameEl.src = heroLive ? base + 'live_stream?channel=' + chan + '&' + q : base + vid + '?' + q + '&loop=1&playlist=' + vid;
-      frameEl.title = 'Video de portada de Habla Deportes (comienza sin sonido)';
-      frameEl.allow = 'autoplay; encrypted-media; picture-in-picture';
-      frameEl.setAttribute('tabindex', '-1');
-      $('[data-hero-frame]', hero).insertBefore(frameEl, $('[data-hero-poster]', hero));
-      var cmd = function (fn, args) {
-        if (frameEl.contentWindow) frameEl.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: args || [] }), '*');
-      };
-      var muted = true, userPaused = false, playing = false;
-      var noCaptions = function () {
-        cmd('unloadModule', ['captions']);
-        cmd('unloadModule', ['cc']);
-        cmd('setOption', ['captions', 'track', {}]);
-      };
-      frameEl.addEventListener('load', function () {
-        frameEl.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1 }), '*');
-        /* YouTube puede volver a activar los subtítulos del visitante cuando cargan: se reintenta
-           cada 1,5 s mientras la página esté abierta (un mensaje ligero, sin efecto si ya están fuera). */
-        noCaptions();
-        window.setInterval(noCaptions, 1500);
-      });
-      /* Portada dinámica: con el video en marcha el texto del hero se aparta (data-hero-text="oculto"); vuelve
-         al pausar, al terminar, con hover o foco (CSS) y, en pantallas sin hover, con un toque sobre el video.
-         Si YouTube no arranca (autoplay bloqueado) nunca se oculta. */
-      var setTxt = function (show) { stage.setAttribute('data-hero-text', show ? 'visible' : 'oculto'); };
-      var tap = document.createElement('button');
-      tap.type = 'button';
-      tap.className = 'hero-stage__tap';
-      tap.setAttribute('data-hero-tap', '');
-      tap.setAttribute('aria-hidden', 'true');
-      tap.tabIndex = -1;
-      tap.addEventListener('click', function () {
-        if (!playing || userPaused) return;
-        setTxt(stage.getAttribute('data-hero-text') !== 'visible');
-      });
-      $('[data-hero-frame]', hero).insertBefore(tap, heroCtl);
-      window.addEventListener('message', function (ev) {
-        if (ev.source !== frameEl.contentWindow) return;
-        var d; try { d = JSON.parse(ev.data); } catch (x) { return; }
-        if (d && d.event === 'onStateChange') noCaptions();
-        var st = d && d.info && d.info.playerState;
-        if (d && (d.event === 'onStateChange' ? d.info === 1 : st === 1) && !playing) {
-          playing = true;
-          /* Sin subtítulos por defecto: cc_load_policy=0 no basta si el visitante tiene
-             «mostrar siempre subtítulos» en YouTube; se descargan los módulos de subtítulos. */
-          noCaptions();
-          stage.classList.add('is-playing');
-          heroCtl.hidden = false;
-          if (!userPaused) setTxt(false);
-        }
-        /* Solo las transiciones (onStateChange) mueven el texto: 1 reproduce, 2 pausa, 0 fin */
-        if (d && d.event === 'onStateChange' && playing) {
-          if (d.info === 1 && !userPaused) setTxt(false);
-          if (d.info === 2 || d.info === 0) setTxt(true);
-        }
-      });
-      soundBtn.addEventListener('click', function () {
-        muted = !muted;
-        if (muted) { cmd('mute'); } else { cmd('unMute'); cmd('setVolume', [100]); if (userPaused) { cmd('playVideo'); userPaused = false; pauseBtn.setAttribute('aria-pressed', 'false'); } }
-        soundBtn.setAttribute('aria-pressed', String(!muted));
-        $('[data-hero-sound-label]', hero).textContent = muted ? 'Activar sonido' : 'Silenciar';
-      });
-      pauseBtn.addEventListener('click', function () {
-        userPaused = !userPaused;
-        cmd(userPaused ? 'pauseVideo' : 'playVideo');
-        pauseBtn.setAttribute('aria-pressed', String(userPaused));
-        setTxt(userPaused);
-        $('[data-hero-pause-label]', hero).textContent = userPaused ? 'Reanudar el video' : 'Pausar el video';
-      });
-      /* Fuera de pantalla se pausa (ahorra datos y evita audio de un video que no se ve) */
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (en) {
-          if (!playing || userPaused) return;
-          cmd(en[0].isIntersecting ? 'playVideo' : 'pauseVideo');
-        }, { threshold: 0.25 }).observe(hero);
-      }
-    }
+    var heroQ = 'autoplay=1&mute=1&controls=1&playsinline=1&rel=0&iv_load_policy=3&hl=es';
+    var heroBase = 'https://www.youtube-nocookie.com/embed/';
+    var heroFrame = document.createElement('iframe');
+    heroFrame.src = heroLive
+      ? heroBase + 'live_stream?channel=' + heroPlayer.getAttribute('data-channel') + '&' + heroQ
+      : heroBase + heroPlayer.getAttribute('data-video') + '?' + heroQ;
+    heroFrame.title = heroLive ? 'Habla Deportes en vivo (comienza sin sonido)' : 'Video del último programa de Habla Deportes (comienza sin sonido)';
+    heroFrame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    heroFrame.setAttribute('allowfullscreen', '');
+    heroPlayer.replaceChild(heroFrame, $('[data-hero-poster]', heroPlayer));
+  }
+
+  /* 8b. Acentos animados de la apertura (círculos y puntos): se pausan con .is-offscreen cuando no se ve */
+  var heroSec = $('.hm-hero');
+  if (heroSec && 'IntersectionObserver' in window && !reduce.matches) {
+    new IntersectionObserver(function (en) {
+      heroSec.classList.toggle('is-offscreen', !en[0].isIntersecting);
+    }).observe(heroSec);
   }
 
   /* Tira de partidos de la portada: las flechas desplazan la fila y se apagan en los extremos */
@@ -687,29 +613,3 @@
     caja.scrollTop = Math.max(0, fila.offsetTop - caja.clientHeight / 2 + fila.offsetHeight / 2 - (cab ? cab.offsetHeight : 0) / 2);
   });
 })();
-
-/* M6 · Shorts: carril con flechas y barra de duración */
-(function () {
-          var s = document.querySelector('[data-sh]'); if (!s) return;
-          var t = s.querySelector('.sh-viewport'), prev = s.querySelector('[data-sh-prev]'), next = s.querySelector('[data-sh-next]');
-          var items = s.querySelectorAll('.sh-item'), segs = s.querySelectorAll('.sh-seg');
-          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-          function sync() {
-            var max = t.scrollWidth - t.clientWidth;
-            s.classList.toggle('is-static', max <= 1);
-            prev.disabled = t.scrollLeft <= 5; next.disabled = t.scrollLeft >= max - 5;
-            var box = t.getBoundingClientRect();
-            items.forEach(function (it, i) {
-              var r = it.getBoundingClientRect(), seen = Math.min(r.right, box.right) - Math.max(r.left, box.left);
-              if (segs[i]) segs[i].classList.toggle('is-on', seen > r.width * 0.5);
-            });
-          }
-          function step(d) {
-            var it = t.querySelector('.sh-item'), gap = parseFloat(getComputedStyle(t.firstElementChild).columnGap) || 0;
-            t.scrollBy({ left: d * (it ? it.getBoundingClientRect().width + gap : t.clientWidth * .8), behavior: reduce.matches ? 'auto' : 'smooth' });
-          }
-          prev.addEventListener('click', function () { step(-1); });
-          next.addEventListener('click', function () { step(1); });
-          t.addEventListener('scroll', sync, { passive: true });
-          window.addEventListener('resize', sync); sync();
-        })();

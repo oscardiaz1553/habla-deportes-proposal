@@ -210,7 +210,7 @@ time,
 .source-note {
   margin-top: var(--space-1);
   color: var(--color-text-muted);
-  font-size: var(--fs-label);
+  font-size: var(--fs-meta); /* 14: antes 12 (texto mínimo de la casa) */
   font-weight: var(--fw-medium);
   line-height: var(--lh-ui);
 }

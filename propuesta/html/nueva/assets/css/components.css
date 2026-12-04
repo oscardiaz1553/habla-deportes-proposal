@@ -2142,6 +2142,12 @@
 /* --------------------------------------------------------------------------
    6.9 · Tabla de posiciones (lateral compacta y completa)
    -------------------------------------------------------------------------- */
+/* Tabla completa con scroll interno (tabla_posiciones(scroll=True)): cabecera fija y Junior a la vista (main.js) */
+.standings-scroll { max-height: 560px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--gray-300) transparent; }
+.standings-scroll .standings thead th { position: sticky; top: 0; z-index: 1; background: var(--white); }
+.standings-scroll:focus-visible { outline: var(--focus-width) solid var(--color-focus); outline-offset: 2px; }
+@media (max-width: 1023px) { .standings-scroll { max-height: 440px; } }
+
 .standings {
   font-size: var(--fs-meta);
   font-variant-numeric: var(--numeric);
@@ -2159,7 +2165,7 @@
 .standings thead th {
   height: var(--space-4);
   color: var(--color-text-muted);
-  font-size: var(--fs-label);
+  font-size: var(--fs-meta); /* 14: antes 12 (texto mínimo de la casa) */
   font-weight: var(--fw-semibold);
   letter-spacing: var(--ls-label);
   text-transform: none;
@@ -2214,7 +2220,7 @@
   align-items: center;
   margin-top: var(--space-1);
   color: var(--color-text-muted);
-  font-size: var(--fs-label);
+  font-size: var(--fs-meta); /* 14: antes 12 (texto mínimo de la casa) */
   font-weight: var(--fw-medium);
 }
 
@@ -2303,7 +2309,7 @@
   align-items: center;
   gap: var(--space-half);
   color: var(--color-text-muted);
-  font-size: var(--fs-label);
+  font-size: var(--fs-meta); /* 14: antes 12 (texto mínimo de la casa) */
 }
 
 .standings--ranking td,
@@ -2678,7 +2684,7 @@
   align-items: center;
   height: var(--space-3);
   color: var(--color-text-muted);
-  font-size: var(--fs-label);
+  font-size: var(--fs-meta); /* 14: antes 12 (texto mínimo de la casa) */
   font-weight: var(--fw-medium);
 }
 
@@ -2713,7 +2719,7 @@
 .ad-slot__cta {
   flex-basis: 100%;
   color: var(--color-link);
-  font-size: var(--fs-label);
+  font-size: var(--fs-meta); /* 14: antes 12 (texto mínimo de la casa) */
   text-decoration: underline;
 }
 
@@ -2763,7 +2769,7 @@
   gap: var(--space-1);
   min-height: var(--space-6);
   color: var(--color-text-muted);
-  font-size: var(--fs-label);
+  font-size: var(--fs-meta); /* 14: antes 12 (texto mínimo de la casa) */
   font-weight: var(--fw-medium);
 }
 
@@ -2778,7 +2784,7 @@
 
 .sponsor-seal__note {
   color: var(--color-text-muted);
-  font-size: var(--fs-label);
+  font-size: var(--fs-meta); /* 14: antes 12 (texto mínimo de la casa) */
 }
 
 .sponsor-seal--on-dark {
@@ -4265,7 +4271,7 @@ html.is-menu-open {
 
 .ally__role {
   color: var(--color-text-muted);
-  font-size: var(--fs-label);
+  font-size: var(--fs-meta); /* 14: antes 12 (texto mínimo de la casa) */
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -4282,7 +4288,7 @@ html.is-menu-open {
 .allies__legal {
   margin-top: var(--space-1);
   color: var(--color-text-muted);
-  font-size: var(--fs-label);
+  font-size: var(--fs-meta); /* 14: antes 12 (texto mínimo de la casa) */
   font-weight: var(--fw-medium);
 }
 
@@ -4331,6 +4337,11 @@ html.is-menu-open {
   .site-footer__allies { padding-block: var(--space-3); }
 }
 
+/* Móvil y tableta: el pie arranca a 40 del contenido (antes 64) */
+@media (max-width: 1023px) {
+  .site-footer { padding-top: var(--space-5); }
+}
+
 /* Formulario de participación */
 .contact-form {
   display: grid;
@@ -4367,12 +4378,11 @@ html.is-menu-open {
 .site-main { padding-top: 80px; }
 html[data-page="index"] .site-main { padding-top: 0; }
 .site-header.is-stuck { box-shadow: none; }
-.site-header .masthead { position: relative; padding: 12px 12px 0; background: transparent; color: var(--white); }
-/* Canto rasgado de la casa: la barra ya no lo usa, pero sus puntos quedan aquí como única fuente (los lee el hero
-   «Apertura» vía pages.css y los generadores de opciones). */
+.site-header .masthead { position: relative; padding: 12px var(--page-margin) 0; background: transparent; color: var(--white); }
+/* Canto rasgado de la casa: la barra ya no lo usa, pero sus puntos quedan aquí como única fuente (los leen los generadores de opciones). */
 .site-header .masthead::after { content: none;
   clip-path: polygon(0.00% 0px, 1.56% 0px, 3.12% 0px, 4.69% 0px, 6.25% 0px, 7.81% 0px, 9.38% 0px, 10.94% 0px, 12.50% 0px, 14.06% 0px, 15.62% 0px, 17.19% 0px, 18.75% 0px, 20.31% 0px, 21.88% 0px, 23.44% 0px, 25.00% 0px, 26.56% 0px, 28.12% 0px, 29.69% 0px, 31.25% 0px, 32.81% 0px, 34.38% 0px, 35.94% 0px, 37.50% 0px, 39.06% 0px, 40.62% 0px, 42.19% 0px, 43.75% 0px, 45.31% 0px, 46.88% 0px, 48.44% 0px, 50.00% 0px, 51.56% 0px, 53.12% 0px, 54.69% 0px, 56.25% 0px, 57.81% 0px, 59.38% 0px, 60.94% 0px, 62.50% 0px, 64.06% 0px, 65.62% 0px, 67.19% 0px, 68.75% 0px, 70.31% 0px, 71.88% 0px, 73.44% 0px, 75.00% 0px, 76.56% 0px, 78.12% 0px, 79.69% 0px, 81.25% 0px, 82.81% 0px, 84.38% 0px, 85.94% 0px, 87.50% 0px, 89.06% 0px, 90.62% 0px, 92.19% 0px, 93.75% 0px, 95.31% 0px, 96.88% 0px, 98.44% 0px, 100.00% 0px, 100.00% calc(100% - 1.4px), 98.44% calc(100% - 3.3px), 96.88% calc(100% - 2.2px), 95.31% calc(100% - 3.6px), 93.75% calc(100% - 3.8px), 92.19% calc(100% - 0.4px), 90.62% calc(100% - 0.1px), 89.06% calc(100% - 5.0px), 87.50% calc(100% - 1.6px), 85.94% calc(100% - 1.4px), 84.38% calc(100% - 6.0px), 82.81% calc(100% - 2.8px), 81.25% calc(100% - 5.0px), 79.69% calc(100% - 2.9px), 78.12% calc(100% - 3.8px), 76.56% calc(100% - 0.9px), 75.00% calc(100% - 3.8px), 73.44% calc(100% - 5.2px), 71.88% calc(100% - 3.1px), 70.31% calc(100% - 4.4px), 68.75% calc(100% - 4.0px), 67.19% calc(100% - 0.4px), 65.62% calc(100% - 4.5px), 64.06% calc(100% - 3.5px), 62.50% calc(100% - 1.8px), 60.94% calc(100% - 0.2px), 59.38% calc(100% - 5.2px), 57.81% calc(100% - 2.8px), 56.25% calc(100% - 4.3px), 54.69% calc(100% - 5.3px), 53.12% calc(100% - 4.3px), 51.56% calc(100% - 5.5px), 50.00% calc(100% - 2.4px), 48.44% calc(100% - 4.8px), 46.88% calc(100% - 2.7px), 45.31% calc(100% - 5.6px), 43.75% calc(100% - 5.3px), 42.19% calc(100% - 0.6px), 40.62% calc(100% - 0.8px), 39.06% calc(100% - 1.3px), 37.50% calc(100% - 5.8px), 35.94% calc(100% - 2.6px), 34.38% calc(100% - 3.8px), 32.81% calc(100% - 1.8px), 31.25% calc(100% - 3.0px), 29.69% calc(100% - 2.3px), 28.12% calc(100% - 2.1px), 26.56% calc(100% - 3.5px), 25.00% calc(100% - 3.5px), 23.44% calc(100% - 5.4px), 21.88% calc(100% - 4.1px), 20.31% calc(100% - 5.6px), 18.75% calc(100% - 5.1px), 17.19% calc(100% - 5.9px), 15.62% calc(100% - 4.0px), 14.06% calc(100% - 1.0px), 12.50% calc(100% - 5.2px), 10.94% calc(100% - 5.8px), 9.38% calc(100% - 5.4px), 7.81% calc(100% - 3.4px), 6.25% calc(100% - 4.3px), 4.69% calc(100% - 1.3px), 3.12% calc(100% - 5.0px), 1.56% calc(100% - 3.4px), 0.00% calc(100% - 1.7px)); }
-.site-header .masthead__inner { position: relative; height: var(--bar-h); max-width: calc(var(--container) - 2 * var(--page-margin-lg)); margin-inline: auto;
+.site-header .masthead__inner { position: relative; height: var(--bar-h); max-width: var(--container); margin-inline: auto;
   padding-inline: 18px 6px; border-radius: var(--radius-round); background: var(--brand-800); color: var(--white); }
 .site-header.is-compact { --bar-h: 48px; --logo-h: 24px; }
 .site-header .primary-nav { position: static; background: transparent; }
@@ -4391,6 +4401,9 @@ html[data-page="index"] .site-main { padding-top: 0; }
   .site-header .search-trigger:hover { background: var(--brand-600); }
   .site-header .menu-toggle:hover { background: var(--brand-700); }
 }
+/* La barra y la hoja del menú usan los márgenes y el ancho del contenido (.container): 16 / 24 desde 600 /
+   32 desde 1024, hasta var(--container); el borde de la cápsula coincide con el del contenido. */
+@media (min-width: 600px) { .site-header .masthead { padding-inline: var(--page-margin-sm); } }
 @media (prefers-reduced-motion: no-preference) {
   .site-header .masthead__inner { transition: height var(--dur-base) var(--ease-out); }
   .site-header .masthead__logo-img { transition: height var(--dur-base) var(--ease-out); }
@@ -4428,7 +4441,8 @@ html[data-page="index"] .site-main { padding-top: 0; }
 .site-header .mega a:focus-visible { outline: var(--focus-width) solid var(--white); outline-offset: 2px; }
 .site-header .mega .btn { --b-bg: var(--brand-700); --b-fg: var(--white); --b-disc: var(--brand-900); }
 /* Hoja del menú móvil: panel flotante brand-800 con margen a los bordes y velo sólido de baja opacidad */
-.site-header .menu-sheet.mn1 { top: calc(var(--sheet-top, 68px) + 12px); right: 12px; bottom: 12px; left: 12px; border-radius: 24px; background: var(--brand-800); color: var(--white); }
+.site-header .menu-sheet.mn1 { top: calc(var(--sheet-top, 68px) + 12px); right: var(--page-margin); bottom: 12px; left: var(--page-margin); border-radius: 24px; background: var(--brand-800); color: var(--white); }
+@media (min-width: 600px) { .site-header .menu-sheet.mn1 { right: var(--page-margin-sm); left: var(--page-margin-sm); } }
 .site-header .menu-sheet.mn1 :is(a, button, p, span, input, h2, h3) { color: inherit; }
 .site-header .menu-sheet.mn1 * { border-color: var(--brand-700); }
 .site-header .menu-sheet.mn1 .mn1-search__input::placeholder { color: var(--brand-100); }
@@ -4461,7 +4475,7 @@ html[data-page="index"] .site-main { padding-top: 0; }
     white-space: nowrap;
     border: 0;
   }
-  :is(.btn, .link-action, .hero-stage__sound):has(> .btn__txt):has(> .icon, > .hero-stage__ico) {
+  :is(.btn, .link-action):has(> .btn__txt):has(> .icon) {
     position: relative;
     flex: none;
     justify-content: center;
@@ -4479,7 +4493,6 @@ html[data-page="index"] .site-main { padding-top: 0; }
   }
   .link-action--on-dark:has(> .btn__txt) { background: var(--brand-800); }
   .link-action:has(> .btn__txt) .icon { width: 20px; height: 20px; }
-  .hero-stage__sound:has(> .btn__txt) { width: var(--touch-min); min-width: var(--touch-min); }
 
   /* Acción principal de un bloque: conserva el texto y ocupa todo el ancho del bloque, disco a la derecha */
   .btn--wide { width: 100%; justify-content: space-between; }
@@ -4496,12 +4509,7 @@ html[data-page="index"] .site-main { padding-top: 0; }
    Fotos de cards y de notas: --radius-media (16) con recorte; huecos de pauta: --radius-card (24) en
    el azul suave de las cards, sin filete. El reproductor del hero tiene su propia regla.
    ========================================================================== */
-:where(main) .media:not(.hero-stage__frame), .lead-story__media { border-radius: var(--radius-media); overflow: hidden; }
+:where(main) .media, .lead-story__media { border-radius: var(--radius-media); overflow: hidden; }
 .ad-slot__frame { border: 0; border-radius: var(--radius-card); background: var(--card-soft); }
 
-/* Home, escritorio con puntero: la cápsula de la cabecera nace sin fondo sobre la portada y recupera el brand-800
-   al pasar el puntero, con foco dentro, con un menú abierto o al bajar (.is-compact), para no perder contraste. */
-@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
-  html[data-page="index"] .site-header:not(.is-compact) .masthead__inner { background: transparent; transition: background-color var(--dur-base) var(--ease-out), height var(--dur-base) var(--ease-out); }
-  html[data-page="index"] .site-header:not(.is-compact) .masthead__inner:is(:hover, :focus-within, :has([aria-expanded="true"])) { background: var(--brand-800); }
-}
+

@@ -131,7 +131,7 @@ def ruta(clave):
     return "assets/img/" + CATALOGO[clave][1]
 
 
-def convertir(claves, destino):
+def convertir(claves, destino, conservar=frozenset()):
     """Convierte a WebP (calidad 80, mismas dimensiones) solo las imágenes usadas."""
     destino.mkdir(parents=True, exist_ok=True)
     hechas = []
@@ -153,8 +153,9 @@ def convertir(claves, destino):
                 im = im.convert("RGBA" if "A" in im.getbands() else "RGB")
             im.save(o, "WEBP", quality=80, method=6)
         hechas.append(out)
-    # Limpia imágenes que ya no usa ninguna página
-    usadas = {CATALOGO[c][1] for c in claves}
+    # Limpia imágenes que ya no usa ninguna página (ni las que referencian otras páginas estáticas del sitio,
+    # p. ej. las de opciones/, que no genera el build: `conservar`)
+    usadas = {CATALOGO[c][1] for c in claves} | set(conservar)
     for f in destino.iterdir():
         if f.is_file() and f.name not in usadas:
             f.unlink()

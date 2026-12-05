@@ -34,11 +34,16 @@ MERCADO = [  # estado, clase, fecha (datetime, texto), nombre, de, a (claves de 
     ("Negociando", "talks", "2026-10-30", "Vie 30 oct", "Yair Palacios", "america", "medellin"),
     ("Cerrado", "closed", "2026-10-28", "Mié 28 oct", "Dylan Ortega", "medellin", "millonarios"),
 ]
-SHORTS = [("seleccion-tecnico-zona", "0:44", 44, "", "Qué significa «oxigenar» una lista"),
-          ("banderas-junior-millonarios", "0:48", 48, "", "Tres datos de la Fecha 19 en menos de un minuto"),
-          ("banderas-colombia-peru", "0:33", 33, "", "Así se prepara la hinchada para Colombia vs. Perú"),
-          ("seleccion-derrota", "0:19", 19, "Pregunta del día: ", "¿Qué lateral izquierdo quieres ver?"),
-          ("invitado-estudio", "0:36", 36, "", "¿Titular o suplente? El debate del extremo")]
+# Shorts reales del canal de Habla Deportes (feed público de YouTube, UCm_25dALt4-r7C0wSsbaxzA): id, fecha y título tal como los publicó el canal (sin emojis)
+SHORTS = [("lOLQC6T24H8", "2026-12-04", "¿Duvan Vergara y Agustín Martegani a Junior? ¿Solo si aprueban inscribir 30 jugadores?"),
+          ("NleEjkqoSLs", "2026-12-04", "¿Cuántos cupos le quedan a Junior para contratar?"),
+          ("HcG5KR-kAFg", "2026-12-03", "“No me consta, pero gusta informarme”: Jorge Bava sobre casos de indisciplina en Junior."),
+          ("dCFNBQrLgAY", "2026-12-02", "“Es un paso grande (venir a Junior). Es el segundo equipo que voy a representar”: Junior Hernández."),
+          ("Ep6XFP9ojgY", "2026-12-02", "“Era un deseo familiar y deportivo. Deseaba venir a Junior hace muchos años”: Brayan Rovira."),
+          ("Few4MMf7ddU", "2026-12-02", "Brayan Rovira y Junior Hernández ya están en Barranquilla para ser nuevos jugadores de Junior."),
+          ("k1Ow8zcKG_I", "2026-12-02", "“Interesantes. No como cuando está Junior que siempre damos el plus”: Silveira sobre cuadrangulares."),
+          ("xkJ0HvT-_1g", "2026-12-01", "“No hemos hablado de nombres con respecto al arquero”: Jorge Bava sobre reforzar esa posición."),
+          ("_yhpOpmffAc", "2026-12-01", "Mauro Silveira aclaró y se disculpó por su opinión sobre aterriza del helicóptero presidencial.")]
 FC_FICHAS = [("tema-fc-1", "Previa", "articulo.html", "Tolima y América se miran en la zona media: la Fecha 20 los empareja",
               "Los dos llegan con rachas opuestas al sábado en Ibagué; lo que se juegan en la lucha por los cuadrangulares.", "2026-11-06T06:30-05:00", "Hace 5 horas", "4 min de lectura"),
              ("tema-fc-2", "Táctica", "articulo.html", "Millonarios y Medellín cierran la fecha con un duelo de contrastes",
@@ -210,7 +215,7 @@ def portada_junior():
                 f'<span class="hm-score__n" aria-hidden="true">{p["gl"]}</span><span class="hm-score__sep" aria-hidden="true"></span>'
                 f'<span class="hm-score__n" aria-hidden="true">{p["gv"]}</span><span class="hm-score__team" aria-hidden="true">{e(p["vis"]["corto"])}</span>')
     contenido = (
-        cabecera_bloque("Junior FC", "m5", boton("Ir a Junior FC", "junior.html", "btn--primary btn--on-dark"))
+        cabecera_bloque("Junior FC", "m5", boton("Ir a Junior FC", "junior.html", "btn--primary btn--on-dark", colapsa=False))
         + '<div class="hm-jr__top"><article class="hm-match" aria-labelledby="pj-t">'
         '<p class="hm-band-jr">El partido de Junior</p>'
         f'<p class="hm-score">{marcador}</p>'
@@ -264,7 +269,7 @@ def portada_datos():
         '<div class="hm-paper hm-data"><div class="container hm-data__grid"><div class="hm-data__rail">'
         '<section class="hm-card hm-table" aria-labelledby="l1" data-module="L1">'
         '<div class="hm-head hm-head--sm"><h2 class="hm-h2 hm-h2--sm" id="l1">Liga BetPlay</h2>'
-        f'<a class="link-action" href="datos.html#posiciones"><span class="btn__txt">Tabla</span>{ico("caret-right", "icon icon--sm")}</a></div>'
+        f'<a class="link-action" href="datos.html#posiciones">Tabla{ico("caret-right", "icon icon--sm")}</a></div>'
         f'{C.tabla_posiciones("compacta", filas=20, datos="datafactory", scroll=True)}{C.fuente_datafactory()}</section>'
         f'{C.pauta("lateral")}</div>'
         f'<section class="hm-market" aria-labelledby="l4" data-module="L4">{cabecera_bloque("Mercado de fichajes", "l4")}'
@@ -298,13 +303,13 @@ def portada_programa():
 
 
 def portada_shorts():
-    """Papel · M6 Shorts: carril de cromos verticales (foto, título y la duración) con flechas y barra de posición (main.js §6)."""
-    total = sum(s[2] for s in SHORTS)
+    """Papel · M6 Shorts: carril de embeds reales de YouTube en 9:16 (youtube-nocookie, sin autoplay; los tres primeros
+    cargan de entrada y el resto en diferido), con flechas y barra de posición (main.js §6 y §6b)."""
     items = "".join(
-        f'<li class="hm-cromo hm-cromo--short"><div class="hm-cromo__win hm-cromo__win--tall">{foto(img, "hm-cromo__img")}</div>'
-        f'<h3 class="hm-cromo__t"><a class="hm-stretch" href="shorts.html"><span class="visually-hidden">Video: {pre}</span>{t}<span class="visually-hidden">, {sec} segundos</span></a></h3>'
-        f'{linea_meta([d], oculta=True)}</li>'
-        for img, d, sec, pre, t in SHORTS)
+        f'<li class="hm-short"><iframe class="hm-short__frame" src="https://www.youtube-nocookie.com/embed/{vid}" '
+        f'title="Short de Habla Deportes: {e(titulo)}"{"" if i < 3 else " loading=" + chr(34) + "lazy" + chr(34)} '
+        'allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></li>'
+        for i, (vid, _fecha, titulo) in enumerate(SHORTS))
     flechas = (f'<div class="hm-arrows"><button class="icon-btn" type="button" data-rail-prev aria-controls="hm-shorts-track">{ico("caret-left")}<span class="visually-hidden">Shorts anteriores</span></button>'
                f'<button class="icon-btn" type="button" data-rail-next aria-controls="hm-shorts-track">{ico("caret-right")}<span class="visually-hidden">Shorts siguientes</span></button></div>')
     herramientas = '<div class="hm-tools">' + flechas + boton("Ver todos", "shorts.html", sr=" los Shorts") + "</div>"
@@ -312,9 +317,7 @@ def portada_shorts():
         '<section class="hm-paper hm-shorts" data-module="M6" aria-labelledby="s-shorts" data-rail><div class="container">'
         f'{cabecera_bloque("Shorts", "s-shorts", herramientas)}'
         '<div class="hm-shelf hm-shelf--shorts" id="hm-shorts-track" role="region" aria-label="Carril de Shorts, se desplaza de lado" tabindex="0" data-rail-track>'
-        f'<ol class="hm-reel" role="list">{items}</ol></div>'
-        f'<p class="hm-reel__total">{len(SHORTS)} Shorts · {total // 60}:{total % 60:02d} en total</p>'
-        '<p class="hm-note">Títulos y duraciones de los Shorts: dato de ejemplo.</p></div></section>')
+        f'<ol class="hm-reel" role="list">{items}</ol></div></div></section>')
 
 
 def portada_seleccion():
@@ -359,7 +362,7 @@ def portada_temas():
         a, k, c = T["title"]
         pl = f'<span class="hm-place">{ico("map-pin", "icon icon--sm")}{T["place"]}</span> · ' if T["place"] else ""
         return (f'<section class="hm-topic" aria-labelledby="{T["sid"]}" data-module="{T["mod"]}">'
-                f'{cabecera_bloque(T["name"], T["sid"], boton("Ver todo", T["href"], sr=" de " + T["name"]), "hm-head--sm")}'
+                f'{cabecera_bloque(T["name"], T["sid"], boton("Ver todo", T["href"], sr=" de " + T["name"], colapsa=len(T["name"]) > 12), "hm-head--sm")}'
                 f'<article class="hm-topic__lead">{foto(T["lead"], "hm-topic__img")}<p class="hm-tag">{T["tag"]}</p>'
                 f'<h3 class="hm-topic__t"><a class="hm-stretch" href="articulo.html">{a}<span class="hm-strip">{k}</span>{c}</a></h3>'
                 f'<p class="hm-cromo__dek">{T["dek"]}</p><p class="hm-cromo__meta">{pl}<time datetime="{T["dt"]}">{T["when"]}</time> · {T["read"]}</p></article>'

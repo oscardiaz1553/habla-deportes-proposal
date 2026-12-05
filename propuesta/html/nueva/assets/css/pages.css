@@ -685,8 +685,8 @@
 .hm-reel { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 62%); gap: var(--space-2); }
 @media (min-width: 600px) { .hm-reel { grid-auto-columns: minmax(200px, 30%); } }
 @media (min-width: 1024px) { .hm-reel { grid-auto-columns: calc((100% - 4 * var(--grid-gap-lg)) / 5); gap: var(--grid-gap-lg); } .hm-shelf--shorts { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; } }
-.hm-reel__total { margin-top: var(--space-3); color: var(--gray-700); font-size: var(--fs-meta); }
-.hm-shorts .hm-note { margin-top: var(--space-1); }
+.hm-short { min-width: 0; }
+.hm-short__frame { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border: 0; border-radius: var(--radius-media); background: var(--pk-marino); }
 .hm .icon-btn:disabled { background: var(--gray-100); color: var(--gray-600); cursor: default; }
 
 /* ---------- M7 · Selección: el bloque amarillo ---------- */

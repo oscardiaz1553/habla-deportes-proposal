@@ -399,7 +399,6 @@
 .hm-cromo__crest { width: 46%; height: 62%; object-fit: contain; }
 .hm-cromo__t { padding-inline: 8px; font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 1.375rem; line-height: 1.05; letter-spacing: -.01em; }
 .hm-cromo__t--lg { font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem); }
-.hm-cromo__dek { padding-inline: 8px; color: var(--gray-700); font-size: var(--fs-body); line-height: 1.45; }
 .hm-cromo__meta { margin-top: auto; padding-inline: 8px; color: var(--gray-600); font-size: var(--fs-meta); line-height: 1.4; }
 /* Línea de meta del cromo (aprobada: opciones/cromo-categoria, alternativa c «En la línea de meta», sin número de
    álbum): la foto abre el cromo y la categoría viaja bajo el titular, en azul (Inter 500), con el tiempo en gris tras
@@ -523,9 +522,16 @@
 }
 .hm-shelf { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--page-margin)); padding-inline: var(--page-margin); scroll-padding-inline: var(--page-margin); }
 .hm-shelf::-webkit-scrollbar { display: none; }
-.hm-album { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 72%); gap: var(--space-2); }
+.hm-album { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(260px, 80%); gap: var(--space-3); }
 .hm-album > li, .hm-reel > li { scroll-snap-align: start; }
-@media (min-width: 600px) { .hm-shelf { margin-inline: calc(-1 * var(--page-margin-sm)); padding-inline: var(--page-margin-sm); scroll-padding-inline: var(--page-margin-sm); } .hm-album { grid-auto-columns: minmax(240px, 40%); } }
+@media (min-width: 600px) { .hm-shelf { margin-inline: calc(-1 * var(--page-margin-sm)); padding-inline: var(--page-margin-sm); scroll-padding-inline: var(--page-margin-sm); } .hm-album { grid-auto-columns: 320px; } }
+/* Cromos de papel con foto o escudos (noticias, temas y fichajes): sin fondo de card (planos sobre el papel); la
+   categoría va arriba del titular. Los cromos sobre bloques de color (crónica de Junior, capítulos) conservan su card */
+.hm-cromo--news, .hm-cromo--topic, .hm-cromo--player { padding: 0 0 var(--space-2); background: transparent; }
+.hm-cromo--news :is(.hm-cromo__cat, .hm-cromo__t, .hm-cromo__meta, .hm-route),
+.hm-cromo--topic :is(.hm-cromo__cat, .hm-cromo__t, .hm-cromo__meta, .hm-route),
+.hm-cromo--player :is(.hm-cromo__cat, .hm-cromo__t, .hm-cromo__meta, .hm-route) { padding-inline: 0; }
+.hm-cromo__cat { margin-bottom: -4px; color: var(--pk-azul); font-size: var(--fs-meta); font-weight: var(--fw-medium); line-height: 1.4; }
 @media (min-width: 1024px) {
   .hm-news .hm-shelf { overflow: visible; margin-inline: 0; padding-inline: 0; }
   .hm-album { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: auto; gap: var(--grid-gap-lg); }
@@ -625,8 +631,7 @@
 .hm-cta__note { position: relative; color: var(--gray-700); font-size: var(--fs-meta); }
 @media (max-width: 599px) {
   .hm-players { gap: var(--space-1); }
-  .hm-cromo--player { padding: 6px 6px 16px; gap: 10px; }
-  .hm-cromo--player :is(.hm-cromo__t, .hm-route, .hm-cromo__meta) { padding-inline: 6px; }
+  .hm-cromo--player { gap: 10px; }
   .hm-cromo--cta { min-height: 0; padding: var(--space-2); }
   .hm-cromo--cta .hm-dots { top: 16px; left: 16px; }
 }
@@ -726,13 +731,13 @@
 .hm-fc__lead { position: relative; display: grid; gap: var(--space-3); padding: var(--space-1); border-radius: var(--radius-card); background: var(--card-soft); }
 .hm-fc__img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: var(--focus, 50% 50%); border-radius: var(--radius-media); }
 .hm-fc__b { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); padding: 0 var(--space-2) var(--space-2); }
-.hm-fc__b > :is(.hm-cromo__dek, .hm-cromo__meta) { padding-inline: 0; }
+.hm-fc__b > .hm-cromo__meta { padding-inline: 0; }
 .hm-fc__t { font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: clamp(1.75rem, 1.3rem + 1.8vw, 3rem); line-height: 1; letter-spacing: -.02em; }
 .hm-topics { display: grid; gap: var(--space-2); margin-top: var(--space-2); }
 .hm-cromo__win--vid { display: grid; place-items: center; }
 .hm-pair { display: grid; gap: var(--space-8) var(--grid-gap-lg); margin-top: var(--space-10); }
 .hm-topic__lead { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
-.hm-topic__lead > :is(.hm-cromo__dek, .hm-cromo__meta) { padding-inline: 0; }
+.hm-topic__lead > .hm-cromo__meta { padding-inline: 0; }
 .hm-topic__img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: var(--focus, 50% 50%); border-radius: var(--radius-media); }
 .hm-topic__t { font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: clamp(1.625rem, 1.3rem + 1vw, 2.25rem); line-height: 1; letter-spacing: -.02em; }
 .hm-rows { display: grid; gap: var(--space-2); margin-top: var(--space-4); }

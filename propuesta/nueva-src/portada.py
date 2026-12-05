@@ -169,8 +169,8 @@ def portada_hoy():
         cuando = meta.split(" · ")[0]
         ventana = (f'<div class="hm-cromo__win">{foto(clave, "hm-cromo__img")}</div>' if clave in con_foto else
                    f'<div class="hm-cromo__win hm-cromo__win--crest">{escudo(clave, "hm-cromo__crest")}</div>')
-        items.append(cromo(f'{ventana}<h3 class="hm-cromo__t"><a class="hm-stretch" href="{e(url)}">{e(titulo)}</a></h3>'
-                           f'{linea_meta([cuando], cat=e(tema))}', "hm-cromo--news"))
+        items.append(cromo(f'{ventana}<p class="hm-cromo__cat">{e(tema)}</p><h3 class="hm-cromo__t"><a class="hm-stretch" href="{e(url)}">{e(titulo)}</a></h3>'
+                           f'{linea_meta([cuando])}', "hm-cromo--news"))
     accion = f'<a class="link-action" href="noticias.html"><span class="btn__txt">Ver todas las noticias</span>{ico("arrow-right")}</a>'
     return (
         '<section class="hm-paper hm-today" aria-labelledby="hm-news">'
@@ -232,7 +232,6 @@ def portada_junior():
         '<article class="hm-cromo hm-cromo--jr">'
         f'<div class="hm-cromo__win hm-cromo__win--wide">{foto("junior-trofeo-bandera", "hm-cromo__img")}</div>'
         '<h3 class="hm-cromo__t hm-cromo__t--lg"><a class="hm-stretch" href="articulo.html">El día que Junior se coronó bicampeón: la noche en tres escenas</a></h3>'
-        '<p class="hm-cromo__dek">El pitazo final, la vuelta olímpica y la madrugada en la calle 72: tres momentos para recordar la noche del título.</p>'
         + linea_meta(['<time datetime="2026-11-05">5 nov 2026</time>', "7 min de lectura"], cat="Crónica") + '</article>'
         f'<ul class="hm-jlist" role="list">{lista}</ul>'
         '<div class="hm-jr__side"><div class="hm-nextm"><p class="hm-band-jr">Próximo partido</p>'
@@ -254,9 +253,10 @@ def portada_datos():
     for st, kc, dt, when, nombre, de, a in MERCADO:
         tipo = "Llega a Junior. " if a == "junior" else "Entre otros clubes. "
         estado = f'<span class="hm-sq hm-sq--{kc}" aria-hidden="true"></span>{st}'
-        meta = linea_meta([f'<time datetime="{dt}">{when}</time>'], cat=estado)
+        meta = linea_meta([f'<time datetime="{dt}">{when}</time>'])
         cards.append(cromo(
             f'<div class="hm-cromo__win hm-cromo__win--pair" aria-hidden="true">{escudo(de, "hm-pair__img")}{ico("arrow-right", "icon hm-pair__arr")}{escudo(a, "hm-pair__img")}</div>'
+            f'<p class="hm-cromo__cat">{estado}</p>'
             f'<h3 class="hm-cromo__t hm-cromo__t--name"><a class="hm-stretch" href="mercado.html">{nombre}</a></h3>'
             f'<p class="hm-route"><span class="visually-hidden">{tipo}</span><span>{e(equipo(de)["corto"])}</span>{ico("arrow-right", "icon icon--sm")}'
             f'<span class="visually-hidden"> a </span><span>{e(equipo(a)["corto"])}</span></p>'
@@ -342,12 +342,12 @@ def portada_seleccion():
 def portada_temas():
     """Papel · Temas: Fútbol colombiano (nota principal y tres cromos), Europa y Colombianos en el exterior."""
     fichas = []
-    for img, tag, href, t, d, dt, when, read in FC_FICHAS:
+    for img, tag, href, t, _dek, dt, when, read in FC_FICHAS:
         ventana = (f'<div class="hm-cromo__win">{foto(img, "hm-cromo__img")}</div>' if img else
                    f'<div class="hm-cromo__win hm-cromo__win--vid" aria-hidden="true"><span class="hm-ep__play">{ico("play-fill")}</span></div>')
         sr = '<span class="visually-hidden">Video: </span>' if not img else ""
-        fichas.append(cromo(f'{ventana}<h3 class="hm-cromo__t"><a class="hm-stretch" href="{href}">{sr}{t}</a></h3><p class="hm-cromo__dek">{d}</p>'
-                            f'{linea_meta([f"<time datetime={chr(34)}{dt}{chr(34)}>{when}</time>", read], cat=tag)}', "hm-cromo--topic"))
+        fichas.append(cromo(f'{ventana}<p class="hm-cromo__cat">{tag}</p><h3 class="hm-cromo__t"><a class="hm-stretch" href="{href}">{sr}{t}</a></h3>'
+                            f'{linea_meta([f"<time datetime={chr(34)}{dt}{chr(34)}>{when}</time>", read])}', "hm-cromo--topic"))
 
     def lado(T):
         filas = []
@@ -365,7 +365,7 @@ def portada_temas():
                 f'{cabecera_bloque(T["name"], T["sid"], boton("Ver todo", T["href"], sr=" de " + T["name"], colapsa=len(T["name"]) > 12), "hm-head--sm")}'
                 f'<article class="hm-topic__lead">{foto(T["lead"], "hm-topic__img")}<p class="hm-tag">{T["tag"]}</p>'
                 f'<h3 class="hm-topic__t"><a class="hm-stretch" href="articulo.html">{a}<span class="hm-strip">{k}</span>{c}</a></h3>'
-                f'<p class="hm-cromo__dek">{T["dek"]}</p><p class="hm-cromo__meta">{pl}<time datetime="{T["dt"]}">{T["when"]}</time> · {T["read"]}</p></article>'
+                f'<p class="hm-cromo__meta">{pl}<time datetime="{T["dt"]}">{T["when"]}</time> · {T["read"]}</p></article>'
                 f'<ul class="hm-rows" role="list">{"".join(filas)}</ul></section>')
     return (
         '<div class="hm-paper hm-temas"><div class="container">'
@@ -373,7 +373,6 @@ def portada_temas():
         f'{cabecera_bloque("Fútbol colombiano", "t-fc", boton("Ver todo", "noticias.html?tema=futbol-colombiano", sr=" de Fútbol colombiano"))}'
         f'<article class="hm-fc__lead">{foto("tema-fc-3", "hm-fc__img")}<div class="hm-fc__b"><p class="hm-tag">Análisis</p>'
         '<h3 class="hm-fc__t"><a class="hm-stretch" href="articulo.html">Abajo de la tabla: cuatro equipos y un <span class="hm-strip">descenso</span> que ya se calcula</a></h3>'
-        '<p class="hm-cromo__dek">Con 15 puntos el último y 18 el 19.º, la tabla del promedio empieza a pesar más que la de la Liga.</p>'
         '<p class="hm-cromo__meta"><time datetime="2026-11-06T08:00-05:00">Hace 3 horas</time> · 4 min de lectura</p></div></article>'
         f'<ul class="hm-topics" role="list">{"".join(fichas)}</ul></section>'
         f'<div class="hm-pair">{lado(TEMA_EU)}{lado(TEMA_EX)}</div>'

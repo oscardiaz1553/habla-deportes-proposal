@@ -54,6 +54,14 @@ CATALOGO = {
     "prog-3": ("prog-3.jpg", "prog-3.webp", "foto",
              "Miniatura del programa: Juan Salvador y Fabrizio Romano junto a un diez rojiblanco de espaldas y la bandera de México, "
              "con el texto «Del foco a Romano, ¿el 10 desde México?»", "50% 50%"),
+    # Despedida de la Selección rumbo al Mundial 2026 (Presidencia de la República, dominio público; Wikimedia Commons,
+    # «Colombia NT presidential send-off for World Cup, Jun 2026», archivos (11) y (68)). Alta resolución para el carrusel de la portada.
+    "seleccion-envio-himno": ("seleccion-envio-himno.jpg", "seleccion-envio-himno.webp", "foto",
+             "Jugadores de la Selección con camiseta azul, uno con gafas de sol y otros de perfil, junto a una carpa durante el acto de despedida",
+             "50% 22%"),
+    "seleccion-envio-grupo": ("seleccion-envio-grupo.jpg", "seleccion-envio-grupo.webp", "foto",
+             "Cuatro jugadores de la Selección con camiseta azul, algunos con gafas de sol, mirando al frente durante el acto de despedida",
+             "50% 35%"),
     "seleccion-gol": ("img-11.jpg", "seleccion-gol.webp", "foto",
              "Jugadores de la Selección con camiseta amarilla celebran un gol con los brazos en alto, "
              "con la tribuna amarilla de fondo", "40% 40%"),

@@ -1575,11 +1575,14 @@ body.is-playing .ho__nav { opacity: 0; visibility: hidden; }
   .ho__slide.is-active, .ho__slide:not(.is-active) { transition: none; }
   .ho__dot.is-active span::after { transform: scaleX(1) !important; animation: none !important; opacity: 0; }
 }
-/* Fotos de noticias del carrusel: capa plana azul para que el titular blanco se lea sobre cualquier foto */
-.ho__slide--nota .ho__photo::after { content: ""; position: absolute; inset: 0; background: rgb(9 35 60 / .55); pointer-events: none; }
 /* Carrusel: la barra de puntos queda pegada al contenido (antes se sumaban tres rellenos y el hueco era grande) */
 .ho .ho__copy { padding-bottom: 0; }
 .ho .ho__yt { min-height: 36px; }
 .ho__nav { padding: var(--space-1) 0 var(--space-2); }
 /* Portada: el borde rasgado de abajo cae en su propio espacio y ya no recorta la banda de marcadores */
 .ho { padding-bottom: 12px; }
+/* Fotos de noticias del carrusel: el marino de la marca nace sólido abajo y arriba y se desvanece rápido; el centro queda limpio */
+.ho__slide--nota .ho__photo { -webkit-mask-image: none; mask-image: none; }
+.ho__slide--nota .ho__photo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgb(9 35 60 / 1) 0, rgb(9 35 60 / .94) 16%, rgb(9 35 60 / .62) 32%, rgb(9 35 60 / .22) 46%, rgb(9 35 60 / 0) 58%); }
+.ho__slide--nota .ho__stage::before { height: 220px; background: linear-gradient(to bottom, rgb(9 35 60 / .92) 0, rgb(9 35 60 / .55) 45%, rgb(9 35 60 / 0) 100%); }

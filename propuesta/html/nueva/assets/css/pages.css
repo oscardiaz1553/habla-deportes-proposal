@@ -1130,3 +1130,11 @@ ol.pg-eps { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-styl
 .ft2-card { padding: var(--space-4); border-radius: var(--radius-card); background: var(--brand-800); }
 .ft2--f .ft-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 768px) { .ft2--f .ft-nav { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Pie en móvil: aire entre redes y enlaces, logo y marquesina más compactos */
+@media (max-width: 767px) {
+  .ft2 .ft-brand { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
+  .ft2 .site-footer__logo-img { height: 36px; width: auto; }
+  .ft2 .mq .ally { min-height: 64px; padding: 0 var(--space-4); }
+  .ft2 .ft-nav { row-gap: var(--space-5); }
+}

@@ -45,6 +45,15 @@ CATALOGO = {
     "nacional-celebracion": ("img-10.jpg", "nacional-celebracion.webp", "foto",
              "Dos jugadores de Atlético Nacional con camiseta verde y blanca se abrazan sonriendo",
              "40% 40%"),
+    # Miniaturas reales de los últimos programas del canal de YouTube de Habla Deportes (i.ytimg.com/vi/<id>/maxresdefault.jpg)
+    "prog-1": ("prog-1.jpg", "prog-1.webp", "foto",
+             "Miniatura del programa: Juan Salvador y dos jugadores junto al escudo de Junior, con el texto "
+             "«Llegó Calvo y humo desde Córdoba, ¿se cayó Duvan?»", "50% 50%"),
+    "prog-2": ("prog-2.jpg", "prog-2.webp", "foto",
+             "Miniatura del programa: Francisco Calvo sonríe junto al escudo de Junior, con el texto «Refuerzo confirmado, Francisco Calvo ya está en Barranquilla»", "50% 50%"),
+    "prog-3": ("prog-3.jpg", "prog-3.webp", "foto",
+             "Miniatura del programa: Juan Salvador y Fabrizio Romano junto a un diez rojiblanco de espaldas y la bandera de México, "
+             "con el texto «Del foco a Romano, ¿el 10 desde México?»", "50% 50%"),
     "seleccion-gol": ("img-11.jpg", "seleccion-gol.webp", "foto",
              "Jugadores de la Selección con camiseta amarilla celebran un gol con los brazos en alto, "
              "con la tribuna amarilla de fondo", "40% 40%"),

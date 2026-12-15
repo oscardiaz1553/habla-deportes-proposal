@@ -136,18 +136,17 @@ def carril_shorts(id, titulo, enlace, texto_enlace, items):
 
 # Noticias del día de la portada: fuente única de «Últimas noticias» (cromos de portada.portada_hoy).
 # Ordenadas de la más reciente a la más antigua. Datos de ejemplo.
+# «Últimas noticias» de la portada: la primera es la principal y las cinco siguientes van en la lista lateral. Todas con foto
+# real y ninguna repetida en el resto de la portada (foto única por página). Los tres últimos titulares son de ejemplo.
 NOTICIAS_DIA_FOTO = [
     ("articulo.html", "seleccion-once", "Selección", "La lista para Perú y Chile: cinco novedades y una ausencia que se discute", "<time datetime='2026-11-06T15:10-05:00'>Hace 5 horas</time> · 6 min de lectura"),
     ("mercado.html", "junior-plantel-trofeo", "Fichajes", "Junior negocia un extremo con pasado europeo: qué está firmado y qué no", "<time datetime='2026-11-06T12:00-05:00'>Hace 8 horas</time> · 4 min de lectura"),
-    ("datos.html#posiciones", "junior-escudo-bandera", "Datos", "Junior, 14.º con 22 puntos: las cuatro cifras que explican su momento", "<time datetime='2026-11-06T09:30-05:00'>Hace 11 horas</time> · 3 min de lectura"),
+    ("datos.html#posiciones", "junior-trofeo-bandera", "Datos", "Junior, 14.º con 22 puntos: las cuatro cifras que explican su momento", "<time datetime='2026-11-06T09:30-05:00'>Hace 11 horas</time> · 3 min de lectura"),
+    ("partido.html", "banderas-colombia-peru", "Selección", "Colombia vs. Perú: horario, canal y dónde verlo", "Hace 14 horas · 2 min de lectura"),
+    ("articulo.html", "seleccion-tecnico-zona", "Selección", "Las dos ideas del técnico para el partido con Perú", "Ayer · 4 min de lectura"),
+    ("articulo.html", "seleccion-gol", "Selección", "El gol que devolvió la confianza: lo que dejó el último partido", "Hace 2 días · 3 min de lectura"),
 ]
-NOTICIAS_DIA_ESCUDO = [
-    ("articulo.html", "nacional", "Rival de Junior", "Nacional lidera la Liga con 36 puntos: qué lo sostiene arriba", "Hace 12 horas · 3 min de lectura"),
-    ("partido.html", "colombia", "Selección", "Colombia vs. Perú: horario, canal y dónde verlo", "Hace 14 horas · 2 min de lectura"),
-    ("mercado.html", "millonarios", "Fichajes", "Millonarios y Tolima, en la carrera por un delantero con pasado europeo", "Ayer · 4 min de lectura"),
-    ("datos.html#resultados", "america", "Liga BetPlay", "Fecha 19: los diez partidos del 12 al 14 de noviembre", "Hace 2 días · 3 min de lectura"),
-    ("datos.html#posiciones", "medellin", "Liga BetPlay", "Medellín, quinto con 29 puntos: la pelea por quedar entre los ocho", "Ayer · 3 min de lectura"),
-]
+NOTICIAS_DIA_ESCUDO = []
 
 
 # ==========================================================================

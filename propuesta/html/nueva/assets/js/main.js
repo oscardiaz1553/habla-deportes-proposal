@@ -579,32 +579,40 @@
     if (aviso) aviso.hidden = t === 'liga';
   }
 
-  /* 8. Reproductor de la portada (M1): controles nativos de YouTube (controls=1), autoplay SILENCIADO.
-        Transmisión en vivo cuando el programa está al aire (data-aire, §7); si no, el último programa.
-        No se carga con «reducir movimiento», ahorro de datos ni en file:// (YouTube no incrusta sin
-        origen): queda la portada con play que lleva al video. */
+  /* 8. Reproductor de la portada (M1): «Ver el programa» (o la foto) abre el video sobre la portada, con los controles de YouTube
+        y sonido (lo pide el clic). Transmisión en vivo cuando el programa está al aire (data-aire, §7); si no, el último programa.
+        «Cerrar video» o Esc lo cierran y devuelven el foco al botón. En file:// (YouTube no incrusta sin origen) o con ahorro
+        de datos no se intercepta: el botón es un enlace a la página del video. */
   var heroPlayer = $('[data-hero-player]');
   var heroConn = navigator.connection || {};
-  if (heroPlayer && location.protocol !== 'file:' && !reduce.matches && !heroConn.saveData) {
+  if (heroPlayer && location.protocol !== 'file:' && !heroConn.saveData) {
     var heroLive = html.getAttribute('data-aire') === 'si';
-    var heroQ = 'autoplay=1&mute=1&controls=1&playsinline=1&rel=0&iv_load_policy=3&hl=es';
-    var heroBase = 'https://www.youtube-nocookie.com/embed/';
-    var heroFrame = document.createElement('iframe');
-    heroFrame.src = heroLive
-      ? heroBase + 'live_stream?channel=' + heroPlayer.getAttribute('data-channel') + '&' + heroQ
-      : heroBase + heroPlayer.getAttribute('data-video') + '?' + heroQ;
-    heroFrame.title = heroLive ? 'Habla Deportes en vivo (comienza sin sonido)' : 'Video del último programa de Habla Deportes (comienza sin sonido)';
-    heroFrame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    heroFrame.setAttribute('allowfullscreen', '');
-    heroPlayer.replaceChild(heroFrame, $('[data-hero-poster]', heroPlayer));
-  }
-
-  /* 8b. Acentos animados de la apertura (círculos y puntos): se pausan con .is-offscreen cuando no se ve */
-  var heroSec = $('.hm-hero');
-  if (heroSec && 'IntersectionObserver' in window && !reduce.matches) {
-    new IntersectionObserver(function (en) {
-      heroSec.classList.toggle('is-offscreen', !en[0].isIntersecting);
-    }).observe(heroSec);
+    var heroBtn = $('[data-hero-play]', heroPlayer), heroClose = $('[data-hero-close]', heroPlayer), heroStage = $('.ho__stage', heroPlayer);
+    if (heroLive) $('[data-hero-txt]', heroPlayer).textContent = 'Ver en vivo';
+    var heroOpen = function (ev) {
+      if (ev) ev.preventDefault();
+      if ($('.ho__vid', heroStage)) return;
+      var q = 'autoplay=1&controls=1&playsinline=1&rel=0&iv_load_policy=3&hl=es';
+      var base = 'https://www.youtube-nocookie.com/embed/';
+      var f = document.createElement('iframe');
+      f.className = 'ho__vid';
+      f.src = heroLive ? base + 'live_stream?channel=' + heroPlayer.getAttribute('data-channel') + '&' + q : base + heroPlayer.getAttribute('data-video') + '?' + q;
+      f.title = heroLive ? 'Habla Deportes en vivo' : 'Video del último programa de Habla Deportes';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen', '');
+      heroStage.appendChild(f);
+      heroPlayer.classList.add('is-playing'); document.body.classList.add('is-playing');
+      heroClose.hidden = false; heroClose.focus();
+    };
+    var heroShut = function () {
+      var f = $('.ho__vid', heroStage); if (f) f.remove();
+      heroPlayer.classList.remove('is-playing'); document.body.classList.remove('is-playing');
+      heroClose.hidden = true; heroBtn.focus();
+    };
+    heroBtn.addEventListener('click', heroOpen);
+    $('[data-hero-photo]', heroPlayer).addEventListener('click', heroOpen);
+    heroClose.addEventListener('click', heroShut);
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && heroPlayer.classList.contains('is-playing')) heroShut(); });
   }
 
   /* Tira de partidos de la portada: las flechas desplazan la fila y se apagan en los extremos */

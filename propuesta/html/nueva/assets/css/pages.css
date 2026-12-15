@@ -1581,3 +1581,5 @@ body.is-playing .ho__nav { opacity: 0; visibility: hidden; }
 .ho .ho__copy { padding-bottom: 0; }
 .ho .ho__yt { min-height: 36px; }
 .ho__nav { padding: var(--space-1) 0 var(--space-2); }
+/* Portada: el borde rasgado de abajo cae en su propio espacio y ya no recorta la banda de marcadores */
+.ho { padding-bottom: 12px; }

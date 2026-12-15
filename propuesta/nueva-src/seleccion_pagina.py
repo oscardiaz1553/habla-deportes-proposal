@@ -35,7 +35,7 @@ def _hero():
             '<div class="vd-card__copy"><h1 class="vd-h1 sl-h1" id="sl-h1">Selección Colombia</h1>'
             f'<p class="vd-meta"><span>Próximo partido</span><span>{dia}</span><span>{e(hora(p["hora"]))}</span></p>'
             f'<p class="vd-desc">Colombia vs. {NOMBRES[r]}: la previa, la convocatoria y lo que se juega en la Fecha FIFA de noviembre.</p>'
-            f'<div class="vd-acts"><a class="btn btn--secondary btn--lg btn--end" href="partido.html">Ver la previa{P.ico("arrow-right")}</a>'
+            f'<div class="vd-acts"><a class="btn btn--secondary btn--lg btn--end" href="#partidos">Ver la previa{P.ico("arrow-right")}</a>'
             '</div></div>'
             f'<ul class="sl-chips" role="list">{chips}</ul></article></div></section>')
 
@@ -84,12 +84,12 @@ def _panel(i, p, pasado, activo):
         gc, gr = (gl, gv) if loc == "colombia" else (gv, gl)
         est = "Ganó" if gc > gr else "Empató" if gc == gr else "Perdió"
         extra = f"{est} · {torneo}"
-        pie = P.boton("Ver el resumen", "partido.html", "btn--secondary btn--on-dark", colapsa=False)
+        pie = P.boton("Ver el resumen", "#partidos", "btn--secondary btn--on-dark", colapsa=False)
         mini = f"{gl}-{gv}"
         nombre = f"{NOMBRES[loc]} {gl}, {NOMBRES[vis]} {gv}"
     else:
         extra = f'{e(hora(p["hora"]))} · {torneo} · {e(p["canal"])}'
-        pie = P.boton("Ver la previa", "partido.html", "btn--secondary btn--on-dark", colapsa=False)
+        pie = P.boton("Ver la previa", "#partidos", "btn--secondary btn--on-dark", colapsa=False)
         mini = e(hora(p["hora"]))
         nombre = f"{NOMBRES[loc]} contra {NOMBRES[vis]}"
     cresta = lambda k: f'<span class="hm-sticker hm-sticker--sm" aria-hidden="true">{escudo(k, "hm-sticker__img")}</span>'

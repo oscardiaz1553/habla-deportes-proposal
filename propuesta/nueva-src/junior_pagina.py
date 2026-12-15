@@ -24,7 +24,7 @@ def _sec(inner, hid, ancla="", clase=""):
     return f'<section{a} class="jp-sec {clase}" aria-labelledby="{hid}"><div class="container">{inner}</div></section>'
 
 
-def proximo_partido(club, rival, etiqueta, cuando, href="partido.html"):
+def proximo_partido(club, rival, etiqueta, cuando, href="junior.html#partidos"):
     """Tarjeta del próximo partido de la portada de un equipo (plantilla compartida con la Selección)."""
     return (f'<div class="jf-next jp-next"><p class="hm-band-jr">Próximo partido</p><p class="jf-next__vs"><span class="visually-hidden">{e(etiqueta)}</span>'
             f'<span class="hm-sticker hm-sticker--sm" aria-hidden="true">{escudo(club, "hm-sticker__img")}</span><span class="jf-next__x" aria-hidden="true">vs.</span>'
@@ -90,7 +90,7 @@ def tarjeta_partido(p, pasado, club="junior", rotulo=None):
 
     def eq(k, nm, g):
         return f'<span class="jp-t__r">{escudo(k, "jp-t__c")}<span class="jp-t__n">{e(nm)}</span><span class="jp-t__s">{g}</span></span>'
-    return (f'<li class="{cls}"><a class="jp-t__a" href="partido.html"><span class="jp-t__top"><span>{rotulo or "Fecha " + str(p["fecha"])}</span><span>{cuando}</span></span>'
+    return (f'<li class="{cls}"><a class="jp-t__a" href="junior.html#partidos"><span class="jp-t__top"><span>{rotulo or "Fecha " + str(p["fecha"])}</span><span>{cuando}</span></span>'
             f'<span class="jp-t__vs">{eq(p["local"], loc["corto"], gl)}{eq(p["visitante"], vis["corto"], gv)}</span>{pie}</a></li>')
 
 

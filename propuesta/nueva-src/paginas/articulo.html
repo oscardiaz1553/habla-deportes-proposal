@@ -15,25 +15,24 @@ migas: Inicio>index.html|Junior>junior.html
      Te puede interesar · C. Sin pauta entre párrafos (04 §2).
      ====================================================================== -->
 <div class="container article-page">
-
-  {{ migas(("Inicio", "index.html"), ("Junior", "junior.html")) }}
-
   <div class="layout-split layout-split--article">
     <article class="article layout-split__main" aria-labelledby="titular">
-      <header class="article__head">
-        <p class="topic">Junior · Análisis</p>
-        <h1 class="article__title" id="titular">Rivas y Castro: el eje que sostiene al líder</h1>
-        <p class="article__standfirst">Junior suma cinco partidos sin perder y lidera la Liga con 39 puntos antes de recibir a Nacional. La explicación está entre el círculo central y el borde del área rival.</p>
-        <div class="article__byline">
-          <p class="meta"><span class="article__author">Mauricio Reyes (ejemplo)</span> · <time datetime="2026-11-06T08:00-05:00">6 de noviembre de 2026</time> · 5 min de lectura</p>
-          {{ compartir() }}
-        </div>
-        {{ ejemplo() }}
+      {{ migas(("Inicio", "index.html"), ("Junior", "junior.html")) }}
+      <header class="ar-head">
+        <p class="ar-tag">Junior · Análisis</p>
+        <h1 class="ar-title" id="titular">Rivas y Castro: el eje que sostiene al líder</h1>
+        <p class="ar-standfirst">Junior suma cinco partidos sin perder y lidera la Liga con 39 puntos antes de recibir a Nacional. La explicación está entre el círculo central y el borde del área rival.</p>
       </header>
-
-      <figure class="article__figure">
-        <div class="media">{{ foto("junior-plantel-trofeo", clase="media__img", prioridad=True) }}</div>
-        <figcaption class="article__caption">Junior celebra con la hinchada. Foto: archivo Habla Deportes.</figcaption>
+      <div class="ar-by">
+        <div class="ar-who">
+          <span class="ar-av" aria-hidden="true">MR</span>
+          <p class="ar-meta"><span class="article__author">Mauricio Reyes (ejemplo)</span><br><time datetime="2026-11-06T08:00-05:00">6 de noviembre de 2026</time> · 5 min de lectura</p>
+        </div>
+        <div class="ar-share">{{ compartir() }}</div>
+      </div>
+      <figure class="ar-fig">
+        <div class="ar-ph">{{ foto("junior-plantel-trofeo", clase="ar-ph__img", prioridad=True) }}</div>
+        <figcaption class="ar-cap">Junior celebra con la hinchada. Foto: archivo Habla Deportes. <span class="ar-ej">Contenido de ejemplo para la propuesta</span></figcaption>
       </figure>
 
       <div class="article__body prose">
@@ -67,10 +66,9 @@ migas: Inicio>index.html|Junior>junior.html
         <p>Con una victoria, Junior llegaría a 42 puntos y a 20 partidos jugados, y quedaría siete puntos por encima del tercero. Después viene la fecha FIFA y la Liga se detiene hasta la visita a Bucaramanga el 21 de noviembre. Ese descanso llega, para unos, como alivio y, para otros, como una pausa en mal momento.</p>
       </div>
 
-      <footer class="article__foot">
-        <h2 class="label-title">Temas relacionados</h2>
-        {{ etiquetas(("Junior", "junior.html"), ("Liga BetPlay", "datos.html#posiciones"), ("Análisis táctico", "index.html#hm-news"), ("Nacional", "partido.html"), ("Fecha 20", "datos.html#resultados")) }}
-        <p class="note">Contenido de ejemplo para la propuesta de rediseño. Nombres, cifras y citas son ilustrativos.</p>
+      <footer class="article__foot ar-topics">
+        <h2 class="ar-topics__t">Temas relacionados</h2>
+        {{ etiquetas(("Junior", "junior.html"), ("Liga BetPlay", "datos.html#posiciones"), ("Análisis táctico", "index.html#hm-news"), ("Nacional", "datos.html#resultados"), ("Fecha 20", "datos.html#resultados")) }}
       </footer>
     </article>
 

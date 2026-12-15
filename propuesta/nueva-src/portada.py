@@ -59,11 +59,6 @@ TEMA_EX = dict(sid="t-ex", mod="T-ex", name="Colombianos en el exterior", href="
                rows=[("tema-ex-3", "articulo.html", "Un delantero colombiano en la liga de Brasil llega al décimo gol", "Brasil", "2026-11-04", "Mié 4 nov", "4 min de lectura"),
                      ("tema-ex-2", "articulo.html", "Colombianos en Europa: quién juega, quién espera y quién vuelve", "Europa", "2026-11-02", "Lun 2 nov", "6 min de lectura"),
                      (None, "video.html", "El arquero colombiano de la liga de México que se volvió especialista en penales", "México", "2026-11-01", "Dom 1 nov", "12 min")])
-CREDITOS_FOTOS = ("Fotos de Wikimedia Commons: Remux (CC BY-SA 4.0), Ángel Páez (CC BY 4.0), Steffen Prößdorf (CC BY-SA 4.0), "
-                  "Vincenzo.togni (CC BY-SA 4.0), Fra Casa (CC0), Hayden Schiff (CC BY 2.0) y jmmuguerza (CC BY-SA 3.0). "
-                  "Las imágenes son ilustrativas. Notas, horas y datos de estas secciones: de ejemplo, sin nombres reales.")
-
-
 # ============================================================================ piezas reutilizables
 def ico(nombre, clase="icon"):
     return icono(nombre, clase)
@@ -156,7 +151,7 @@ def _banda_partidos():
         estado = "Final" if final else e(dia)
         sg = lambda eq: SIGLAS.get(eq["corto"], eq["corto"][:3].upper())
         celdas.append(
-            f'<li class="bd-i{" is-junior" if jr else ""}"><a class="bd-m" href="{"partido.html" if jr else "datos.html#hoy"}">'
+            f'<li class="bd-i{" is-junior" if jr else ""}"><a class="bd-m" href="datos.html#hoy">'
             f'<span class="visually-hidden">{e(lector)}{" Partido de Junior." if jr else ""}</span>'
             f'<span class="bd-m__r" aria-hidden="true">{escudo(p["local"], "bd-crest")}<span class="bd-m__c">{sg(loc)}</span>'
             f'<span class="bd-m__s{" bd-m__s--hora" if not final else ""}">{centro}</span><span class="bd-m__c">{sg(vis)}</span>'
@@ -256,17 +251,17 @@ def portada_junior():
     contenido = (
         cab
         + '<div class="jf-top">'
-        f'<a class="jf-photo" href="partido.html" tabindex="-1" aria-hidden="true">{foto("junior-bicampeon", "jf-photo__img", alt="")}'
+        f'<a class="jf-photo" href="junior.html#partidos" tabindex="-1" aria-hidden="true">{foto("junior-bicampeon", "jf-photo__img", alt="")}'
         f'<span class="jf-crests"><span class="hm-sticker hm-sticker--a">{escudo("junior", "hm-sticker__img")}</span><span class="hm-sticker hm-sticker--b">{escudo(p["rival"], "hm-sticker__img")}</span></span></a>'
         '<article class="jf-match" aria-labelledby="pj-t">'
         '<p class="hm-band-jr">El partido de Junior</p>'
         f'<p class="hm-score">{marcador}</p>'
-        f'<h3 class="jf-match__t" id="pj-t"><a href="partido.html">{e(p["titulo"])}</a></h3>'
+        f'<h3 class="jf-match__t" id="pj-t"><a href="junior.html#partidos">{e(p["titulo"])}</a></h3>'
         f'<p class="jf-match__m">{e(p["torneo"]["nombre"])} · Fecha {p["torneo"]["fecha"]} · {e(p["cuando"])}</p>'
         f'<ul class="hm-facts" role="list"><li><span class="hm-facts__n">{p["pos"]}.º</span><span class="hm-facts__l">en la tabla</span></li>'
         f'<li><span class="hm-facts__n">{p["pts"]}</span><span class="hm-facts__l">puntos</span></li>'
         f'<li><span class="hm-facts__n">{p["dif"]}</span><span class="hm-facts__l">pts del 8.º</span></li></ul>'
-        f'<div class="jf-acts"><a class="btn btn--primary btn--on-dark btn--end" href="partido.html">Ver la crónica<span class="visually-hidden">: {e(p["lector"])}</span>{ico("arrow-right")}</a>'
+        f'<div class="jf-acts"><a class="btn btn--primary btn--on-dark btn--end" href="junior.html#partidos">Ver la crónica<span class="visually-hidden">: {e(p["lector"])}</span>{ico("arrow-right")}</a>'
         f'<a class="hm-textlink" href="datos.html#hoy">Todos los partidos de la fecha{ico("caret-right", "icon icon--sm")}</a></div></article></div>'
         '<div class="jf-next"><p class="hm-band-jr">Próximo partido</p>'
         f'<p class="jf-next__vs"><span class="visually-hidden">{e(loc["corto"])} contra {e(vis["corto"])}</span>'
@@ -276,7 +271,7 @@ def portada_junior():
         f'<div class="jf-next__b"><p class="jf-next__t">Junior vs. {e(rival["corto"])}</p>'
         f'<p class="jf-next__m"><time datetime="{hora_iso(n["dia"], n["hora"])}">{cuando}</time>'
         + (f' · {e(n["estadio"])}' if n.get("estadio") else "") + '</p></div>'
-        f'<a class="btn btn--primary btn--on-dark btn--end" href="partido.html">Ver la previa<span class="visually-hidden">: Junior contra {e(rival["corto"])}</span>{ico("arrow-right")}</a></div>')
+        f'<a class="btn btn--primary btn--on-dark btn--end" href="junior.html#partidos">Ver la previa<span class="visually-hidden">: Junior contra {e(rival["corto"])}</span>{ico("arrow-right")}</a></div>')
     return bloque_color("jr", contenido, "M3 M5", "m5")
 
 
@@ -408,7 +403,7 @@ def portada_temas():
                '<time datetime="2026-11-06T08:00-05:00">Hace 3 horas</time> · 4 min de lectura', fc)
         + tema("t-eu", "T-eu", "Europa", TEMA_EU["href"], "tm-cv--wide tm-cv--rev tm-cv--azul", TEMA_EU["lead"], TEMA_EU["tag"], t_eu, m_eu, n_eu)
         + tema("t-ex", "T-ex", "Colombianos en el exterior", TEMA_EX["href"], "tm-cv--over", TEMA_EX["lead"], TEMA_EX["tag"], t_ex, m_ex, n_ex)
-        + f'<p class="hm-note hm-credits">{CREDITOS_FOTOS}</p></div></div>')
+        + '</div></div>')
 
 
 REGISTRO_PORTADA = {f.__name__: f for f in [portada_apertura, portada_hoy, portada_junior, portada_datos, portada_programa, portada_shorts,

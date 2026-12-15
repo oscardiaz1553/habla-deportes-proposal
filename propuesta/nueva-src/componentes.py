@@ -143,7 +143,7 @@ NOTICIAS_DIA_FOTO = [
     ("articulo.html", "seleccion-once", "Selección", "La lista para Perú y Chile: cinco novedades y una ausencia que se discute", "<time datetime='2026-11-06T15:10-05:00'>Hace 5 horas</time> · 6 min de lectura"),
     ("mercado.html", "junior-plantel-trofeo", "Fichajes", "Junior negocia un extremo con pasado europeo: qué está firmado y qué no", "<time datetime='2026-11-06T12:00-05:00'>Hace 8 horas</time> · 4 min de lectura"),
     ("datos.html#posiciones", "junior-trofeo-bandera", "Datos", "Junior, 14.º con 22 puntos: las cuatro cifras que explican su momento", "<time datetime='2026-11-06T09:30-05:00'>Hace 11 horas</time> · 3 min de lectura"),
-    ("partido.html", "banderas-colombia-peru", "Selección", "Colombia vs. Perú: horario, canal y dónde verlo", "Hace 14 horas · 2 min de lectura"),
+    ("articulo.html", "banderas-colombia-peru", "Selección", "Colombia vs. Perú: horario, canal y dónde verlo", "Hace 14 horas · 2 min de lectura"),
     ("articulo.html", "seleccion-tecnico-zona", "Selección", "Las dos ideas del técnico para el partido con Perú", "Ayer · 4 min de lectura"),
     ("articulo.html", "seleccion-gol", "Selección", "El gol que devolvió la confianza: lo que dejó el último partido", "Hace 2 días · 3 min de lectura"),
 ]
@@ -311,7 +311,7 @@ def centro_partidos(patrocinio="transelca", datos="ejemplo"):
             f'<div class="match-slide__teams">{_equipo_banner(s["local"])}'
             f'<div class="match-slide__center">{centro}{cuenta}</div>{_equipo_banner(s["visitante"])}</div>'
             f'<ul class="match-slide__info" role="list">{info_html}'
-            f'<li><a class="match-slide__cta" href="partido.html">{e(s["cta"])}'
+            f'<li><a class="match-slide__cta" href="datos.html#hoy">{e(s["cta"])}'
             f'<span class="visually-hidden">: {e(loc["corto"])} contra {e(vis["corto"])}</span>'
             f'{icono("caret-right", "icon icon--sm")}</a></li></ul>'
             f'</div>')
@@ -386,7 +386,7 @@ def _fila_partido(p, enlace=True):
         f'{canal}<span class="visually-hidden">{e(sr)}</span>')
     clase = "match-row" + (" match-row--live" if estado == "en_vivo" else "")
     if enlace:
-        return f'<li><a class="{clase}" href="partido.html">{cuerpo}</a></li>'
+        return f'<li><a class="{clase}" href="datos.html#hoy">{cuerpo}</a></li>'
     return f'<li><div class="{clase}">{cuerpo}</div></li>'
 
 
@@ -481,7 +481,7 @@ def proximos_partidos(cuales="portada"):
         loc, vis = equipo(p["local"]), equipo(p["visitante"])
         torneo = p.get("torneo") or f"Liga BetPlay · Fecha {p['fecha']}"
         filas.append(
-            f'<li><a class="fixture" href="partido.html">'
+            f'<li><a class="fixture" href="datos.html#hoy">'
             f'<span class="fixture__when"><time datetime="{hora_iso(p["dia"], p["hora"])}">{e(dia_corto(p["dia"]))}</time>'
             f'<span>{e(hora(p["hora"]))}</span></span>'
             f'<span class="fixture__teams"><span class="fixture__team">{escudo(p["local"], "crest crest--sm")}{e(loc["corto"])}</span>'
@@ -612,7 +612,7 @@ def tarjeta_en_vivo():
         f'{live_pill("En vivo", pv["minuto"])}</header>'
         f'<ul class="live-card__score" role="list">{filas}</ul>'
         f'<p class="live-card__event">Gol de {e(ult_gol["jugador"])} {ult_gol["min"]}\'. {e(ult_gol["texto"])}.</p>'
-        f'<a class="link-action" href="partido.html">Minuto a minuto{icono("caret-right", "icon icon--sm")}</a>'
+        f'<a class="link-action" href="datos.html#hoy">Minuto a minuto{icono("caret-right", "icon icon--sm")}</a>'
         f'</article>')
 
 
@@ -982,8 +982,10 @@ def _menu_enlace(texto, href, slug, clase="mega__link"):
 
 
 def _grupo(rotulo, enlaces, slug, base="mega"):
-    gid = nucleo.P.nuevo_id(f"{base}-g-" + _slug(rotulo))
     lis = "".join(_menu_enlace(t, h, slug, f"{base}__link") for t, h in enlaces)
+    if not rotulo:   # grupo único: sin rótulo (el título del panel ya lo nombra)
+        return f'<div class="{base}__group"><ul class="{base}__links" role="list">{lis}</ul></div>'
+    gid = nucleo.P.nuevo_id(f"{base}-g-" + _slug(rotulo))
     return (f'<div class="{base}__group"><p class="{base}__label" id="{gid}">{e(rotulo)}</p>'
             f'<ul class="{base}__links" role="list" aria-labelledby="{gid}">{lis}</ul></div>')
 
@@ -997,9 +999,8 @@ def _boton_youtube(texto, url):
 def _z1(panel, slug):
     visible, sr, href = panel["z0"]
     grupos = panel["z1"]
-    corte = len(grupos) - 1 if len(grupos) > 2 else 1   # 3 grupos: 2 + 1; 2 grupos: 1 + 1
-    cols = (f'<div class="mega__col">{"".join(_grupo(r, l, slug) for r, l in grupos[:corte])}</div>'
-            f'<div class="mega__col">{"".join(_grupo(r, l, slug) for r, l in grupos[corte:])}</div>')
+    cols = f'<div class="mega__col">{"".join(_grupo(r, l, slug) for r, l in grupos)}</div>'
+
     boton = _boton_youtube(*panel["boton"]) if panel.get("boton") else ""
     return (f'<div class="mega__z1">'
             f'<a class="mega__title" href="{e(href)}"><span class="visually-hidden">{e(sr)}</span>{e(visible)}'
@@ -1063,7 +1064,7 @@ def _ficha_partido():
     if _PV["estado"] == "en_vivo":
         return {"torneo": _PV["torneo"], "estado": "vivo", "minuto": _PV["minuto"], "local": _PV["local"],
                 "visitante": _PV["visitante"], "gl": _PV["marcador"]["local"], "gv": _PV["marcador"]["visitante"],
-                "linea": f'{_PV["estadio"].replace("Estadio ", "", 1)} · {_PV["canal"]}', "href": "partido.html",
+                "linea": f'{_PV["estadio"].replace("Estadio ", "", 1)} · {_PV["canal"]}', "href": "datos.html#hoy",
                 "cta": "Seguir el partido"}
     p = D["calendario_junior"]["proximos"][1]
     return {"torneo": f"Liga BetPlay · Fecha {p['fecha']}", "estado": "proximo", **_pick(p),
@@ -1126,7 +1127,7 @@ def _z3(panel):
                 partido = f'{e(loc)} - {e(vis)}'
                 estado = f'<span class="mega-fixture__time">{e(hora(p["hora"]))}</span>'
             filas.append(
-                f'<li><a class="mega-fixture{" is-today" if cuando == "hoy" else ""}" href="{"partido.html" if vivo else "datos.html#hoy"}">'
+                f'<li><a class="mega-fixture{" is-today" if cuando == "hoy" else ""}" href="datos.html#hoy">'
                 f'<span class="mega-fixture__day"><time datetime="{p["dia"]}">{e(dia)}</time></span>'
                 f'<span class="mega-fixture__teams">{partido}</span>{estado}</a></li>')
         if cuando == "hoy" and not fd["hoy"]["partidos"]:
@@ -1148,7 +1149,9 @@ def _panel_mas(panel, slug):
     """«Más» a todo el ancho y al mismo alto que los demás: cinco columnas de enlaces
     (Selección, Datos, En vivo, Noticias, Habla Deportes) y el perfil del presentador."""
     cols = "".join(f'<div class="mega-more__col">{_grupo(r, l, slug)}</div>' for r, l in panel["z1"])
-    pf = panel["perfil"]
+    pf = panel.get("perfil")
+    if not pf:
+        return f'<div class="container mega__inner mega-more">{cols}</div>'
     links = "".join(_menu_enlace(t, h, slug) for t, h in pf["enlaces"])
     return (f'<div class="container mega__inner mega-more">{cols}'
             f'<div class="mega-more__profile"><p class="mega__label">{e(pf["etiqueta"])}</p>'
@@ -1167,7 +1170,8 @@ def megamenu(clave, slug):
     if clave == "mas":
         cuerpo = _panel_mas(panel, slug)
     else:
-        cuerpo = f'<div class="container mega__inner">{_z1(panel, slug)}{_z2(panel)}{_z3(panel)}</div>'
+        z3 = _z3(panel) if panel.get("z3") else ""
+        cuerpo = f'<div class="container mega__inner mega__inner--2">{_z1(panel, slug)}{_z2(panel)}{z3}</div>'
     return f'<div class="mega" id="mega-{clave}" data-mega-panel>{cuerpo}</div>'
 
 
@@ -1317,7 +1321,7 @@ NOTAS_BASE = [  # Notas de Junior, Selección, Mercado y Opinión ya presentes e
      "lectura_min": 4, "fecha": "2026-11-05", "url": "mercado.html"},
     {"tema": "opinion", "etiqueta": "Opinión", "titular": "Equilibrio o creatividad: el dilema del medio campo",
      "bajada": "Dos formas de armar el centro de la cancha y lo que cada una le cuesta al equipo. Columna de ejemplo.",
-     "lectura_min": 5, "fecha": "2026-11-04", "url": "juan-salvador.html#columnas"},
+     "lectura_min": 5, "fecha": "2026-11-04", "url": "articulo.html"},
 ]
 
 
@@ -1433,7 +1437,7 @@ def tira_partidos(datos="datafactory"):
                     f'{escudo(clave, "tira__crest")}<span class="tira__name">{e(eq["corto"])}</span>'
                     f'{f"<span class=tira__goals>{goles}</span>" if final else ""}</span>')
         items.append(
-            f'<li class="tira__item{" is-junior" if jr else ""}"><a class="tira__card" href="{"partido.html" if jr else "datos.html#hoy"}">'
+            f'<li class="tira__item{" is-junior" if jr else ""}"><a class="tira__card" href="datos.html#hoy">'
             f'<span class="visually-hidden">{e(lector)}{" Partido de Junior." if jr else ""}</span>'
             f'<span class="tira__when" aria-hidden="true">{cuando}</span>'
             f'<span class="tira__rows" aria-hidden="true">'
@@ -1481,3 +1485,5 @@ from videos_pagina import REGISTRO_VIDEOS  # noqa: E402
 REGISTRO.update(REGISTRO_VIDEOS)
 from seleccion_pagina import REGISTRO_SELECCION  # noqa: E402
 REGISTRO.update(REGISTRO_SELECCION)
+from paginas_simples import REGISTRO_SIMPLES  # noqa: E402
+REGISTRO.update(REGISTRO_SIMPLES)

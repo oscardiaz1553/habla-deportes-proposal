@@ -47,13 +47,13 @@ FC_FICHAS = [("tema-fc-1", "Previa", "articulo.html", "Tolima y América se mira
               "Uno defiende de más, el otro ataca de más. El domingo se mide cuál idea rinde mejor.", "2026-11-05", "Ayer", "5 min de lectura"),
              (None, "Video", "video.html", "La mesa elige al técnico revelación del semestre en la Liga",
               "Tres candidatos, una votación y una discusión que se fue de las manos.", "2026-11-04", "Mié 4 nov", "24 min")]
-TEMA_EU = dict(sid="t-eu", mod="T-eu", name="Europa", href="noticias.html?tema=europa", lead="tema-eu-3", tag="Análisis",
+TEMA_EU = dict(sid="t-eu", mod="T-eu", name="Europa", href="index.html#t-eu", lead="tema-eu-3", tag="Análisis",
                title=("Un grande de Inglaterra pierde el ", "liderato", ": tres razones del tropiezo"),
                dek="Una racha de cuatro partidos sin ganar y un problema de salida que el rival supo explotar.", dt="2026-11-05", when="Ayer", read="5 min de lectura", place=None,
                rows=[("tema-eu-1", "articulo.html", "El clásico de España que se decide por las bandas", None, "2026-11-03", "Mar 3 nov", "6 min de lectura"),
                      ("tema-eu-2", "articulo.html", "Qué se espera de la Champions esta semana: cinco partidos para no perderse", None, "2026-11-02", "Lun 2 nov", "4 min de lectura"),
                      (None, "video.html", "Europa en diez minutos: lo que dejó el fin de semana", None, "2026-11-02", "Lun 2 nov", "11 min")])
-TEMA_EX = dict(sid="t-ex", mod="T-ex", name="Colombianos en el exterior", href="noticias.html?tema=colombianos-exterior", lead="tema-ex-1", tag="Portugal",
+TEMA_EX = dict(sid="t-ex", mod="T-ex", name="Colombianos en el exterior", href="index.html#t-ex", lead="tema-ex-1", tag="Portugal",
                title=("El extremo colombiano que gana ", "minutos", " en un club de Portugal"),
                dek="Pasó de suplente a titular en tres semanas. Lo que cambió en su rol y lo que le pide el entrenador.", dt="2026-11-05", when="Ayer", read="4 min de lectura", place="Portugal",
                rows=[("tema-ex-3", "articulo.html", "Un delantero colombiano en la liga de Brasil llega al décimo gol", "Brasil", "2026-11-04", "Mié 4 nov", "4 min de lectura"),
@@ -204,8 +204,7 @@ def portada_hoy():
         url, clave, tema, titulo, cuando = datos(n)
         filas.append(f'<li class="nw-row"><span class="nw-th">{foto(clave, "nw-th__img")}</span><div class="nw-row__b"><p class="nw-c">{e(tema)}</p>'
                      f'<h3 class="nw-row__t"><a class="nw-a" href="{e(url)}">{e(titulo)}</a></h3><p class="nw-m">{cuando}</p></div></li>')
-    cab = ('<div class="th"><h2 class="th__h" id="hm-news"><span class="th__tab">Últimas noticias</span></h2><span class="th__rule" aria-hidden="true"></span>'
-           f'{boton("Ver todas las noticias", "noticias.html", "btn--secondary")}</div>')
+    cab = ('<div class="th"><h2 class="th__h" id="hm-news"><span class="th__tab">Últimas noticias</span></h2><span class="th__rule" aria-hidden="true"></span></div>')
     return ('<section class="hm-paper hm-today nw" aria-labelledby="hm-news"><div class="container hm-news" data-module="M2">'
             f'{cab}<div class="nw-g">{principal}<ol class="nw-list" role="list">{"".join(filas)}</ol></div></div></section>')
 
@@ -404,7 +403,7 @@ def portada_temas():
     t_ex, m_ex, n_ex = lado(TEMA_EX)
     return (
         '<div class="hm-paper hm-temas"><div class="container">'
-        + tema("t-fc", "T-fc", "Fútbol colombiano", "noticias.html?tema=futbol-colombiano", "tm-cv--wide", "tema-fc-3", "Análisis",
+        + tema("t-fc", "T-fc", "Fútbol colombiano", "index.html#t-fc", "tm-cv--wide", "tema-fc-3", "Análisis",
                "Abajo de la tabla: cuatro equipos y un descenso que ya se calcula",
                '<time datetime="2026-11-06T08:00-05:00">Hace 3 horas</time> · 4 min de lectura', fc)
         + tema("t-eu", "T-eu", "Europa", TEMA_EU["href"], "tm-cv--wide tm-cv--rev tm-cv--azul", TEMA_EU["lead"], TEMA_EU["tag"], t_eu, m_eu, n_eu)

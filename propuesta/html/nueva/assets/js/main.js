@@ -483,7 +483,8 @@
       a.addEventListener('click', function (e) { e.preventDefault(); apply(a.getAttribute('data-filter'), true); });
     });
     var initial = useUrl ? new URLSearchParams(location.search).get('tema') : null;
-    if (initial && links.some(function (a) { return a.getAttribute('data-filter') === initial; })) apply(initial, false);
+    var valid = initial && links.some(function (a) { return a.getAttribute('data-filter') === initial; });
+    apply(valid ? initial : 'todas', false);
   });
 
   /* 8. Cuenta regresiva ------------------------------------------------------- */
@@ -659,3 +660,75 @@
     });
   });
 })();
+
+/* Junior FC · filtro de la plantilla por posición (botones con aria-pressed; las tarjetas llevan data-g) */
+document.querySelectorAll('[data-jp-tabs]').forEach(function (tabs) {
+  var lista = tabs.parentNode.querySelector('.jp-js');
+  if (!lista) return;
+  tabs.addEventListener('click', function (ev) {
+    var b = ev.target.closest('button');
+    if (!b) return;
+    tabs.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    lista.querySelectorAll('.jp-j').forEach(function (c) { c.hidden = b.dataset.g !== 'todos' && c.dataset.g !== b.dataset.g; });
+  });
+});
+
+/* Videos · portada: «Reproducir» abre el último programa dentro de la tarjeta (youtube-nocookie); Esc o «Cerrar video» la restauran */
+document.querySelectorAll('[data-vd-card]').forEach(function (c) {
+  var play = c.querySelector('[data-vd-play]'), close = c.querySelector('[data-vd-close]'), stage = c.querySelector('.vd-card__stage');
+  function open() {
+    if (c.querySelector('.vd-card__vid')) return;
+    var f = document.createElement('iframe');
+    f.className = 'vd-card__vid';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + c.getAttribute('data-video') + '?autoplay=1&controls=1&playsinline=1&rel=0&iv_load_policy=3&hl=es';
+    f.title = 'Video del último programa de Habla Deportes';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    stage.appendChild(f);
+    c.classList.add('is-playing'); document.body.classList.add('is-playing'); close.hidden = false; close.focus();
+  }
+  function shut() {
+    var f = c.querySelector('.vd-card__vid');
+    if (f) f.remove();
+    c.classList.remove('is-playing'); document.body.classList.remove('is-playing'); close.hidden = true; play.focus();
+  }
+  play.addEventListener('click', open);
+  close.addEventListener('click', shut);
+  c.querySelector('.vd-card__photo').addEventListener('click', open);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && c.classList.contains('is-playing')) shut(); });
+});
+
+/* Selección · partidos: carrusel en abanico. Cada partido dura 7 s; la barra de progreso del activo marca el tiempo y su fin
+   (animationend) pasa al siguiente. Se detiene con el cursor, el foco o el botón de pausa y no avanza si el usuario pide
+   menos movimiento. Cada cara compacta es un botón que selecciona ese partido. */
+document.querySelectorAll('[data-sl-car]').forEach(function (car) {
+  var items = Array.prototype.slice.call(car.querySelectorAll('.sl-c'));
+  var pause = car.querySelector('[data-sl-pause]');
+  var rm = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cur = Math.max(0, items.findIndex(function (li) { return li.classList.contains('is-active'); }));
+  var manual = rm.matches, hover = false;
+  function sync() {
+    if (manual || hover) car.setAttribute('data-pausa', ''); else car.removeAttribute('data-pausa');
+    if (rm.matches) car.setAttribute('data-quieto', ''); else car.removeAttribute('data-quieto');
+    pause.setAttribute('aria-pressed', manual ? 'true' : 'false');
+    pause.querySelector('.visually-hidden').textContent = manual ? 'Reanudar el carrusel de partidos' : 'Pausar el carrusel de partidos';
+    var use = pause.querySelector('use'); if (use) use.setAttribute('href', manual ? '#i-play-fill' : '#i-pause-fill');
+  }
+  function show(i) {
+    cur = (i + items.length) % items.length;
+    items.forEach(function (li, k) {
+      li.classList.toggle('is-active', k === cur);
+      li.querySelector('.sl-c__face').setAttribute('aria-expanded', k === cur ? 'true' : 'false');
+    });
+  }
+  items.forEach(function (li, k) {
+    li.querySelector('.sl-c__face').addEventListener('click', function () { show(k); });
+    li.querySelector('.sl-c__bar').addEventListener('animationend', function () { if (!rm.matches) show(cur + 1); });
+  });
+  pause.addEventListener('click', function () { manual = !manual; sync(); });
+  car.addEventListener('mouseenter', function () { hover = true; sync(); });
+  car.addEventListener('mouseleave', function () { hover = false; sync(); });
+  car.addEventListener('focusin', function () { hover = true; sync(); });
+  car.addEventListener('focusout', function () { hover = false; sync(); });
+  sync();
+});

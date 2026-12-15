@@ -884,7 +884,7 @@ def sello(texto="Sección de datos presentada por"):
 
 
 def migas(*niveles):
-    """niveles: ("Inicio", "index.html"), ("Noticias", "noticias.html"), ... Se renderiza en build (JSON-LD)."""
+    """niveles: ("Inicio", "index.html"), ... Se renderiza en build (JSON-LD)."""
     items = "".join(f'<li><a href="{e(h)}">{e(t)}</a></li>' for t, h in niveles)
     padre_t, padre_h = niveles[-1]
     return (f'<nav class="breadcrumb" aria-label="Ruta de navegación"><ol class="breadcrumb__list" role="list">{items}</ol>'
@@ -1330,15 +1330,7 @@ def _nota_texto(n, nivel=3, con_tema=True):
             f'<p class="meta"><time datetime="{n["fecha"]}">{e(dia_corto(n["fecha"]))}</time> · {n["lectura_min"]} min de lectura</p></article>')
 
 
-def noticias_hub():
-    """noticias.html: barra de filtros por tema + lista de notas (Banco 10)."""
-    npt = D["noticias_por_tema"]
-    notas = NOTAS_BASE[:2] + npt["notas"] + NOTAS_BASE[2:]
-    opciones = [(t["etiqueta"], t["tema"]) for t in npt["temas"]]
-    lista = "".join(f'<li>{_nota_texto(n)}</li>' for n in notas)
-    return _filtros("noticias", "Filtrar noticias por tema", opciones,
-                    f'<ul class="news-list" role="list" data-filter-items>{lista}</ul>',
-                    "Todavía no hay notas de este tema. Mira las últimas de otros temas.", pagina="noticias.html")
+TEMA_ENLACE = {"futbol-colombiano": "index.html#t-fc", "europa": "index.html#t-eu", "colombianos-exterior": "index.html#t-ex"}
 
 
 def noticias_por_tema(futbol_colombiano=None):
@@ -1351,7 +1343,7 @@ def noticias_por_tema(futbol_colombiano=None):
         nota = next(n for n in npt["notas"] if n["tema"] == clave)
         if clave == "futbol-colombiano" and futbol_colombiano:
             nota = {**nota, **futbol_colombiano}
-        cols.append(f'<div class="topic-col"><a class="topic-col__label" href="noticias.html?tema={clave}">{e(tema["etiqueta"])}'
+        cols.append(f'<div class="topic-col"><a class="topic-col__label" href="{TEMA_ENLACE[clave]}">{e(tema["etiqueta"])}'
                     f'{icono("caret-right", "icon icon--sm")}</a>{_nota_texto(nota, con_tema=False)}</div>')
     return f'<div class="topic-cols">{"".join(cols)}</div>'
 
@@ -1460,7 +1452,7 @@ REGISTRO = {f.__name__: f for f in [
     foto, ico, rotulo, fuente, fuente_datafactory, ejemplo, live_pill, tarjeta, short, carril_shorts, programa, titulares,
     centro_partidos, franja_dias, resultados, proximos_partidos, tabla_posiciones, goleadores, estadisticas,
     tarjeta_en_vivo, tira_partidos, racha, mercado, escaleta, estado_aire, en_vivo_ahora, reproductor_youtube, parrilla_semanal,
-    programas_anteriores, participa, noticias_hub, noticias_por_tema, aliados, siguenos, encuesta, boletin,
+    programas_anteriores, participa, noticias_por_tema, aliados, siguenos, encuesta, boletin,
     efemeride, pauta, sello, migas, compartir, caja_datos_junior, etiquetas, chips_torneos, en_construccion,
     buscador_404]}
 REGISTRO["escudo"] = escudo
@@ -1481,3 +1473,11 @@ _unir_registros()
 # --- Componentes de la portada «Estudio» (portada.py): se importan al final porque usan las piezas de este módulo ---
 from portada import REGISTRO_PORTADA  # noqa: E402
 REGISTRO.update(REGISTRO_PORTADA)
+
+from junior_pagina import REGISTRO_JUNIOR  # noqa: E402
+REGISTRO.update(REGISTRO_JUNIOR)
+
+from videos_pagina import REGISTRO_VIDEOS  # noqa: E402
+REGISTRO.update(REGISTRO_VIDEOS)
+from seleccion_pagina import REGISTRO_SELECCION  # noqa: E402
+REGISTRO.update(REGISTRO_SELECCION)

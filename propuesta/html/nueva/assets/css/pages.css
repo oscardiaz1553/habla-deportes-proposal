@@ -1138,3 +1138,280 @@ ol.pg-eps { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-styl
   .ft2 .mq .ally { min-height: 64px; padding: 0 var(--space-4); }
   .ft2 .ft-nav { row-gap: var(--space-5); }
 }
+
+/* ==========================================================================
+   Junior FC · página (junior_pagina.py)
+   Bloque rojo hasta arriba con la cabecera flotando encima (como la portada), noticias, partidos en tarjetas,
+   plantilla con filtro por posición, clasificación y videos. Un solo azul sobre el rojo: --brand-900.
+   ========================================================================== */
+html[data-page="junior"] .site-main { padding-top: 0; }
+html[data-page="junior"] .site-header .masthead__inner { background: transparent; }
+@media (prefers-reduced-motion: no-preference) { html[data-page="junior"] .site-header .masthead__inner { transition: height var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out); } }
+html[data-page="junior"] .site-header:not(.is-compact) .primary-nav__link[aria-current]::before { background: var(--brand-900); }
+html[data-page="junior"] .site-header.is-compact .masthead__inner { background: var(--brand-800); }
+.jp { --jp-gap: clamp(40px, 5vw, 72px); }
+.jp-sec { padding-block: var(--jp-gap); scroll-margin-top: 96px; }
+.jp-sec--paper { background: var(--card-soft); }
+.jp .th { margin-bottom: var(--space-5); }
+.jp-h1 { margin: var(--space-2) 0 0; font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: clamp(3rem, 8vw, 6rem); line-height: .95; color: var(--white); }
+.jp-lede { margin: var(--space-2) 0 var(--space-4); max-width: 46ch; font-size: 1.125rem; color: var(--white); }
+.jp-hero { padding-block: calc(var(--space-8) + 88px) var(--space-8); }
+.jp-hero__g { display: grid; gap: var(--space-5); align-items: center; }
+.jp-hero__g > * { min-width: 0; }
+.jp-hero__t { display: grid; justify-items: start; }
+.jp-hero__nav { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+.jp-next { display: grid; gap: var(--space-3); align-items: center; grid-template-columns: minmax(0, 1fr); justify-items: start; min-width: 0; padding: var(--space-5); border-radius: var(--radius-card); background: var(--junior-600); color: var(--white); }
+.jp-next .jf-next__vs { margin: 0; }
+@media (min-width: 900px) { .jp-hero__g { grid-template-columns: 1fr minmax(0, 480px); gap: var(--space-8); } }
+/* Partidos: tarjetas; en móvil se deslizan */
+.jp-ts { max-width: 100%; min-width: 0; display: grid; grid-auto-flow: column; grid-auto-columns: min(78%, 280px); gap: var(--space-3); margin: 0; padding: 0 0 var(--space-2); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.jp-ts > li { scroll-snap-align: start; }
+@media (min-width: 1200px) { .jp-ts { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; } }
+.jp-t__a { display: grid; gap: var(--space-4); height: 100%; padding: var(--space-4); border-radius: var(--radius-card); background: var(--white); color: inherit; text-decoration: none; }
+.jp-t--next .jp-t__a { background: var(--junior-600); color: var(--white); }
+.jp-t__top { display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--fs-meta); }
+.jp-t__vs { display: grid; gap: var(--space-2); }
+.jp-t__r { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); }
+.jp-t__c { width: 40px; height: 40px; object-fit: contain; }
+.jp-t__n { font-size: 1rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jp-t__s { font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 2rem; line-height: 1; }
+.jp-t__tag { justify-self: start; padding: 4px 12px; border-radius: 999px; font-size: .875rem; background: var(--card-soft); color: var(--brand-700); }
+.jp-t__tag--g { background: var(--brand-700); color: var(--white); } .jp-t__tag--p { background: var(--junior-700); color: var(--white); }
+.jp-t__tag--n { background: var(--brand-900); color: var(--white); }
+/* Plantilla: filtro por posición y tarjetas con la foto sobre fondo blanco */
+.jp-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-5); }
+.jp-tab { min-height: 44px; padding: 0 var(--space-3); border: 0; border-radius: 999px; background: var(--card-soft); color: var(--brand-700); font: inherit; font-size: 1rem; cursor: pointer; }
+.jp-tab[aria-pressed="true"] { background: var(--brand-700); color: var(--white); }
+.jp-js { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 700px) { .jp-js { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); } }
+@media (min-width: 1100px) { .jp-js { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.jp-j { display: grid; align-content: start; gap: 2px; padding: var(--space-2); border-radius: var(--radius-card); background: var(--card-soft); }
+.jp-j[hidden] { display: none; }
+.jp-j__win { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-media); background: var(--white); color: var(--brand-100); margin-bottom: var(--space-2); }
+.jp-j__sil { position: absolute; inset: 14% 8% 0; width: 84%; height: 86%; }
+.jp-j__n { position: absolute; top: 8px; left: 12px; font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 2rem; line-height: 1; color: var(--junior-700); }
+.jp-j__nm { padding-inline: var(--space-1); font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 1.25rem; line-height: 1.1; }
+.jp-j__p { padding: 0 var(--space-1) var(--space-1); font-size: var(--fs-meta); }
+.jp-note { margin: var(--space-4) 0 0; font-size: var(--fs-meta); }
+/* Videos */
+.jp-vs { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 700px) { .jp-vs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.jp-v__a { display: grid; gap: var(--space-1); color: inherit; text-decoration: none; }
+.jp-v__win { position: relative; display: block; overflow: hidden; border-radius: var(--radius-media); }
+.jp-v__img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+.jp-v__play { position: absolute; inset: auto 12px 12px auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--brand-700); color: var(--white); }
+.jp-v__t { font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 1.375rem; line-height: 1.1; }
+
+/* ==========================================================================
+   Videos · página (videos_pagina.py)
+   Portada tipo Netflix: tarjeta grande con el último programa (foto a la derecha, disuelta con una máscara; excepción
+   aprobada para esta tarjeta), fila de programas completos que se desliza y, en papel, el carril de Shorts de la portada.
+   ========================================================================== */
+html[data-page="videos"] .site-main { padding-top: 0; }
+html[data-page="videos"] .site-header .masthead__inner { background: transparent; }
+@media (prefers-reduced-motion: no-preference) { html[data-page="videos"] .site-header .masthead__inner { transition: height var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out); } }
+html[data-page="videos"] .site-header.is-compact .masthead__inner, html[data-page="videos"] body.is-playing .site-header .masthead__inner { background: var(--brand-800); }
+.vd-blk { padding: 88px 0 var(--space-8); }
+.vd-card { position: relative; display: grid; align-content: end; min-height: calc(min(112vw, 560px) + 230px); border-radius: var(--radius-card); background: var(--brand-900); overflow: hidden; }
+.vd-card__stage { position: absolute; inset: 0; }
+.vd-card__photo { position: absolute; inset: 0 0 auto 0; height: min(112vw, 560px); overflow: hidden; cursor: pointer; -webkit-mask-image: linear-gradient(to top, transparent 0, #000 55%); mask-image: linear-gradient(to top, transparent 0, #000 55%); }
+.vd-card__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 45% 30%; }
+.vd-card__vid { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; border: 0; background: var(--pk-hondo); }
+.vd-card__close { position: absolute; z-index: 3; right: var(--space-2); bottom: var(--space-2); }
+.vd-card.is-playing { min-height: 0; }
+.vd-card.is-playing .vd-card__photo { display: none; }
+.vd-card.is-playing .vd-card__stage { position: relative; aspect-ratio: 16 / 9; }
+.vd-card.is-playing .vd-card__copy { display: none; }
+.vd-card__copy { position: relative; z-index: 1; display: grid; gap: var(--space-2); justify-items: start; padding: 0 var(--space-3) var(--space-4); }
+.vd-h1 { margin: 0; font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: clamp(3.5rem, 1rem + 9vw, 6.5rem); line-height: .92; letter-spacing: -.02em; color: var(--white); }
+.vd-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; color: var(--white); font-size: var(--fs-body); }
+.vd-meta span + span::before { content: "·"; margin-right: 12px; color: var(--brand-300); }
+.vd-desc { margin: 0; max-width: 40ch; color: var(--white); font-size: 1.25rem; line-height: 1.35; }
+.vd-acts { display: flex; flex-wrap: wrap; gap: var(--space-2); width: 100%; }
+.vd-acts .btn { flex: 1 1 100%; }
+@media (min-width: 600px) { .vd-acts .btn { flex: none; } }
+@media (min-width: 900px) {
+  .vd-card { height: clamp(520px, calc(100svh - 300px), 660px); min-height: 0; }
+  .vd-card.is-playing { min-height: clamp(520px, calc(100svh - 300px), 660px); }
+  .vd-card__photo { inset: 0 0 0 auto; height: auto; width: 72%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 45%); mask-image: linear-gradient(to right, transparent 0, #000 45%); }
+  .vd-card.is-playing .vd-card__stage { position: absolute; aspect-ratio: auto; }
+  .vd-card__close { top: var(--space-3); right: var(--space-3); bottom: auto; }
+  .vd-card__copy { padding: var(--space-6); max-width: 56%; }
+}
+.vd-row { padding-top: var(--space-6); }
+.vd-row__h { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); flex-wrap: wrap; }
+.vd-row__t { margin: 0 auto 0 0; font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 1.75rem; line-height: 1.1; color: var(--white); }
+.vd-arrows { display: none; gap: var(--space-1); }
+@media (min-width: 900px) { .vd-arrows { display: flex; } }
+.vd-reel { display: grid; grid-auto-flow: column; grid-auto-columns: min(80%, 300px); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.vd-reel > li { scroll-snap-align: start; }
+.vd-t__a { display: grid; gap: var(--space-1); color: var(--white); text-decoration: none; }
+.vd-t__win { position: relative; display: block; overflow: hidden; border-radius: var(--radius-media); background: var(--brand-800); }
+.vd-t__img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.vd-play { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--brand-700); color: var(--white); }
+.vd-t__t { font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 1.25rem; line-height: 1.1; }
+.vd-t__m { font-size: var(--fs-meta); }
+.vd #shorts { scroll-margin-top: 96px; }
+
+/* ==========================================================================
+   Shorts · página (videos_pagina.py): bloque marino con el último Short en grande y, en papel, el resto en cuadrícula 9:16
+   ========================================================================== */
+html[data-page="shorts"] .site-main { padding-top: 0; }
+html[data-page="shorts"] .site-header .masthead__inner { background: transparent; }
+@media (prefers-reduced-motion: no-preference) { html[data-page="shorts"] .site-header .masthead__inner { transition: height var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out); } }
+html[data-page="shorts"] .site-header.is-compact .masthead__inner { background: var(--brand-800); }
+.sp-hero { padding-bottom: var(--space-8); }
+.sp-hero__g { display: grid; gap: var(--space-6); align-items: center; }
+.sp-hero__g > * { min-width: 0; }
+.sp-hero__t { display: grid; gap: var(--space-2); justify-items: start; }
+.sp-lede { margin: 0; max-width: 40ch; font-size: 1.125rem; color: var(--white); }
+.sp-hero__v { width: min(100%, 300px); justify-self: center; }
+.sp-hero__v .hm-short__frame { border-radius: var(--radius-card); }
+@media (min-width: 900px) { .sp-hero__g { grid-template-columns: 1fr 340px; gap: var(--space-8); } .sp-hero__v { width: 100%; justify-self: end; } }
+.sp-more { padding-block: clamp(40px, 5vw, 72px) var(--space-10); }
+.sp-more .th { margin-bottom: var(--space-5); }
+.sp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-3); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 700px) { .sp-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); } }
+
+/* ==========================================================================
+   Video · página (videos_pagina.py): reproductor 16:9 en bloque marino; ficha a la izquierda y siguientes programas a la derecha
+   ========================================================================== */
+html[data-page="video"] .site-main { padding-top: 0; }
+html[data-page="video"] .site-header .masthead__inner { background: transparent; }
+@media (prefers-reduced-motion: no-preference) { html[data-page="video"] .site-header .masthead__inner { transition: height var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out); } }
+html[data-page="video"] .site-header.is-compact .masthead__inner { background: var(--brand-800); }
+.vp-hero { padding-bottom: var(--space-8); }
+.vp-back { margin-bottom: var(--space-3); color: var(--white); }
+.vp-player { overflow: hidden; border-radius: var(--radius-card); background: var(--pk-hondo); }
+.vp-player__frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.vp-body { padding-block: var(--space-8) var(--space-10); }
+.vp-body__g { display: grid; gap: var(--space-8); }
+.vp-body__g > * { min-width: 0; }
+@media (min-width: 1000px) { .vp-body__g { grid-template-columns: minmax(0, 1fr) 360px; gap: var(--space-10); align-items: start; } }
+.vp-info { display: grid; gap: var(--space-3); justify-items: start; }
+.vp-h1 { margin: 0; font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem); line-height: 1; color: var(--brand-700); }
+.vp-meta { margin: 0; font-size: var(--fs-meta); color: var(--gray-600); }
+.vp-acts { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.vp-desc { margin: 0; max-width: 62ch; font-size: 1.0625rem; line-height: 1.55; color: var(--gray-900); }
+.vp-h2 { margin: var(--space-3) 0 0; font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 1.5rem; line-height: 1.1; color: var(--brand-700); }
+.vp-cs, .vp-ns { display: grid; width: 100%; margin: 0; padding: 0; list-style: none; }
+.vp-c { display: grid; grid-template-columns: 72px 1fr; gap: var(--space-2); padding-block: 12px; border-bottom: 1px solid var(--gray-200); }
+.vp-c__t { font-variant-numeric: tabular-nums; color: var(--brand-700); }
+.vp-side { display: grid; gap: var(--space-3); align-content: start; }
+.vp-side .vp-h2 { margin-top: 0; }
+.vp-ns { gap: var(--space-3); }
+.vp-n__a { display: grid; grid-template-columns: 132px 1fr; gap: var(--space-2); color: inherit; text-decoration: none; }
+.vp-n__win { overflow: hidden; border-radius: var(--radius-media); }
+.vp-n__img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.vp-n__b { display: grid; gap: 4px; align-content: start; }
+.vp-n__t { font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 1.125rem; line-height: 1.1; color: var(--brand-700); }
+.vp-n__m { font-size: var(--fs-meta); color: var(--gray-600); }
+.vp-hero { padding-top: 112px; }
+.vp-tag { margin: 0; font-size: var(--fs-meta); color: var(--gray-600); }
+
+/* ==========================================================================
+   Selección · página (seleccion_pagina.py)
+   Bloque amarillo hasta arriba (único amarillo del sitio) con la cabecera flotando encima; el marino --brand-900 es el único
+   azul sobre el amarillo. Reutiliza .jp-sec, .jp-ts, .jp-t, .jp-v y .nw-*.
+   ========================================================================== */
+html[data-page="seleccion"] .site-main { padding-top: 0; }
+html[data-page="seleccion"] .site-header .masthead__inner { background: var(--brand-800); }
+@media (prefers-reduced-motion: no-preference) { html[data-page="seleccion"] .site-header .masthead__inner { transition: height var(--dur-base) var(--ease-out), background-color var(--dur-base) var(--ease-out); } }
+html[data-page="seleccion"] .site-header.is-compact .masthead__inner { background: var(--brand-800); }
+.sl-g { box-shadow: inset 0 -6px 0 var(--sel-300); }
+/* Portada: tarjeta tipo Netflix de Videos (.vd-card) sobre marino; el amarillo no se usa aquí */
+.sl-h1 { font-size: clamp(2.75rem, 1rem + 6vw, 5.5rem); max-width: 10ch; }
+.sl-chips { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0 var(--space-3) var(--space-3); list-style: none; position: relative; z-index: 1; }
+.sl-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--brand-800); color: var(--white); font-size: var(--fs-meta); text-decoration: none; }
+.sl-chip:hover, .sl-chip:focus-visible { background: var(--brand-700); color: var(--white); }
+@media (min-width: 900px) { .sl-chips { position: absolute; right: var(--space-5); bottom: var(--space-5); padding: 0; } }
+html[data-page="seleccion"] .site-header .masthead__inner { background: transparent; }
+html[data-page="seleccion"] .site-header.is-compact .masthead__inner { background: var(--brand-800); }
+.sl-conv__p { margin: 0 0 var(--space-4); font-size: 1.125rem; }
+.sl-gs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 700px) { .sl-gs { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); } }
+.sl-g { display: grid; gap: 4px; padding: var(--space-4); border-radius: var(--radius-card); background: var(--white); }
+.sl-g__n { font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: clamp(3rem, 2rem + 3vw, 4.5rem); line-height: 1; color: var(--brand-700); }
+.sl-g__t { font-size: 1.125rem; }
+.sl .jp-t__tag--e { background: var(--sel-300); color: var(--gray-900); }
+@media (min-width: 1000px) { .sl-ts { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-columns: auto; overflow: visible; } }
+
+/* Los enlaces-tarjeta conservan su color al pasar el cursor (el color de enlace global es azul y se perdía sobre fondos oscuros) */
+.vd-t__a:hover, .jp-t__a:hover, .jp-v__a:hover, .vp-n__a:hover, .vp-back:hover { color: inherit; }
+.vp-back:hover { text-decoration: underline; }
+.jp-sec--paper .jp-j { background: var(--white); }
+.jp-sec--paper .jp-j__win { background: var(--card-soft); }
+.sl .jp-j__n { color: var(--brand-700); }
+.sl .jp-tab[aria-pressed="false"] { background: var(--white); }
+.sl .jp-t__tag--p { background: var(--gray-900); color: var(--white); }
+
+/* Selección · Partidos: carrusel en abanico. El activo ocupa el 50 % (flex-grow n-1 frente a 1 de cada uno de los otros n-1) */
+.sl-part { padding-block: var(--space-8) var(--space-10); color: var(--white); scroll-margin-top: 96px; }
+.sl-part__h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-5); }
+.sl-part__t { margin: 0; font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: clamp(2.5rem, 1.5rem + 4vw, 4rem); line-height: 1; color: var(--white); }
+.sl-part__tools { display: flex; align-items: center; gap: var(--space-2); }
+.sl-cs { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.sl-c { position: relative; overflow: hidden; border-radius: var(--radius-card); background: var(--brand-800); flex: none; height: 76px; }
+.sl-c.is-active { background: var(--brand-700); height: 330px; }
+.sl-c__face { display: grid; grid-template-columns: 96px auto 1fr; align-items: center; gap: var(--space-3); width: 100%; height: 100%; padding: 0 var(--space-4); border: 0; background: none; color: var(--white); font: inherit; text-align: left; cursor: pointer; }
+.sl-c__dia { font-size: var(--fs-meta); }
+.sl-c__mini { display: flex; gap: 6px; }
+.sl-c__s { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--card-soft); }
+.sl-c__c { width: 24px; height: 24px; object-fit: contain; }
+.sl-c__sc { justify-self: end; font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 1.25rem; }
+.sl-c.is-active .sl-c__face { display: none; }
+.sl-c__body { display: none; gap: var(--space-3); align-content: space-between; height: 100%; padding: var(--space-4); color: var(--white); }
+.sl-c.is-active .sl-c__body { display: grid; }
+.sl-c__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); margin: 0; font-size: var(--fs-meta); }
+.sl-c__chip { padding: 4px 12px; border-radius: 999px; background: var(--sel-300); color: var(--gray-900); }
+.sl-c__vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-2); text-align: center; }
+.sl-c__t { display: grid; justify-items: center; gap: var(--space-1); font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 1.25rem; line-height: 1.1; }
+.sl-c__mk { font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem); line-height: 1; }
+.sl-c__m { margin: 0; font-size: var(--fs-meta); }
+.sl-c__body .btn { justify-self: start; }
+@media (min-width: 900px) {
+  .sl-cs { flex-direction: row; height: 380px; }
+  .sl-c, .sl-c.is-active { height: auto; flex: 1 1 0; min-width: 0; }
+  .sl-c.is-active { flex-grow: calc(var(--n) - 1); }
+  .sl-c__face { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; justify-items: center; align-items: start; padding: var(--space-4) var(--space-2); text-align: center; }
+  .sl-c__mini { flex-direction: column; align-self: center; gap: var(--space-1); }
+  .sl-c__sc { justify-self: center; }
+  .sl-c__body { padding: var(--space-5); }
+}
+@media (prefers-reduced-motion: no-preference) { .sl-c { transition: flex-grow var(--dur-base) var(--ease-out), height var(--dur-base) var(--ease-out), background-color var(--dur-fast) var(--ease-out); } }
+.sl-c__face:hover { background: var(--brand-700); }
+
+/* Carrusel de partidos: foto de fondo por tarjeta, velo plano de marino para el texto blanco y barra de tiempo del activo (7 s) */
+.sl-c__ph { position: absolute; inset: 0; display: block; }
+.sl-c__bg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sl-c__ov { position: absolute; inset: 0; background: rgb(9 35 60 / .82); }
+.sl-c.is-active .sl-c__ov { background: rgb(9 35 60 / .7); }
+.sl-c__face, .sl-c__body { position: relative; z-index: 1; }
+.sl-c__face:hover { background: none; }
+.sl-c__face:hover ~ .sl-c__ov, .sl-c:hover .sl-c__ov { background: rgb(9 35 60 / .7); }
+.sl-c__bar { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 4px; background: rgb(255 255 255 / .3); display: none; }
+.sl-c__bar::after { content: ""; position: absolute; inset: 0; background: var(--sel-300); transform-origin: left; transform: scaleX(0); }
+.sl-c.is-active .sl-c__bar { display: block; }
+.sl-c.is-active .sl-c__bar::after { animation: sl-fill 7s linear forwards; }
+[data-sl-car][data-pausa] .sl-c__bar::after { animation-play-state: paused; }
+[data-sl-car][data-quieto] .sl-c__bar { display: none; }
+@keyframes sl-fill { to { transform: scaleX(1); } }
+
+/* Carrusel de partidos con el diseño de la portada: tarjeta marino, foto a la derecha disuelta hacia la izquierda, texto a la izquierda */
+.sl-c, .sl-c.is-active { background: var(--brand-900); }
+.sl-c.is-active .sl-c__ph { left: auto; width: 74%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 50%); mask-image: linear-gradient(to right, transparent 0, #000 50%); }
+.sl-c.is-active .sl-c__ov { background: rgb(9 35 60 / .45); }
+.sl-c__body { align-content: space-between; }
+.sl-c__txt { display: grid; gap: var(--space-2); justify-items: start; max-width: 46%; }
+.sl-c__vs { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
+.sl-c__x { font-size: var(--fs-meta); }
+.sl-c__h { margin: 0; font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); line-height: 1; color: var(--white); }
+@media (max-width: 899px) { .sl-c__txt { max-width: 100%; } .sl-c.is-active .sl-c__ph { left: 0; width: 100%; -webkit-mask-image: none; mask-image: none; } .sl-c.is-active .sl-c__ov { background: rgb(9 35 60 / .72); } }
+
+/* Carrusel: las tarjetas angostas van planas, sin foto ni velo; la foto solo aparece en la activa */
+.sl-c:not(.is-active) .sl-c__ph, .sl-c:not(.is-active) .sl-c__ov { display: none; }
+.sl-c:not(.is-active) { background: var(--brand-800); }
+.sl-c:not(.is-active):hover { background: var(--brand-700); }
+
+/* Hover y foco de los botones: el color de enlace global (a:hover) no debe pisar el texto del botón */
+.btn:hover, .btn:focus-visible { color: var(--b-fg); }

@@ -106,6 +106,10 @@ CATALOGO = {
     "escudo-america": ("escudo-america.png", "escudo-america.webp", "escudo", "Escudo de América de Cali", None),
     "escudo-medellin": ("escudo-medellin.png", "escudo-medellin.webp", "escudo", "Escudo de Independiente Medellín", None),
     "escudo-colombia": ("escudo-colombia.png", "escudo-colombia.webp", "escudo", "Escudo de la Selección Colombia", None),
+    # Escudos de las federaciones de Ecuador, Uruguay y Chile: Wikimedia Commons (marcas de sus federaciones; solo para el prototipo)
+    "escudo-ecuador": ("escudo-ecuador.png", "escudo-ecuador.webp", "escudo", "Escudo de la Selección Ecuador", None),
+    "escudo-uruguay": ("escudo-uruguay.png", "escudo-uruguay.webp", "escudo", "Escudo de la Selección Uruguay", None),
+    "escudo-chile": ("escudo-chile.png", "escudo-chile.webp", "escudo", "Escudo de la Selección Chile", None),
     # Perú: logotipo de la FPF (no el escudo de la Federación Colombiana)
     "Logotipo_FPF_2016": ("Logotipo_FPF_2016.png", "escudo-peru.webp", "escudo", "Escudo de la Selección Perú", None),
 }

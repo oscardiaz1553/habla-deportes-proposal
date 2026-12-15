@@ -50,9 +50,9 @@ PRIMARIO = [
     {"clave": "inicio", "texto": "Inicio", "href": "index.html"},
     {"clave": "videos", "texto": "Videos", "href": "videos.html"},
     {"clave": "junior", "texto": "Junior", "href": "junior.html", "temas": "junior"},
-    {"clave": "fpc", "texto": "FPC", "href": "noticias.html?tema=futbol-colombiano",
+    {"clave": "fpc", "texto": "FPC", "href": "index.html#t-fc",
      "sr": ("Fútbol colombiano (", ")"), "temas": "futbol-colombiano"},
-    {"clave": "internacional", "texto": "Fútbol internacional", "href": "noticias.html?tema=europa",
+    {"clave": "internacional", "texto": "Fútbol internacional", "href": "index.html#t-eu",
      "temas": "europa colombianos-exterior"},
     {"clave": "mas", "texto": "Más", "href": "#pie-enlaces", "punto": "cualquiera"},
 ]
@@ -84,7 +84,7 @@ PANELES = {
         "z1": [("El equipo", [("Partidos de Junior", "junior.html#partidos"),
                               ("Plantilla de Junior", "junior.html#plantilla"),
                               ("Tabla de posiciones", "datos.html#posiciones")]),
-               ("Lo último", [("Noticias de Junior", "noticias.html?tema=junior"),
+               ("Lo último", [("Noticias de Junior", "junior.html#noticias"),
                               ("Videos de Junior", "videos.html?tema=junior"),
                               ("Mercado de Junior", "mercado.html?equipo=junior")])],
         "z2": {"tipo": "nota", "etiqueta": "Junior · Crónica", "imagen": "junior-bicampeon", "href": "articulo.html",
@@ -94,8 +94,8 @@ PANELES = {
         "movil": ("Partidos, plantilla y noticias", "junior-bicampeon"),
     },
     "fpc": {
-        "z0": ("Fútbol colombiano (FPC)", "Ir a ", "noticias.html?tema=futbol-colombiano"),
-        "z1": [("Fútbol colombiano", [("Noticias del FPC", "noticias.html?tema=futbol-colombiano"),
+        "z0": ("Fútbol colombiano (FPC)", "Ir a ", "index.html#t-fc"),
+        "z1": [("Fútbol colombiano", [("Noticias del FPC", "index.html#t-fc"),
                                       ("Videos del FPC", "videos.html?tema=fpc"),
                                       ("Posiciones", "datos.html#posiciones"),
                                       ("Resultados de la fecha", "datos.html#resultados")]),
@@ -106,23 +106,23 @@ PANELES = {
         # Nota n-fc1 de data-ejemplo.json (Tolima y América). Foto: nacional-celebracion,
         # la única de fútbol colombiano de clubes que no es destacada en otro panel.
         "z2": {"tipo": "nota", "nota_id": "n-fc1", "imagen": "nacional-celebracion",
-               "href": "noticias.html?tema=futbol-colombiano"},
+               "href": "index.html#t-fc"},
         # resultados.filtro_dias: hoy y mañana
         "z3": {"tipo": "agenda", "titulo": "Hoy y mañana"},
         "movil": ("Liga, tabla y resultados", "nacional-celebracion"),
     },
     "internacional": {
-        "z0": ("Fútbol internacional", "Ir a ", "noticias.html?tema=europa"),
-        "z1": [("Europa", [("Noticias de Europa", "noticias.html?tema=europa")]),
+        "z0": ("Fútbol internacional", "Ir a ", "index.html#t-eu"),
+        "z1": [("Europa", [("Noticias de Europa", "index.html#t-eu")]),
                ("Colombianos en el exterior", [("Noticias de colombianos en el exterior",
-                                                "noticias.html?tema=colombianos-exterior")]),
+                                                "index.html#t-ex")]),
                ("Mercado", [("Mercado de fichajes", "mercado.html")])],
         # Sin foto de Europa ni del exterior en el catálogo: titulares grandes, sin imagen.
         # data-ejemplo.json > noticias_por_tema.notas (la primera, destacada)
-        "z2": {"tipo": "titulares", "titulo": "Europa", "href": "noticias.html?tema=europa",
+        "z2": {"tipo": "titulares", "titulo": "Europa", "href": "index.html#t-eu",
                "filas": ["n-eu1", "n-eu2", "n-eu3"]},
         "z3": {"tipo": "titulares", "titulo": "Colombianos en el exterior",
-               "href": "noticias.html?tema=colombianos-exterior", "filas": ["n-ex1", "n-ex2"]},
+               "href": "index.html#t-ex", "filas": ["n-ex1", "n-ex2"]},
         "movil": ("Europa y colombianos afuera", "banderas-colombia-peru"),
     },
     # «Más»: ancho completo, cinco columnas de enlaces + el perfil del presentador.
@@ -131,7 +131,7 @@ PANELES = {
         "z1": [("Selección Colombia", [("Selección Colombia", "seleccion.html"),
                                        ("Convocatoria", "seleccion.html#convocatoria"),
                                        ("Partidos de la Selección", "seleccion.html#partidos"),
-                                       ("Noticias de la Selección", "noticias.html?tema=seleccion"),
+                                       ("Noticias de la Selección", "seleccion.html#noticias"),
                                        ("Videos de la Selección", "videos.html?tema=seleccion")]),
                ("Datos", [("Partidos de hoy", "datos.html#hoy"),
                           ("Partido en vivo", "partido.html"),   # «Último partido» si no hay partido en juego
@@ -143,8 +143,8 @@ PANELES = {
                             ("Parrilla", "en-vivo.html#parrilla"),
                             ("Programas anteriores", "en-vivo.html#episodios"),
                             ("Participa", "en-vivo.html#participa")]),
-               ("Noticias", [("Todas las noticias", "noticias.html"),
-                             ("Opinión", "noticias.html?tema=opinion")]),
+               ("Noticias", [("Últimas noticias", "index.html#hm-news"),
+                             ("Opinión", "juan-salvador.html#columnas")]),
                ("Habla Deportes", [("Quiénes somos", "contacto.html#nosotros"), ("Contacto", "contacto.html#contacto"),
                                    ("Publicidad y patrocinios", "contacto.html#publicidad"),
                                    ("Nuestros aliados", "#pie-aliados"), ("Redes", "redes.html"),
@@ -171,19 +171,19 @@ INFERIOR = [
     {"clave": "inicio", "texto": "Inicio", "href": "index.html", "icono": "house"},
     {"clave": "videos", "texto": "Videos", "href": "videos.html", "icono": "monitor-play"},
     {"clave": "junior", "texto": "Junior", "href": "junior.html", "icono": "shield"},
-    {"clave": "fpc", "texto": "FPC", "href": "noticias.html?tema=futbol-colombiano", "icono": "trophy",
+    {"clave": "fpc", "texto": "FPC", "href": "index.html#t-fc", "icono": "trophy",
      "sr": ("Fútbol colombiano (", ")")},
-    {"clave": "internacional", "texto": "Mundo", "href": "noticias.html?tema=europa", "icono": "globe",
+    {"clave": "internacional", "texto": "Mundo", "href": "index.html#t-eu", "icono": "globe",
      "sr": ("", ": fútbol internacional")},
     {"clave": "mas", "texto": "Más", "icono": "dots-three", "punto": "cualquiera", "abre_menu": True},
 ]
 
 # --- Pie (02 §3.6) -----------------------------------------------------------
 PIE = [
-    ("Noticias", [("Todas las noticias", "noticias.html"), ("Junior FC", "junior.html"), ("Selección", "seleccion.html"),
-                  ("Fútbol colombiano", "noticias.html?tema=futbol-colombiano"), ("Europa", "noticias.html?tema=europa"),
-                  ("Colombianos en el exterior", "noticias.html?tema=colombianos-exterior"),
-                  ("Mercado de fichajes", "mercado.html"), ("Opinión", "noticias.html?tema=opinion")]),
+    ("Noticias", [("Últimas noticias", "index.html#hm-news"), ("Junior FC", "junior.html"), ("Selección", "seleccion.html"),
+                  ("Fútbol colombiano", "index.html#t-fc"), ("Europa", "index.html#t-eu"),
+                  ("Colombianos en el exterior", "index.html#t-ex"),
+                  ("Mercado de fichajes", "mercado.html"), ("Opinión", "juan-salvador.html#columnas")]),
     ("Videos y en vivo", [("Videos", "videos.html"), ("Shorts", "shorts.html"), ("En vivo", "en-vivo.html"),
                           ("Parrilla", "en-vivo.html#parrilla"), ("Episodios", "en-vivo.html#episodios")]),
     ("Datos", [("Posiciones", "datos.html#posiciones"), ("Resultados", "datos.html#resultados"),
@@ -202,9 +202,6 @@ PAGINAS = {
     "video":         {"primario": "videos"},
     "junior":        {"primario": "junior"},
     "mercado":       {"primario": "internacional"},
-    # noticias.html: «Más» (Todas las noticias); main.js pasa el activo a Junior, FPC o
-    # Fútbol internacional según ?tema= (atributo temas de PRIMARIO)
-    "noticias":      {"primario": "mas"},
     "articulo":      {"primario": "mas"},
     "seleccion":     {"primario": "mas"},
     "datos":         {"primario": "mas"},

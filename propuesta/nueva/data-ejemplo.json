@@ -39,9 +39,9 @@
     {"clave": "boyaca-chico", "nombre": "Boyacá Chicó", "corto": "Boyacá Chicó", "abrev": "BCH", "escudo": null, "estadio": "Estadio La Independencia", "ciudad": "Tunja"},
     {"clave": "colombia", "nombre": "Selección Colombia", "corto": "Colombia", "abrev": "COL", "escudo": "escudo-colombia.png", "escudo_alterno": "escudo-fcf.png", "tipo": "seleccion"},
     {"clave": "peru", "nombre": "Selección Perú", "corto": "Perú", "abrev": "PER", "escudo": "Logotipo_FPF_2016.png", "tipo": "seleccion"},
-    {"clave": "ecuador", "nombre": "Selección Ecuador", "corto": "Ecuador", "abrev": "ECU", "escudo": null, "tipo": "seleccion"},
-    {"clave": "uruguay", "nombre": "Selección Uruguay", "corto": "Uruguay", "abrev": "URU", "escudo": null, "tipo": "seleccion"},
-    {"clave": "chile", "nombre": "Selección Chile", "corto": "Chile", "abrev": "CHI", "escudo": null, "tipo": "seleccion"}
+    {"clave": "ecuador", "nombre": "Selección Ecuador", "corto": "Ecuador", "abrev": "ECU", "escudo": "escudo-ecuador.png", "tipo": "seleccion"},
+    {"clave": "uruguay", "nombre": "Selección Uruguay", "corto": "Uruguay", "abrev": "URU", "escudo": "escudo-uruguay.png", "tipo": "seleccion"},
+    {"clave": "chile", "nombre": "Selección Chile", "corto": "Chile", "abrev": "CHI", "escudo": "escudo-chile.png", "tipo": "seleccion"}
   ],
   "_nota_clave_peru": "En equipos, 'peru' y 'pereira' tienen abreviatura PER: usar siempre la clave, no la abreviatura, como identificador.",
   "tabla_posiciones": {

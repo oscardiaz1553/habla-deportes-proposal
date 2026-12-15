@@ -7,7 +7,7 @@ og_imagen: assets/img/junior-plantel-trofeo.webp
 titular: Rivas y Castro: el eje que sostiene al líder
 autor: Mauricio Reyes (ejemplo)
 publicado: 2026-11-06T08:00:00-05:00
-migas: Inicio>index.html|Noticias>noticias.html|Junior>noticias.html?tema=junior
+migas: Inicio>index.html|Junior>junior.html
 ---
 <!-- ======================================================================
      ARTÍCULO (T4) · 02-arquitectura §5 · equivale a single.php
@@ -16,7 +16,7 @@ migas: Inicio>index.html|Noticias>noticias.html|Junior>noticias.html?tema=junior
      ====================================================================== -->
 <div class="container article-page">
 
-  {{ migas(("Inicio", "index.html"), ("Noticias", "noticias.html"), ("Junior", "noticias.html?tema=junior")) }}
+  {{ migas(("Inicio", "index.html"), ("Junior", "junior.html")) }}
 
   <div class="layout-split layout-split--article">
     <article class="article layout-split__main" aria-labelledby="titular">
@@ -69,7 +69,7 @@ migas: Inicio>index.html|Noticias>noticias.html|Junior>noticias.html?tema=junior
 
       <footer class="article__foot">
         <h2 class="label-title">Temas relacionados</h2>
-        {{ etiquetas(("Junior", "junior.html"), ("Liga BetPlay", "datos.html#posiciones"), ("Análisis táctico", "noticias.html?tema=analisis"), ("Nacional", "partido.html"), ("Fecha 20", "datos.html#resultados")) }}
+        {{ etiquetas(("Junior", "junior.html"), ("Liga BetPlay", "datos.html#posiciones"), ("Análisis táctico", "index.html#hm-news"), ("Nacional", "partido.html"), ("Fecha 20", "datos.html#resultados")) }}
         <p class="note">Contenido de ejemplo para la propuesta de rediseño. Nombres, cifras y citas son ilustrativos.</p>
       </footer>
     </article>

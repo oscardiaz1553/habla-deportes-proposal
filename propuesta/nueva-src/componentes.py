@@ -139,14 +139,20 @@ def carril_shorts(id, titulo, enlace, texto_enlace, items):
 # Ordenadas de la más reciente a la más antigua. Datos de ejemplo.
 # «Últimas noticias» de la portada: la primera es la principal y las cinco siguientes van en la lista lateral. Todas con foto
 # real y ninguna repetida en el resto de la portada (foto única por página). Los tres últimos titulares son de ejemplo.
-NOTICIAS_DIA_FOTO = [
+_NOTICIAS_BASE = [
     ("articulo.html", "seleccion-once", "Selección", "La lista para Perú y Chile: cinco novedades y una ausencia que se discute", "<time datetime='2026-11-06T15:10-05:00'>Hace 5 horas</time> · 6 min de lectura"),
     ("mercado.html", "junior-plantel-trofeo", "Fichajes", "Junior negocia un extremo con pasado europeo: qué está firmado y qué no", "<time datetime='2026-11-06T12:00-05:00'>Hace 8 horas</time> · 4 min de lectura"),
     ("datos.html#posiciones", "junior-trofeo-bandera", "Datos", "Junior, 14.º con 22 puntos: las cuatro cifras que explican su momento", "<time datetime='2026-11-06T09:30-05:00'>Hace 11 horas</time> · 3 min de lectura"),
     ("articulo.html", "banderas-colombia-peru", "Selección", "Colombia vs. Perú: horario, canal y dónde verlo", "Hace 14 horas · 2 min de lectura"),
     ("articulo.html", "seleccion-tecnico-zona", "Selección", "Las dos ideas del técnico para el partido con Perú", "Ayer · 4 min de lectura"),
     ("articulo.html", "seleccion-gol", "Selección", "El gol que devolvió la confianza: lo que dejó el último partido", "Hace 2 días · 3 min de lectura"),
+    ("articulo.html", "seleccion-derrota", "Selección", "Lo que dejó la gira: tres lecciones tras la derrota", "Hace 3 días · 4 min de lectura"),
+    ("articulo.html", "banderas-junior-millonarios", "Junior", "Junior y Millonarios: lo que se juega cada uno en la Fecha 20", "Hace 3 días · 3 min de lectura"),
+    ("articulo.html", "banderas-junior-nacional", "Fútbol colombiano", "Junior y Nacional: el historial reciente, en cinco partidos", "Hace 4 días · 5 min de lectura"),
 ]
+# Carrusel de la portada: las tres noticias destacadas (van tras el programa). El resto alimenta «Últimas noticias»: foto única por página.
+NOTICIAS_HERO = [_NOTICIAS_BASE[i] for i in (0, 1, 5)]
+NOTICIAS_DIA_FOTO = [n for i, n in enumerate(_NOTICIAS_BASE) if i not in (0, 1, 5)]
 NOTICIAS_DIA_ESCUDO = []
 
 

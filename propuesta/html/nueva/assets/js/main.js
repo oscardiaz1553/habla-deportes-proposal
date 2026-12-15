@@ -590,6 +590,21 @@
     var heroLive = html.getAttribute('data-aire') === 'si';
     var heroBtn = $('[data-hero-play]', heroPlayer), heroClose = $('[data-hero-close]', heroPlayer), heroStage = $('.ho__stage', heroPlayer);
     if (heroLive) $('[data-hero-txt]', heroPlayer).textContent = 'Ver en vivo';
+    /* En móvil el bloque cambia de alto al abrir o cerrar: se anima el alto (en desktop mide lo mismo y solo se funden foto y video) */
+    var heroCambia = function (cambio) {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || window.innerWidth >= 900) { cambio(); return; }
+      var h0 = heroPlayer.offsetHeight;
+      cambio();
+      var h1 = heroPlayer.offsetHeight;
+      if (h0 === h1) return;
+      var fin = function () { heroPlayer.style.cssText = ''; };
+      heroPlayer.style.cssText = 'height:' + h0 + 'px;overflow:hidden;min-height:0;transition:height .5s cubic-bezier(.22,.61,.36,1)';
+      heroPlayer.getBoundingClientRect();
+      heroPlayer.style.height = h1 + 'px';
+      heroPlayer.addEventListener('transitionend', function te(e) { if (e.propertyName === 'height') { heroPlayer.removeEventListener('transitionend', te); fin(); } });
+      setTimeout(fin, 700);
+    };
     var heroOpen = function (ev) {
       if (ev) ev.preventDefault();
       if ($('.ho__vid', heroStage)) return;
@@ -601,19 +616,73 @@
       f.title = heroLive ? 'Habla Deportes en vivo' : 'Video del último programa de Habla Deportes';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.setAttribute('allowfullscreen', '');
+      f.addEventListener('load', function () { f.classList.add('is-ready'); });
+      setTimeout(function () { f.classList.add('is-ready'); }, 1500);
       heroStage.appendChild(f);
-      heroPlayer.classList.add('is-playing'); document.body.classList.add('is-playing');
-      heroClose.hidden = false; heroClose.focus();
+      heroClose.hidden = false;
+      heroCambia(function () { heroPlayer.classList.add('is-playing'); document.body.classList.add('is-playing'); });
+      heroClose.focus({ preventScroll: true });
     };
     var heroShut = function () {
-      var f = $('.ho__vid', heroStage); if (f) f.remove();
-      heroPlayer.classList.remove('is-playing'); document.body.classList.remove('is-playing');
-      heroClose.hidden = true; heroBtn.focus();
+      var f = $('.ho__vid', heroStage);
+      if (f) { f.classList.remove('is-ready'); setTimeout(function () { f.remove(); }, 300); }
+      heroCambia(function () { heroPlayer.classList.remove('is-playing'); document.body.classList.remove('is-playing'); });
+      heroClose.hidden = true; heroBtn.focus({ preventScroll: true });
     };
     heroBtn.addEventListener('click', heroOpen);
     $('[data-hero-photo]', heroPlayer).addEventListener('click', heroOpen);
     heroClose.addEventListener('click', heroShut);
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && heroPlayer.classList.contains('is-playing')) heroShut(); });
+  }
+
+  /* 8b. Carrusel de la portada: el programa y tres noticias. Avanza solo cada 7 s y se detiene mientras el cursor o el foco están
+         encima, el video suena, la pestaña no se ve o el bloque queda fuera de pantalla. Con «reducir movimiento» no avanza solo.
+         Flechas, puntos y deslizar con el dedo lo mueven a mano. Las diapositivas inactivas van con inert. */
+  var car = $('[data-ho-car]');
+  if (car) {
+    var cSlides = $$('[data-ho-slide]', car), cDots = $$('[data-ho-dot]', car), cIdx = 0, cTimer = null, cHold = {};
+    var cReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cMs = 7000;
+    car.style.setProperty('--ho-ms', cMs + 'ms');
+    var cGo = function (n) {
+      n = (n + cSlides.length) % cSlides.length;
+      if (n === cIdx) return;
+      var antes = cSlides[cIdx], ahora = cSlides[n];
+      antes.classList.remove('is-active'); antes.setAttribute('inert', '');
+      ahora.classList.add('is-active'); ahora.removeAttribute('inert');
+      cDots.forEach(function (d, i) { d.classList.toggle('is-active', i === n); if (i === n) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      cIdx = n;
+      cArranca();
+    };
+    var cSuspendido = function () { return cReduce || Object.keys(cHold).some(function (k) { return cHold[k]; }) || document.body.classList.contains('is-playing'); };
+    var cArranca = function () {
+      clearTimeout(cTimer);
+      car.classList.remove('is-run');
+      if (cSuspendido()) { car.classList.add('is-hold'); return; }
+      car.classList.remove('is-hold');
+      void car.offsetWidth;
+      car.classList.add('is-run');
+      cTimer = setTimeout(function () { cGo(cIdx + 1); }, cMs);
+    };
+    var cPausa = function (k, v) { var antes = cSuspendido(); cHold[k] = v; if (antes !== cSuspendido() || !v) cArranca(); };
+    $('[data-ho-prev]', car).addEventListener('click', function () { cGo(cIdx - 1); });
+    $('[data-ho-next]', car).addEventListener('click', function () { cGo(cIdx + 1); });
+    cDots.forEach(function (d) { d.addEventListener('click', function () { cGo(+d.getAttribute('data-ho-dot')); }); });
+    var cSlidesBox = $('.ho__slides', car);
+    cSlidesBox.addEventListener('mouseenter', function () { cPausa('mouse', true); });
+    cSlidesBox.addEventListener('mouseleave', function () { cPausa('mouse', false); });
+    car.addEventListener('focusin', function () { cPausa('foco', true); });
+    car.addEventListener('focusout', function (ev) { if (!car.contains(ev.relatedTarget)) cPausa('foco', false); });
+    document.addEventListener('visibilitychange', function () { cPausa('oculta', document.hidden); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { cPausa('fuera', !en[0].isIntersecting); }, { threshold: .35 }).observe(car);
+    new MutationObserver(function () { cArranca(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    var cX = 0, cY = 0;
+    cSlidesBox.addEventListener('touchstart', function (ev) { cX = ev.touches[0].clientX; cY = ev.touches[0].clientY; }, { passive: true });
+    cSlidesBox.addEventListener('touchend', function (ev) {
+      var dx = ev.changedTouches[0].clientX - cX, dy = ev.changedTouches[0].clientY - cY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && !document.body.classList.contains('is-playing')) cGo(cIdx + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    cArranca();
   }
 
   /* Tira de partidos de la portada: las flechas desplazan la fila y se apagan en los extremos */
@@ -663,13 +732,13 @@
 
 /* Junior FC · filtro de la plantilla por posición (botones con aria-pressed; las tarjetas llevan data-g) */
 document.querySelectorAll('[data-jp-tabs]').forEach(function (tabs) {
-  var lista = tabs.parentNode.querySelector('.jp-js');
+  var lista = tabs.parentNode.querySelector('.jp-js, .mk-ms');
   if (!lista) return;
   tabs.addEventListener('click', function (ev) {
     var b = ev.target.closest('button');
     if (!b) return;
     tabs.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-    lista.querySelectorAll('.jp-j').forEach(function (c) { c.hidden = b.dataset.g !== 'todos' && c.dataset.g !== b.dataset.g; });
+    lista.querySelectorAll('.jp-j, .mk-m').forEach(function (c) { c.hidden = b.dataset.g !== 'todos' && c.dataset.g !== b.dataset.g; });
   });
 });
 

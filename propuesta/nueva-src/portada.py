@@ -170,9 +170,9 @@ def portada_apertura():
     Sin JS, con ahorro de datos o en file:// el botón es un enlace a la página del video."""
     palabras = " ".join(f'<span class="hm-w{" hm-key" if w == "nadie" else ""}" style="--i:{i}"><span>{w}</span></span>'
                         for i, w in enumerate(TITULAR_PROGRAMA.split(" ")))
-    return (
-        '<section class="hm-blk ho" data-module="M1" style="--hm-bg:var(--brand-900)" aria-labelledby="hero-title">'
-        '<div class="ho__top" data-hero-player data-video="sbECwF3dEaI" data-channel="UCm_25dALt4-r7C0wSsbaxzA">'
+    prog = (
+        '<div class="ho__top ho__slide ho__slide--prog is-active" data-ho-slide data-hero-player data-video="sbECwF3dEaI" data-channel="UCm_25dALt4-r7C0wSsbaxzA" '
+        'role="group" aria-roledescription="diapositiva" aria-label="1 de 4">'
         f'<div class="ho__stage"><div class="ho__photo" data-hero-photo>{foto("js-2", "ho__img", prioridad=True)}</div>'
         f'<button class="btn btn--secondary ho__close" type="button" data-hero-close hidden>{ico("x")}Cerrar video</button></div>'
         '<div class="container ho__in"><div class="ho__copy">'
@@ -180,7 +180,25 @@ def portada_apertura():
         f'<span aria-hidden="true">{palabras}</span></a></h2>'
         f'<div class="ho__acts"><a class="btn btn--secondary btn--lg ho__play" href="video.html" data-hero-play>{ico("play-fill")}<span data-hero-txt>Ver el programa</span></a>'
         f'<a class="link-action ho__yt" href="video.html">Ver en YouTube{ico("arrow-up-right", "icon icon--sm")}</a></div>'
-        '</div></div></div>'
+        '</div></div></div>')
+    notas = ""
+    for i, (url, clave, tema, titulo, _meta) in enumerate(C.NOTICIAS_HERO, start=2):
+        notas += (
+            f'<div class="ho__top ho__slide ho__slide--nota" data-ho-slide role="group" aria-roledescription="diapositiva" aria-label="{i} de 4" inert>'
+            f'<div class="ho__stage"><div class="ho__photo">{foto(clave, "ho__img")}</div></div>'
+            f'<div class="container ho__in"><div class="ho__copy"><p class="ho__cat">{e(tema)}</p><h2 class="ho__nt">{e(titulo)}</h2>'
+            f'<div class="ho__acts"><a class="btn btn--secondary btn--lg btn--end ho__play" href="{e(url)}">Leer nota{ico("arrow-right")}'
+            f'<span class="visually-hidden">: {e(titulo)}</span></a></div></div></div></div>')
+    puntos_nav = "".join(
+        '<button class="ho__dot{}" type="button" data-ho-dot="{}" aria-label="Destacado {} de 4"{}><span></span></button>'.format(
+            " is-active" if i == 0 else "", i, i + 1, ' aria-current="true"' if i == 0 else "") for i in range(4))
+    nav = ('<div class="ho__nav">'
+           f'<button class="ho__arr" type="button" data-ho-prev>{ico("caret-left")}<span class="visually-hidden">Destacado anterior</span></button>'
+           f'<div class="ho__dots" role="group" aria-label="Elegir destacado">{puntos_nav}</div>'
+           f'<button class="ho__arr" type="button" data-ho-next>{ico("caret-right")}<span class="visually-hidden">Destacado siguiente</span></button></div>')
+    return (
+        '<section class="hm-blk ho" data-module="M1" data-ho-car style="--hm-bg:var(--brand-900)" role="region" aria-roledescription="carrusel" aria-label="Destacados de la portada">'
+        f'<div class="ho__slides">{prog}{notas}</div>{nav}'
         f'{_banda_partidos()}</section>')
 
 
@@ -300,7 +318,7 @@ def portada_datos():
         f'<div class="ld-ad">{C.pauta("lateral")}</div></div></section></div></div>')
     mercado = (
         '<section class="hm-blk mk-dark" style="--hm-bg:var(--brand-900)" data-module="L4" aria-labelledby="l4"><div class="container">'
-        f'{_cab_seccion("Mercado de fichajes", "l4", "mercado.html", "Ver todo el mercado", True)}'
+        f'{_cab_seccion("Temporada de humo", "l4", "mercado.html", "Ver todo", True)}'
         f'<ol class="mk-l mk4" role="list">{"".join(fichas)}</ol></div></section>')
     return liga + mercado
 

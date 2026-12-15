@@ -1,7 +1,7 @@
 """Páginas simples: Contacto y publicidad, Legales. Bloque marino con título y accesos + secciones en tarjetas.
 Textos de ejemplo. Estilos en pages.css («Páginas simples»). Anclas: #nosotros, #contacto, #publicidad / #privacidad, #terminos, #cookies."""
 import portada as P
-from nucleo import e
+from nucleo import e, escudo
 from junior_pagina import _th, _sec
 
 
@@ -90,4 +90,34 @@ def pagina_404():
             f'<ul class="sl-chips pg-ir" role="list">{ch}</ul></div></section></div>')
 
 
-REGISTRO_SIMPLES = {"buscar_pagina": buscar_pagina, "pagina_404": pagina_404, "contacto_pagina": contacto_pagina, "legales_pagina": legales_pagina}
+def mercado_pagina():
+    from datos import D, equipo, fecha
+    mm = D["mercado_fichajes"]["movimientos"]
+    cuenta = {k: sum(m["estado"] == k for m in mm) for k in ("Cerrado", "Negociando", "Rumor")}
+    clave = {"Cerrado": "cerrado", "Negociando": "negociando", "Rumor": "rumor"}
+    hero = ('<section class="hm-blk pg-hero" style="--hm-bg: var(--pk-marino)" aria-labelledby="mk-h1"><div class="container">'
+            '<h1 class="pg-h1" id="mk-h1">Temporada de humo</h1>'
+            '<p class="pg-lede">Rumores, negociaciones y fichajes cerrados del fútbol colombiano, con el estado de cada movimiento.</p>'
+            f'<ul class="sl-chips" role="list"><li><a class="sl-chip" href="#movimientos">{len(mm)} movimientos</a></li>'
+            f'<li><a class="sl-chip" href="#movimientos">{cuenta["Cerrado"]} cerrados</a></li></ul></div></section>')
+    def club(k):
+        if not k:
+            return '<span class="mk-club mk-club--vacio">Sin destino confirmado</span>'
+        q = equipo(k)
+        return f'<span class="mk-club">{escudo(k, "mk-club__img")}<span>{e(q["corto"])}</span></span>'
+    filas = ""
+    for m in mm:
+        f = fecha(m["fecha"])
+        filas += (f'<li class="mk-m" data-g="{clave[m["estado"]]}"><p class="mk-m__top"><span class="mk-st mk-st--{clave[m["estado"]]}">{e(m["estado"])}</span>'
+                  f'<span class="mk-m__meta">{e(m["tipo"])} · {f.day} {P.MESES_LARGO[f.month - 1][:3]}</span></p>'
+                  f'<h3 class="mk-m__t">{e(m["jugador"])}</h3><p class="mk-m__n">{e(m["nota"])}</p>'
+                  f'<p class="mk-route">{club(m["origen"])}<span class="mk-route__a" aria-hidden="true">{P.ico("arrow-right")}</span>'
+                  f'<span class="visually-hidden">hacia</span>{club(m["destino"])}</p></li>')
+    tabs = '<button class="jp-tab" type="button" data-g="todos" aria-pressed="true">Todos</button>' + "".join(
+        f'<button class="jp-tab" type="button" data-g="{clave[k]}" aria-pressed="false">{n}</button>' for k, n in (("Cerrado", "Cerrados"), ("Negociando", "En negociación"), ("Rumor", "Rumores")))
+    cuerpo = (_th("Movimientos", "mk-t") + f'<div class="jp-tabs" role="group" aria-label="Filtrar por estado" data-jp-tabs>{tabs}</div>'
+              f'<ul class="mk-ms" role="list">{filas}</ul><p class="pg-nota">Movimientos de ejemplo, descritos por rol y sin nombres de jugadores reales.</p>')
+    return f'<div class="jp pg">{hero}{_sec(cuerpo, "mk-t", "movimientos")}</div>'
+
+
+REGISTRO_SIMPLES = {"mercado_pagina": mercado_pagina, "buscar_pagina": buscar_pagina, "pagina_404": pagina_404, "contacto_pagina": contacto_pagina, "legales_pagina": legales_pagina}

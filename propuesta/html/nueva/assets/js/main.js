@@ -646,3 +646,16 @@
     caja.scrollTop = Math.max(0, fila.offsetTop - caja.clientHeight / 2 + fila.offsetHeight / 2 - (cab ? cab.offsetHeight : 0) / 2);
   });
 })();
+
+/* Marquesina de aliados del pie: botón Pausar/Reanudar (la animación ya se detiene con el cursor, el foco y prefers-reduced-motion) */
+(function () {
+  document.querySelectorAll('[data-mq]').forEach(function (m) {
+    var b = m.querySelector('[data-mq-btn]');
+    if (!b) return;
+    b.addEventListener('click', function () {
+      var p = m.classList.toggle('is-paused');
+      b.setAttribute('aria-pressed', p ? 'true' : 'false');
+      m.querySelector('[data-mq-txt]').textContent = p ? 'Reanudar' : 'Pausar';
+    });
+  });
+})();

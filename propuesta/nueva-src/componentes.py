@@ -6,6 +6,7 @@ para mapearlas luego a bloques/plantillas de WordPress.
 Los datos salen SIEMPRE de datos.D (data-ejemplo.json).
 """
 import datetime as dt
+import re
 
 import imagenes
 import nucleo
@@ -1394,6 +1395,21 @@ def aliados(variante="muro"):
             f'No es publicidad: sin rótulo «Publicidad». -->'
             f'<ul class="allies allies--{variante}" role="list">{"".join(items)}</ul>'
             f'<p class="allies__legal">Juega con responsabilidad. Solo mayores de 18 años.</p>')
+
+
+def aliados_marquesina():
+    """Pie: los aliados en una marquesina (banda infinita). Dos copias de la lista: la segunda va oculta a lectores y sin foco.
+    Se detiene al pasar el cursor o al enfocar, tiene botón «Pausar» (main.js) y sin movimiento con prefers-reduced-motion."""
+    base = aliados("pie")
+    lis = re.findall(r'<li class="ally.*?</li>', base, re.S)
+    copia = "".join(lis).replace("<a ", '<a tabindex="-1" ')
+    return ('<div class="mq" data-mq><div class="mq__head"><h2 class="mq__t" id="pie-aliados">Nuestros aliados</h2>'
+            '<button class="mq__btn" type="button" data-mq-btn aria-pressed="false"><span data-mq-txt>Pausar</span>'
+            '<span class="visually-hidden"> el desplazamiento de los aliados</span></button></div>'
+            '<div class="mq__view"><div class="mq__track">'
+            f'<ul class="mq__list" role="list" aria-labelledby="pie-aliados">{"".join(lis)}</ul>'
+            f'<ul class="mq__list" role="presentation" aria-hidden="true">{copia}</ul></div></div>'
+            '<p class="mq__legal">Juega con responsabilidad. Solo mayores de 18 años.</p></div>')
 
 
 def siguenos():

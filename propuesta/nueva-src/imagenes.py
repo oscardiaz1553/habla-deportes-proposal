@@ -97,6 +97,7 @@ CATALOGO = {
     "anuncio-transelca": ("publicidad.png", "anuncio-transelca.webp", "anuncio",
              "Anuncio de Transelca: Eso que menos ves es lo que más cuidamos", "50% 50%"),
     "logo-blanco": ("LogoHablaDeportes-white.png", "logo-habla-blanco.webp", "logo", "Habla Deportes", None),
+    "logo-azul": ("LogoHablaDeportes.webp", "logo-habla-azul.webp", "logo", "Habla Deportes", None),
     # Escudos (alt="" cuando el nombre del equipo está al lado)
     "escudo-junior": ("escudo-junior.png", "escudo-junior.webp", "escudo", "Escudo de Junior de Barranquilla", None),
     "escudo-nacional": ("escudo-nacional.png", "escudo-nacional.webp", "escudo", "Escudo de Atlético Nacional", None),

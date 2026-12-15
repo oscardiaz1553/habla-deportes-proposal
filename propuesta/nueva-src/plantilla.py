@@ -8,7 +8,7 @@ Partes, en orden de documento:
 import json
 
 import nucleo
-from componentes import (aliados, barra_inferior, etiqueta_nav, hoja_menu, megamenu, nav_label, pauta,
+from componentes import (aliados, aliados_marquesina, barra_inferior, etiqueta_nav, hoja_menu, megamenu, nav_label, pauta,
                          punto_vivo)
 from nucleo import e, icono, img
 from sitio import PAGINAS, PANELES, PIE, PRIMARIO, REDES, SITIO, SUGERENCIAS
@@ -129,27 +129,24 @@ def cabecera(slug):
 # --------------------------------------------------------------------------
 def pie():
     cols = "".join(
-        f'<div class="site-footer__col"><h2 class="site-footer__heading">{e(t)}</h2><ul role="list">'
+        f'<div class="ft-col"><h2 class="ft-h"><span>{e(t)}</span></h2><ul role="list">'
         + "".join(f'<li><a href="{e(h)}">{e(x)}</a></li>' for x, h in links) + "</ul></div>"
         for t, links in PIE)
     redes = "".join(
         f'<li><a class="icon-btn icon-btn--on-dark" href="{r["url"]}" target="_blank" rel="noopener">{icono(r["icono"])}'
         f'<span class="visually-hidden">{r["nombre"]} (se abre en una pestaña nueva)</span></a></li>' for r in REDES)
-    return f"""<footer class="site-footer" id="pie">
+    return f"""<footer class="site-footer ft ft2 ft2--e hm-blk" id="pie" style="--hm-bg: var(--card-soft)">
   <div class="container">
-    <div class="site-footer__brand">
-      <a class="site-footer__logo" href="index.html">{img("logo-blanco", clase="site-footer__logo-img", alt="Habla Deportes, ir a la portada")}</a>
-      <p class="site-footer__about">Fútbol colombiano desde Barranquilla, con Junior y la Selección en el centro. El show de las mañanas, de lunes a viernes de 10:00 a. m. a 12:00 m.</p>
-      <ul class="site-footer__social" role="list" aria-label="Habla Deportes en redes">{redes}</ul>
+    {aliados_marquesina()}
+    <div class="ft-split ft-split--e">
+      <div class="ft-brand">
+        <a class="site-footer__logo" href="index.html">{img("logo-azul", clase="site-footer__logo-img", alt="Habla Deportes, ir a la portada")}</a>
+        <p class="ft-about">Fútbol colombiano desde Barranquilla, con Junior y la Selección en el centro. El show de las mañanas, de lunes a viernes de 10:00 a. m. a 12:00 m.</p>
+        <ul class="site-footer__social" role="list" aria-label="Habla Deportes en redes">{redes}</ul>
+      </div>
+      <nav class="ft-nav" id="pie-enlaces" aria-label="Pie de página">{cols}</nav>
     </div>
-    <nav class="site-footer__nav" id="pie-enlaces" aria-label="Pie de página">{cols}</nav>
-    <div class="site-footer__allies">
-      <h2 class="site-footer__heading" id="pie-aliados">Nuestros aliados</h2>
-      {aliados("pie")}
-    </div>
-    <div class="site-footer__base">
-      <p class="site-footer__legal">© 2026 Habla Deportes · Barranquilla, Colombia. Sitio de ejemplo para la propuesta de rediseño: datos, nombres y cifras son ilustrativos.</p>
-    </div>
+    <div class="ft-base"><p>© 2026 Habla Deportes · Barranquilla, Colombia. Sitio de ejemplo para la propuesta de rediseño: datos, nombres y cifras son ilustrativos.</p></div>
   </div>
 </footer>"""
 

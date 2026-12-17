@@ -1,0 +1,19 @@
+/*
+Theme Name: Habla Deportes (hijo)
+Template: hello-elementor
+Description: Tema hijo del rediseño 2026. Solo lo que Elementor 4 no expresa: fuentes, base tipográfica, pseudo-elementos y comportamiento enganchado a data-hd-*.
+Version: 0.1.0
+Text Domain: hd-child
+*/
+:root{--hd-brand-600:#294D6E;--hd-tinta:#111C27}
+body{margin:0;background:#fff;color:var(--hd-tinta);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:1rem;line-height:1.6;font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{margin:0;font-family:'Archivo','Arial Narrow',Arial,sans-serif;font-weight:500}
+p{margin:0}
+a{color:var(--hd-brand-600)}
+img{max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--hd-brand-600);outline-offset:2px}
+
+/* Hello Elementor da ancho máximo y padding a estas cajas: la cabecera y el pie del rediseño ocupan todo el ancho. */
+html body:not(#hd) .site-header,html body:not(#hd) .site-footer,html body:not(#hd) .site-main{display:block;width:100%;max-width:none;margin-inline:0}
+html body:not(#hd) .site-header{padding:0;flex-wrap:nowrap}
+html body:not(#hd) .site-footer{padding-inline:0}

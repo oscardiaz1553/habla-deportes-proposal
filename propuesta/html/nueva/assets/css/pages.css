@@ -848,7 +848,7 @@ html[data-page="index"] .site-header.is-compact .masthead__inner, html[data-page
 .jf-match { display: grid; gap: var(--space-2); align-content: center; justify-items: start; min-width: 0; }
 .jf-match .hm-score { margin: 0; }
 .jf-match__t { margin: 0; font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem); line-height: 1; letter-spacing: -.02em; text-wrap: balance; }
-.jf-match__m { margin: 0; font-size: var(--fs-meta); line-height: 1.4; color: rgb(255 255 255 / .85); }
+.jf-match__m { margin: 0; font-size: var(--fs-meta); line-height: 1.4; color: rgb(255 255 255 / .95); }
 .jf-match .hm-facts { margin: var(--space-1) 0; }
 .jf-acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
 .jf-next { display: grid; gap: var(--space-2) var(--space-3); align-items: center; margin-top: var(--space-4); padding: var(--space-3); border-radius: var(--radius-card); background: var(--junior-600); }
@@ -856,7 +856,7 @@ html[data-page="index"] .site-header.is-compact .masthead__inner, html[data-page
 .jf-next__vs { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
 .jf-next__x { font-size: var(--fs-meta); }
 .jf-next__t { margin: 0; font-family: var(--font-display); font-weight: var(--fw-medium); font-stretch: 75%; font-size: 1.5rem; line-height: 1.05; }
-.jf-next__m { margin: 4px 0 0; font-size: var(--fs-meta); line-height: 1.4; color: rgb(255 255 255 / .85); }
+.jf-next__m { margin: 4px 0 0; font-size: var(--fs-meta); line-height: 1.4; color: rgb(255 255 255 / .95); }
 .jf-next .btn { justify-self: start; }
 @media (min-width: 900px) {
   .jf-top { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-6); align-items: stretch; }
@@ -903,7 +903,7 @@ ol.mk-l { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style:
 .mk4 .mk-crest { width: 46%; height: 70%; }
 .mk4 .mk-crest + .mk-crest { margin-left: -14%; }
 .mk4 .mk-n { font-size: 1.75rem; }
-.mk4 .mk-st { color: var(--pk-celeste); }
+.mk4 .mk-st { color: #4da6d9; } /* celeste aclarado: 4,94:1 sobre brand-800 (con --pk-celeste daba 3,96:1) */
 .mk4 .mk-r { color: var(--brand-100); }
 .mk4 .mk-t { color: var(--brand-300); }
 

@@ -50,7 +50,7 @@ function hd_register_content_model() {
 		'public'        => true,
 		'menu_position' => 5,
 		'menu_icon'     => 'dashicons-video-alt3',
-		'has_archive'   => 'videos',
+		'has_archive'   => false, // la portada de videos es la página «Videos» (slug videos), no el archivo del CPT
 		'rewrite'       => array( 'slug' => 'video' ),
 		'show_in_rest'  => true, // editor de bloques + Elementor
 		'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'custom-fields' ),

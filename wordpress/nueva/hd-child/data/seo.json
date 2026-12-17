@@ -1,0 +1,54 @@
+{
+ "inicio": {
+  "t": "Habla Deportes: fútbol colombiano, Junior y Selección",
+  "d": "Videos del programa, Shorts, resultados y noticias desde Barranquilla. Junior y la Selección Colombia, todos los días."
+ },
+ "junior": {
+  "t": "Junior de Barranquilla: partidos, plantilla, tabla y noticias · Habla Deportes",
+  "d": "El Tiburón de Barranquilla: partidos, plantilla, mercado y todo lo que el programa dice sobre el equipo rojiblanco."
+ },
+ "seleccion": {
+  "t": "Selección Colombia: convocatorias, rivales y análisis · Habla Deportes",
+  "d": "Convocatorias, rivales y análisis de la Selección, con datos y la mirada del programa."
+ },
+ "videos": {
+  "t": "Videos · Habla Deportes",
+  "d": "Programas completos de El show de las mañanas y Shorts del canal de YouTube."
+ },
+ "shorts": {
+  "t": "Shorts · Habla Deportes",
+  "d": "Clips verticales del programa: goles, datos y debates en menos de un minuto."
+ },
+ "video": {
+  "t": "Programa completo: la previa de Junior vs. Nacional y la lista de la Selección · Habla Deportes",
+  "d": "El show del viernes, con la previa de la noche, la convocatoria para Perú y Chile y el mercado."
+ },
+ "articulo": {
+  "t": "Rivas y Castro: el eje que sostiene al líder · Habla Deportes",
+  "d": "Junior suma cinco partidos sin perder y lidera la Liga con 39 puntos antes de recibir a Nacional. La explicación está entre el círculo central y el borde del área rival."
+ },
+ "en-vivo": {
+  "t": "En vivo: El show de las mañanas · Habla Deportes",
+  "d": "Mira el programa en vivo de lunes a viernes, de 10:00 a. m. a 12:00 m., y ponte al día con los programas anteriores."
+ },
+ "temporada-de-humo": {
+  "t": "Temporada de humo · Habla Deportes",
+  "d": "Rumores, negociaciones y fichajes cerrados del fútbol colombiano, con el estado de cada movimiento."
+ },
+ "datos": {
+  "t": "Centro de datos: posiciones, resultados y goleadores · Habla Deportes",
+  "d": "Tabla de la Liga BetPlay, resultados por fecha, goleadores y estadísticas del fútbol colombiano."
+ },
+ "contacto": {
+  "t": "Contacto y publicidad · Habla Deportes",
+  "d": "Escríbenos o conoce cómo tu marca puede estar en el programa, en video, en vivo y en la web."
+ },
+ "legales": {
+  "t": "Legales · Habla Deportes",
+  "d": "Política de tratamiento de datos personales, términos y condiciones y cookies de Habla Deportes."
+ },
+ "buscar": {
+  "t": "Buscar · Habla Deportes",
+  "d": "Resultados de búsqueda en Habla Deportes."
+ }
+}

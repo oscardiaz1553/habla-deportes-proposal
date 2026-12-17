@@ -1,0 +1,367 @@
+{
+ "items": [
+  {
+   "clave": "inicio",
+   "titulo": "Inicio",
+   "url": "/",
+   "panel": null
+  },
+  {
+   "clave": "videos",
+   "titulo": "Videos",
+   "url": "/videos/",
+   "panel": {
+    "id": "mega-videos",
+    "z0": {
+     "t": "Videos",
+     "u": "/videos/"
+    },
+    "grupos": [
+     {
+      "rotulo": "",
+      "links": [
+       {
+        "t": "Programas completos",
+        "u": "/videos/#programas"
+       },
+       {
+        "t": "Shorts",
+        "u": "/shorts/"
+       },
+       {
+        "t": "Videos de Junior",
+        "u": "/videos/?tema=junior"
+       },
+       {
+        "t": "Videos de la Selección",
+        "u": "/videos/?tema=seleccion"
+       }
+      ]
+     }
+    ],
+    "destacado": {
+     "url": "/video/",
+     "img": "assets/img/js-2.webp",
+     "alt": "",
+     "foco": "60% 35%",
+     "etiqueta": "Último programa",
+     "titulo": "Programa completo: la previa de Junior vs. Nacional y la lista de la Selección",
+     "meta": "1:51:20 · hoy"
+    }
+   }
+  },
+  {
+   "clave": "junior",
+   "titulo": "Junior",
+   "url": "/junior/",
+   "panel": {
+    "id": "mega-junior",
+    "z0": {
+     "t": "Junior FC",
+     "u": "/junior/"
+    },
+    "grupos": [
+     {
+      "rotulo": "",
+      "links": [
+       {
+        "t": "Partidos de Junior",
+        "u": "/junior/#partidos"
+       },
+       {
+        "t": "Plantilla de Junior",
+        "u": "/junior/#plantilla"
+       },
+       {
+        "t": "Noticias de Junior",
+        "u": "/junior/#noticias"
+       },
+       {
+        "t": "Tabla de posiciones",
+        "u": "/datos/#posiciones"
+       }
+      ]
+     }
+    ],
+    "destacado": {
+     "url": "/articulo/",
+     "img": "assets/img/junior-bicampeon.webp",
+     "alt": "",
+     "foco": "50% 45%",
+     "etiqueta": "Junior · Crónica",
+     "titulo": "El día que Junior se coronó bicampeón: la noche en tres escenas",
+     "meta": "Texto de ejemplo"
+    }
+   }
+  },
+  {
+   "clave": "fpc",
+   "titulo": "FPC",
+   "url": "/#t-fc",
+   "panel": {
+    "id": "mega-fpc",
+    "z0": {
+     "t": "Fútbol colombiano (FPC)",
+     "u": "/#t-fc"
+    },
+    "grupos": [
+     {
+      "rotulo": "",
+      "links": [
+       {
+        "t": "Noticias del FPC",
+        "u": "/#t-fc"
+       },
+       {
+        "t": "Posiciones",
+        "u": "/datos/#posiciones"
+       },
+       {
+        "t": "Resultados de la fecha",
+        "u": "/datos/#resultados"
+       },
+       {
+        "t": "Liga BetPlay",
+        "u": "/datos/?t=liga"
+       }
+      ]
+     }
+    ],
+    "destacado": {
+     "url": "/#t-fc",
+     "img": "assets/img/nacional-celebracion.webp",
+     "alt": "",
+     "foco": "40% 40%",
+     "etiqueta": "Fútbol colombiano",
+     "titulo": "Tolima y América se miran en la zona media: la Fecha 20 los empareja",
+     "meta": "4 min de lectura"
+    }
+   }
+  },
+  {
+   "clave": "internacional",
+   "titulo": "Fútbol internacional",
+   "url": "/#t-eu",
+   "panel": {
+    "id": "mega-internacional",
+    "z0": {
+     "t": "Fútbol internacional",
+     "u": "/#t-eu"
+    },
+    "grupos": [
+     {
+      "rotulo": "",
+      "links": [
+       {
+        "t": "Noticias de Europa",
+        "u": "/#t-eu"
+       },
+       {
+        "t": "Colombianos en el exterior",
+        "u": "/#t-ex"
+       },
+       {
+        "t": "Temporada de humo",
+        "u": "/temporada-de-humo/"
+       }
+      ]
+     }
+    ],
+    "destacado": {
+     "url": "/#t-eu",
+     "img": "assets/img/tema-ex-2.webp",
+     "alt": "",
+     "foco": "50% 50%",
+     "etiqueta": "Europa",
+     "titulo": "Un grande de Inglaterra pierde el liderato: tres razones del tropiezo",
+     "meta": "5 min de lectura"
+    }
+   }
+  },
+  {
+   "clave": "mas",
+   "titulo": "Más",
+   "url": "#pie-enlaces",
+   "panel": {
+    "id": "mega-mas",
+    "z0": null,
+    "grupos": [
+     {
+      "rotulo": "Selección Colombia",
+      "links": [
+       {
+        "t": "Selección Colombia",
+        "u": "/seleccion/"
+       },
+       {
+        "t": "Convocatoria",
+        "u": "/seleccion/#convocatoria"
+       },
+       {
+        "t": "Partidos de la Selección",
+        "u": "/seleccion/#partidos"
+       }
+      ]
+     },
+     {
+      "rotulo": "Datos y en vivo",
+      "links": [
+       {
+        "t": "Posiciones",
+        "u": "/datos/#posiciones"
+       },
+       {
+        "t": "Resultados de la fecha",
+        "u": "/datos/#resultados"
+       },
+       {
+        "t": "El programa en vivo",
+        "u": "/en-vivo/"
+       }
+      ]
+     },
+     {
+      "rotulo": "Habla Deportes",
+      "links": [
+       {
+        "t": "Contacto",
+        "u": "/contacto/#contacto"
+       },
+       {
+        "t": "Publicidad y patrocinios",
+        "u": "/contacto/#publicidad"
+       },
+       {
+        "t": "Legales",
+        "u": "/legales/"
+       }
+      ]
+     }
+    ],
+    "destacado": null
+   }
+  }
+ ],
+ "pie": {
+  "columnas": [
+   {
+    "titulo": "Noticias",
+    "links": [
+     {
+      "t": "Últimas noticias",
+      "u": "/#hm-news"
+     },
+     {
+      "t": "Junior FC",
+      "u": "/junior/"
+     },
+     {
+      "t": "Selección",
+      "u": "/seleccion/"
+     },
+     {
+      "t": "Fútbol colombiano",
+      "u": "/#t-fc"
+     },
+     {
+      "t": "Europa",
+      "u": "/#t-eu"
+     },
+     {
+      "t": "Colombianos en el exterior",
+      "u": "/#t-ex"
+     },
+     {
+      "t": "Temporada de humo",
+      "u": "/temporada-de-humo/"
+     }
+    ]
+   },
+   {
+    "titulo": "Videos y en vivo",
+    "links": [
+     {
+      "t": "Videos",
+      "u": "/videos/"
+     },
+     {
+      "t": "Shorts",
+      "u": "/shorts/"
+     },
+     {
+      "t": "En vivo",
+      "u": "/en-vivo/"
+     },
+     {
+      "t": "Parrilla",
+      "u": "/en-vivo/#parrilla"
+     },
+     {
+      "t": "Episodios",
+      "u": "/en-vivo/#episodios"
+     }
+    ]
+   },
+   {
+    "titulo": "Datos",
+    "links": [
+     {
+      "t": "Posiciones",
+      "u": "/datos/#posiciones"
+     },
+     {
+      "t": "Resultados",
+      "u": "/datos/#resultados"
+     },
+     {
+      "t": "Goleadores",
+      "u": "/datos/#goleadores"
+     }
+    ]
+   },
+   {
+    "titulo": "Habla Deportes",
+    "links": [
+     {
+      "t": "Quiénes somos",
+      "u": "/contacto/#nosotros"
+     },
+     {
+      "t": "Contacto",
+      "u": "/contacto/#contacto"
+     },
+     {
+      "t": "Publicidad",
+      "u": "/contacto/#publicidad"
+     },
+     {
+      "t": "Legales",
+      "u": "/legales/"
+     }
+    ]
+   }
+  ],
+  "redes": [
+   {
+    "nombre": "YouTube",
+    "icono": "youtube-logo",
+    "url": "https://youtube.com/@habladeportesradio"
+   },
+   {
+    "nombre": "Instagram",
+    "icono": "instagram-logo",
+    "url": "https://www.instagram.com/"
+   },
+   {
+    "nombre": "X",
+    "icono": "x-logo",
+    "url": "https://x.com/"
+   },
+   {
+    "nombre": "Facebook",
+    "icono": "facebook-logo",
+    "url": "https://www.facebook.com/"
+   }
+  ]
+ }
+}

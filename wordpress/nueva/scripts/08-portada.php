@@ -20,6 +20,15 @@ if ( '404' === $SLUG ) {
 	$PAGINA = $e4_plantilla( 'error-404', '404 Habla Deportes' );
 	$e4_condiciones( $PAGINA, [ [ 'type' => 'include', 'name' => 'not_found404' ] ] );
 }
+elseif ( 'video' === $SLUG && 'plantilla' === ( $args[1] ?? '' ) ) {
+	/* ficha de cada video: plantilla «single» del Theme Builder con el mismo contenido que /video/ */
+	$PAGINA = $e4_plantilla( 'single-post', 'Ficha de video' );
+	$e4_condiciones( $PAGINA, [ [ 'type' => 'include', 'name' => 'singular', 'sub_name' => 'video', 'sub_id' => '' ] ] );
+}
+elseif ( 'articulo' === $SLUG && 'plantilla' === ( $args[1] ?? '' ) ) {
+	$PAGINA = $e4_plantilla( 'single-post', 'Noticia' );
+	$e4_condiciones( $PAGINA, [ [ 'type' => 'include', 'name' => 'singular', 'sub_name' => 'post', 'sub_id' => '' ] ] );
+}
 elseif ( 'index' === $SLUG ) { $PAGINA = (int) get_option( 'page_on_front' ); }
 else { $pg = get_page_by_path( $SLUG ); $PAGINA = $pg ? (int) $pg->ID : 0; }
 if ( ! $PAGINA ) { WP_CLI::error( "No existe la página $SLUG" ); }
@@ -140,6 +149,7 @@ $svg_local = function ( array $c, $ruta, array $o = [] ) use ( $widget ) {
 };
 $conv = null;
 $conv = function ( DOMElement $n ) use ( &$conv, &$estilos, $tiene_marcas, $svg_local, $reescribe, $texto_mixto, $remapea, $BLOQUES, $TAG_OK, $INLINE, $HTMLW, $h, $p, $btn, $img, $svg, $v3, $box, $uid, $medio, $inner, $clases_de, $solo_inline, $sin_elementos, $opciones, $link_de, $con_tag ) {
+	if ( 'hd-bloque' === $n->nodeName ) { return $v3( $uid(), 'shortcode', [ 'shortcode' => '[hd_bloque b="' . $n->getAttribute( 'b' ) . '"]' ] ); }
 	$t  = strtolower( $n->nodeName );
 	$cl = $clases_de( $n );
 	$res = null;
@@ -210,9 +220,36 @@ $conv = function ( DOMElement $n ) use ( &$conv, &$estilos, $tiene_marcas, $svg_
 	return $res;
 };
 
+/* Contenido dinámico (F6): el elemento de la maqueta con esa clase se sustituye por [hd_bloque] (hd-child/inc/dinamico.php). */
+$DINAMICO = [
+	'index'  => [ 'hm-reel' => 'shorts-carril', 'nw-g' => 'noticias', 'tm-cv' => 'tema-portada:', 'tm-list' => 'tema-lista:', 'bd__l' => 'tira', 'jf-next' => 'proximo-junior', 'hm-score' => 'marcador-junior' ],
+	'junior' => [ 'nw-g' => 'noticias:junior', 'jf-next' => 'proximo-junior:jp' ],
+	'seleccion' => [ 'nw-g' => 'noticias:seleccion-colombia' ],
+	'contacto' => [ 'pg-form' => 'form-contacto' ],
+	'en-vivo' => [ 'contact-form' => 'form-vivo' ],
+	'buscar' => [ 'pg-search' => 'buscador', 'pg-count' => 'resultados-cuenta', 'pg-ress' => 'resultados', 'pg-nota' => 'nada' ],
+	'videos' => [ 'vd-card' => 'video-destacado', 'vd-reel' => 'programas-carril', 'hm-reel' => 'shorts-carril' ],
+	'shorts' => [ 'sp-grid' => 'shorts-rejilla' ],
+	'video'  => [ 'vp-player' => 'video-reproductor', 'vp-info' => 'video-info', 'vp-ns' => 'video-siguientes' ],
+][ $SLUG ] ?? [];
+if ( 'articulo' === $SLUG && 'plantilla' === ( $args[1] ?? '' ) ) { $DINAMICO = [ 'article' => 'articulo', 'headline-list' => 'mas-noticias', 'story-trio' => 'relacionadas' ]; }
+foreach ( $DINAMICO as $clase => $bloque ) {
+	$x = new DOMXPath( $dom );
+	foreach ( iterator_to_array( $x->query( "//*[contains(concat(' ',normalize-space(@class),' '),' $clase ')]" ) ) as $nodo ) {
+		$m = $dom->createElement( 'hd-bloque' );
+		$b = $bloque;
+		if ( ':' === substr( $b, -1 ) ) {
+			$sec = $x->query( 'ancestor::section[@aria-labelledby][1]', $nodo )->item( 0 );
+			$b  .= $sec ? $sec->getAttribute( 'aria-labelledby' ) : '';
+		}
+		$m->setAttribute( 'b', $b );
+		$nodo->parentNode->replaceChild( $m, $nodo );
+	}
+}
+
 $arbol = $conv( $raiz );
 update_post_meta( $PAGINA, '_elementor_edit_mode', 'builder' );
-if ( '404' !== $SLUG ) { update_post_meta( $PAGINA, '_elementor_template_type', 'wp-page' ); }
+if ( '404' !== $SLUG && empty( $args[1] ) ) { update_post_meta( $PAGINA, '_elementor_template_type', 'wp-page' ); }
 update_post_meta( $PAGINA, '_elementor_version', ELEMENTOR_VERSION );
 $e4_guardar( $PAGINA, [ $arbol ] );
 

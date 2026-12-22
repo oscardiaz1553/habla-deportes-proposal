@@ -5,7 +5,7 @@ add_action( 'after_setup_theme', function () { remove_theme_support( 'title-tag'
 
 add_action( 'wp_enqueue_scripts', function () {
 	$v = wp_get_theme()->get( 'Version' );
-	wp_enqueue_style( 'hd-fuentes', 'https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..100,500..900;1,75..100,700..800&family=Inter:opsz,wght@14..32,400..700&display=swap', [], null );
+	wp_enqueue_style( 'hd-fuentes', get_theme_file_uri( 'assets/fonts/fuentes.css' ), [], filemtime( get_theme_file_path( 'assets/fonts/fuentes.css' ) ) );
 	wp_enqueue_style( 'hd-cabecera-pie', get_theme_file_uri( 'assets/css/cabecera-pie.css' ), [ 'hello-elementor-theme-style' ], filemtime( get_theme_file_path( 'assets/css/cabecera-pie.css' ) ) );
 	wp_enqueue_style( 'hd-tb-cabecera', get_theme_file_uri( 'assets/css/tb-cabecera.css' ), [ 'hd-cabecera-pie' ], filemtime( get_theme_file_path( 'assets/css/tb-cabecera.css' ) ) );
 	wp_enqueue_style( 'hd-tb-pie', get_theme_file_uri( 'assets/css/tb-pie.css' ), [ 'hd-cabecera-pie' ], filemtime( get_theme_file_path( 'assets/css/tb-pie.css' ) ) );
@@ -13,13 +13,15 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_script( 'hd-cabecera', get_theme_file_uri( 'assets/js/cabecera.js' ), [], filemtime( get_theme_file_path( 'assets/js/cabecera.js' ) ), [ 'in_footer' => true, 'strategy' => 'defer' ] );
 	wp_enqueue_script( 'hd-tb-cabecera', get_theme_file_uri( 'assets/js/tb-cabecera.js' ), [], filemtime( get_theme_file_path( 'assets/js/tb-cabecera.js' ) ), [ 'in_footer' => true, 'strategy' => 'defer' ] );
 }, 20 );
-add_action( 'wp_head', function () { echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n" . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n"; }, 1 );
+add_action( 'wp_head', function () { foreach ( [ 'archivo-latin', 'inter-latin' ] as $f ) { echo '<link rel="preload" as="font" type="font/woff2" crossorigin href="' . esc_url( get_theme_file_uri( "assets/fonts/$f.woff2" ) ) . '">' . "
+"; } }, 1 );
 
 /* Páginas con héroe a pantalla completa: la cápsula de la cabecera es transparente hasta que se encoge (como el prototipo). */
 add_filter( 'body_class', function ( $c ) {
 	$tiene = is_singular() && strlen( (string) get_post_meta( get_the_ID(), '_elementor_data', true ) ) > 5;
 	if ( $tiene && ( is_front_page() || is_page( [ 'junior', 'videos', 'shorts', 'video', 'seleccion', 'en-vivo' ] ) ) ) { $c[] = 'hd-cab-heroe'; }
 	if ( is_page( 'junior' ) ) { $c[] = 'hd-pag-junior'; }
+	if ( is_singular( 'video' ) ) { $c[] = 'hd-cab-heroe'; }
 	return $c;
 } );
 
@@ -33,8 +35,8 @@ add_action( 'wp_enqueue_scripts', function () {
 }, 30 );
 /* Páginas internas: CSS filtrado de la maqueta por página (pag-<slug>.css y sus estilos en línea) y un JS común (paginas.js). */
 add_action( 'wp_enqueue_scripts', function () {
-	if ( is_front_page() || ( ! is_page() && ! is_404() ) ) { return; }
-	$slug = is_404() ? '404' : get_post_field( 'post_name', get_queried_object_id() );
+	if ( is_front_page() || ( ! is_page() && ! is_404() && ! is_singular( [ 'video', 'post' ] ) ) ) { return; }
+	$slug = is_404() ? '404' : ( is_singular( 'video' ) ? 'video' : ( is_singular( 'post' ) ? 'articulo' : get_post_field( 'post_name', get_queried_object_id() ) ) );
 	if ( ! $slug || ! file_exists( get_theme_file_path( "assets/css/pag-$slug.css" ) ) ) { return; }
 	wp_enqueue_style( "hd-pag-$slug", get_theme_file_uri( "assets/css/pag-$slug.css" ), [ 'hd-tb-pie' ], filemtime( get_theme_file_path( "assets/css/pag-$slug.css" ) ) );
 	if ( file_exists( get_theme_file_path( "assets/css/pag-$slug-ids.css" ) ) ) {
@@ -46,6 +48,8 @@ add_action( 'wp_enqueue_scripts', function () {
 add_filter( 'language_attributes', function ( $o ) {
 	if ( is_front_page() ) { return $o . ' data-page="index"'; }
 	if ( is_404() ) { return $o . ' data-page="404"'; }
+	if ( is_singular( 'video' ) ) { return $o . ' data-page="video"'; }
+	if ( is_singular( 'post' ) ) { return $o . ' data-page="articulo"'; }
 	if ( is_page() && file_exists( get_theme_file_path( 'assets/css/pag-' . get_post_field( 'post_name', get_queried_object_id() ) . '.css' ) ) ) {
 		$slug = get_post_field( 'post_name', get_queried_object_id() );
 		return $o . ' data-page="' . esc_attr( 'temporada-de-humo' === $slug ? 'mercado' : $slug ) . '"';
@@ -127,3 +131,11 @@ add_action( 'template_redirect', function () {
 		return $html;
 	} );
 }, 20 );
+
+require_once __DIR__ . '/inc/dinamico.php';
+
+/** Las plantillas «single» del Theme Builder (noticia, video, 404) no traen <main>: se añade, con el id del enlace «Saltar al contenido». */
+add_action( 'elementor/theme/before_do_single', function () { echo '<main id="content" class="site-main" tabindex="-1">'; } );
+add_action( 'elementor/theme/after_do_single', function () { echo '</main>'; } );
+require_once __DIR__ . '/inc/formularios.php';
+require_once __DIR__ . '/inc/seo.php';

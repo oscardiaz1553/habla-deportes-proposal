@@ -246,8 +246,24 @@
         if (err) err.hidden = ok;
         if (!ok && !first) first = input;
       });
-      $('[data-success]', form).hidden = !!first;
-      if (first) first.focus(); else form.reset();
+      var mail = $('[type="email"][required]', form);
+      if (mail && !first && !mail.validity.valid) {
+        first = mail;
+        mail.setAttribute('aria-invalid', 'true');
+        document.getElementById(mail.getAttribute('aria-describedby')).hidden = false;
+      }
+      var ok = $('[data-success]', form), fail = $('[data-fail]', form), btn = $('[type="submit"]', form);
+      ok.hidden = true; fail.hidden = true;
+      if (first) { first.focus(); return; }
+      btn.disabled = true;
+      fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (r.success) { ok.hidden = false; form.reset(); return; }
+          $('span', fail).textContent = r.data; fail.hidden = false;
+        })
+        .catch(function () { fail.hidden = false; })
+        .then(function () { btn.disabled = false; });
     });
   });
 

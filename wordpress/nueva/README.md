@@ -106,3 +106,38 @@ Pendiente, sin cambios: URLs `localhost:8881` guardadas en `_elementor_data` (us
 ### 404
 
 `python3 scripts/build-portada.py 404`, `07-clases-portada.php 404` y `08-portada.php 404`: crea la plantilla del Theme Builder «404 Habla Deportes» (#749, tipo error-404, condición 404) con el contenido de `404.html`. `functions.php` carga `pag-404.css` en `is_404()` y fija `data-page="404"`. Medida igual a la maqueta (531 px a 1440, 651 px a 375); responde 404 por curl. Pendiente: abrirla en el editor.
+
+## F6: contenido dinámico
+
+`hd-child/inc/dinamico.php` define `[hd_bloque b="nombre"]`: cada bloque devuelve el marcado de la maqueta con datos de WordPress. `08-portada.php` sustituye el elemento correspondiente (mapa `$DINAMICO`) por un widget Shortcode. El contenido se edita en WordPress; el diseño de las tarjetas, en el código.
+
+| Fuente | Dónde sale |
+|---|---|
+| CPT `video` (importador de YouTube) | carril de shorts (portada y Videos), programa destacado y carril (Videos), rejilla (Shorts), /video/ y la ficha de cada video (plantilla «Ficha de video») |
+| Entradas | noticias de portada, Junior y Selección; las tres secciones de tema; plantilla «Noticia» con más leídas y relacionadas |
+| CPT `partido` (ahora con goles) | tira de marcadores, próximo partido de Junior y marcador del último |
+
+```
+wp --user=1 eval-file scripts/10-noticias-demo.php   # 25 noticias de ejemplo (_hd_demo)
+wp --user=1 eval-file scripts/11-partidos-demo.php   # 10 resultados de ejemplo (_hd_demo)
+wp --user=1 eval-file scripts/08-portada.php video plantilla
+wp --user=1 eval-file scripts/08-portada.php articulo plantilla
+```
+
+Antes de lanzar: borrar lo marcado `_hd_demo` y los tres partidos de ejemplo del plugin.
+
+Siguen fijos (de la maqueta): portada de destacados, tablas y Centro de datos, Temporada de humo, parrilla de En vivo, «El show de las mañanas», texto y cifras del partido de Junior, lista de partidos del lateral de la noticia, resultados de Buscar. «Lo más leído» muestra las últimas noticias (no hay contador de visitas).
+
+## F7: formularios y búsqueda
+
+`hd-child/inc/formularios.php`. Contacto y En vivo validan en el servidor, guardan cada mensaje en el menú «Mensajes» (solo administradores) y avisan por correo a la dirección de administración (filtro `hd_correo_mensajes`). Protección: nonce, campo trampa y máximo 5 envíos cada 10 minutos por visitante. Funcionan sin JavaScript. Buscar consulta noticias y videos; `/?s=` redirige a `/buscar/?q=`.
+
+Probado en seco (correo interceptado). Pendiente al migrar: SMTP con remitente del dominio, prueba de entrega real, decidir el buzón de destino y cuánto tiempo se conservan los mensajes (política de datos en Legales). Con caché de página, el nonce puede caducar: excluir Contacto y En vivo.
+
+## SEO y rendimiento
+
+`hd-child/inc/seo.php`: descripción en noticias y videos, Open Graph, datos estructurados (Organization en portada, NewsArticle, VideoObject), imagen para compartir `data/compartir.jpg`. Fuentes solo 400 y 500 y sin las cuatro familias que añadía Elementor; sin emojis de WordPress. Portada en local: unos 500 KB en 55 peticiones tras el recorte (incluye caché del navegador; no es una medida de PageSpeed).
+
+Las fuentes se sirven desde el tema (`hd-child/assets/fonts/`, licencia SIL OFL, descargadas de Google Fonts): Archivo e Inter, latino y latino extendido.
+
+Pendiente: PageSpeed real en el hosting, caché y minificado allí, y al lanzar `blog_public=1` (activa `wp-sitemap.xml`, que hoy da 404 a propósito).

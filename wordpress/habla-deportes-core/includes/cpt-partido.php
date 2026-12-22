@@ -136,6 +136,10 @@ function hd_partido_metabox_render( $post ) {
 
 		<label for="_hd_canal">Canal / TV</label>
 		<div><input type="text" name="_hd_canal" id="_hd_canal" value="<?php echo esc_attr( $canal ); ?>" placeholder="Win Sports"></div>
+	<?php foreach ( array( '_hd_goles_local' => 'Goles del local', '_hd_goles_visitante' => 'Goles del visitante' ) as $k => $et ) : ?>
+	<p><label for="<?php echo esc_attr( $k ); ?>"><?php echo esc_html( $et ); ?> (vacío si no se ha jugado)</label><br>
+		<input type="number" min="0" max="99" name="<?php echo esc_attr( $k ); ?>" id="<?php echo esc_attr( $k ); ?>" value="<?php echo esc_attr( get_post_meta( get_the_ID(), $k, true ) ); ?>"></p>
+	<?php endforeach; ?>
 
 		<p class="hd-mb-note">La <strong>imagen destacada</strong> del partido es la foto de fondo del banner. Los escudos se toman de cada equipo (Equipos → editar → Escudo), con respaldo automático.</p>
 	</div>
@@ -187,6 +191,11 @@ function hd_partido_save( $post_id, $post ) {
 		$canal = 'Win Sports';
 	}
 	update_post_meta( $post_id, '_hd_canal', $canal );
+
+	foreach ( array( '_hd_goles_local', '_hd_goles_visitante' ) as $k ) {
+		$g = isset( $_POST[ $k ] ) ? sanitize_text_field( wp_unslash( $_POST[ $k ] ) ) : '';
+		update_post_meta( $post_id, $k, '' === $g ? '' : min( 99, absint( $g ) ) );
+	}
 }
 
 /* ============================================================

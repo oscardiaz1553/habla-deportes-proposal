@@ -113,7 +113,7 @@ reset = '''/* Portada (generado por scripts/build-portada.py desde la maqueta). 
 html body .elementor [data-hdp]{padding:0;margin:0;width:auto;min-width:0;max-width:none;display:block;box-sizing:border-box}
 html body .elementor [data-hdp="a"]{display:block}
 html body .elementor [data-hdp]::before,html body .elementor [data-hdp]::after{content:none;display:inline;position:static;top:auto;right:auto;bottom:auto;left:auto;width:auto;height:auto;border:0;background:none;opacity:1;transition:none}
-html body .elementor [data-hdp] > .elementor-widget-html, html body .elementor [data-hdp] > .elementor-widget-html > .elementor-widget-container{display:contents}\nhtml body .e-svg-base{display:inline-flex;align-items:center;justify-content:center}
+html body .elementor [data-hdp] > .elementor-widget-html, html body .elementor [data-hdp] > .elementor-widget-html > .elementor-widget-container, html body .elementor [data-hdp] > .elementor-widget-shortcode, html body .elementor [data-hdp] > .elementor-widget-shortcode .elementor-widget-container, html body .elementor [data-hdp] > .elementor-widget-shortcode .elementor-shortcode{display:contents}\nhtml body .e-svg-base{display:inline-flex;align-items:center;justify-content:center}
 html body .e-svg-base svg{width:100%;height:100%;fill:currentColor}
 html body .e-image-base{max-width:100%}
 html body .e-heading-base,html body .e-paragraph-base{margin:0}
@@ -170,5 +170,26 @@ else:
     jr = next(k for k, l in enumerate(js) if l.startswith('/* Junior FC'))
     out = '\n'.join(js[:pre_fin]) + '\n  var html = document.documentElement;\n' + '\n'.join(js[s4:s5]) + '\n' + '\n'.join(js[s6:s8]) + '\n})();\n\n' + '\n'.join(js[sc:sc_f + 1]) + '\n\n' + '\n'.join(js[jr:]) + '\n'
     out = out.replace('> li\'', '> [role="listitem"]\'')
+    # formularios: envío real a admin-post.php (hd-child/inc/formularios.php)
+    antes = "$('[data-success]', form).hidden = !!first;\n      if (first) first.focus(); else form.reset();"
+    assert antes in out, 'cambió el manejador de formularios de main.js'
+    out = out.replace(antes, """var mail = $('[type="email"][required]', form);
+      if (mail && !first && !mail.validity.valid) {
+        first = mail;
+        mail.setAttribute('aria-invalid', 'true');
+        document.getElementById(mail.getAttribute('aria-describedby')).hidden = false;
+      }
+      var ok = $('[data-success]', form), fail = $('[data-fail]', form), btn = $('[type="submit"]', form);
+      ok.hidden = true; fail.hidden = true;
+      if (first) { first.focus(); return; }
+      btn.disabled = true;
+      fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (r.success) { ok.hidden = false; form.reset(); return; }
+          $('span', fail).textContent = r.data; fail.hidden = false;
+        })
+        .catch(function () { fail.hidden = false; })
+        .then(function () { btn.disabled = false; });""")
     (H / 'assets/js/paginas.js').write_text(out)
 print('fragmento %d KB · clases %d · css %d KB · js %d líneas' % (len(frag) // 1024, len(clases), len(comp) // 1024, out.count('\n')))

@@ -87,8 +87,8 @@ body .hd-buscar .elementor-search-form__icon,body .hd-buscar .elementor-search-f
 }
 @media (min-width:600px) and (max-width:1023.98px){body .hd-mm .e-n-menu-wrapper{right:24px!important;left:24px!important}}
 /* contenido bajo la barra fija: las páginas internas reservan 80/88 px; la portada empieza bajo la cápsula (hero) */
-body:not(.home) #content{padding-top:80px}
-@media (min-width:1024px){body:not(.home) #content{padding-top:88px}}
+body:not(.home):not(.hd-cab-heroe) #content{padding-top:80px}
+@media (min-width:1024px){body:not(.home):not(.hd-cab-heroe) #content{padding-top:88px}}
 
 /* --- fiel al prototipo: fondo, cápsula transparente sobre héroe, flechas finas, buscador y cuadrado de «Más» --- */
 html body{background:#fff}
